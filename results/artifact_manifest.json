@@ -1,0 +1,109 @@
+{
+  "passed": true,
+  "elapsed_seconds": 9.473078708630055,
+  "output": "/Volumes/ExtremeSSD/AISTATS/scientific_computing_final_project/results",
+  "new_gpu_hours": 0,
+  "hpc_jobs_submitted": 0,
+  "artifacts": {
+    "clean_reproduction.json": {
+      "bytes": 1382,
+      "sha256": "9d973332a8e65f30e7b43e83e0ce3d7d0d1c78533f08008957186d0754990239"
+    },
+    "equal_total_budget.csv": {
+      "bytes": 7105,
+      "sha256": "36e6e382081eeeb3fe5fccc7b7d13eef2a26710f6781225c07287858fc685f33"
+    },
+    "figures/01_local_estimator.pdf": {
+      "bytes": 35962,
+      "sha256": "2dc2f40a242d5d5813ca00d976790569a7b3db9c0da9d4ed50037dbb8242a410"
+    },
+    "figures/01_local_estimator.png": {
+      "bytes": 232823,
+      "sha256": "b98ead640fa2b9610cda0c08a0493e1fdbaaa9444ed592267729444a7fd42a3e"
+    },
+    "figures/02_convergence.pdf": {
+      "bytes": 29656,
+      "sha256": "9db6b324a850dc0610b48aa97935f51b5f6932c3a655391bcf3b2b9939768d63"
+    },
+    "figures/02_convergence.png": {
+      "bytes": 140185,
+      "sha256": "3ffb2a5164922ae2e1b88ac74cd80b4ba190c7c0c57cacb4a15b5a25fa306167"
+    },
+    "figures/03_mesh_and_local_errors.pdf": {
+      "bytes": 32857,
+      "sha256": "e031fc02053762fea2694ff04a9a87b33d33dd73f84fb038201ede21ab99c00f"
+    },
+    "figures/03_mesh_and_local_errors.png": {
+      "bytes": 217250,
+      "sha256": "2c636a6a30147c5cc89c81cf211ba617287691b1c918d674545f5636c34cdcb6"
+    },
+    "figures/04_equal_cost.pdf": {
+      "bytes": 30855,
+      "sha256": "6e268b60e91810bcf462133b744355d7292f1fd3492ba1792579ba1049d0bd29"
+    },
+    "figures/04_equal_cost.png": {
+      "bytes": 166328,
+      "sha256": "4efd4b2462cfcba831910cda952b8065991f61071b4a8347b02304b4f5801648"
+    },
+    "figures/05_pilot_sensitivity.pdf": {
+      "bytes": 22720,
+      "sha256": "3253f30796242bad755b8c2fb81b224847b52d6f887cf2d7c64cfee865a6ee43"
+    },
+    "figures/05_pilot_sensitivity.png": {
+      "bytes": 109498,
+      "sha256": "427fd173725605a412eb6be01f3b2ad3fac3ce72e93dd9f51c50e993dd47c654"
+    },
+    "figures/06_amortization.pdf": {
+      "bytes": 27144,
+      "sha256": "f6c21997a272f0aa04815ea3490b484024c9370db577cb0f2fc75675ee9a86b2"
+    },
+    "figures/06_amortization.png": {
+      "bytes": 158420,
+      "sha256": "57e962966c969f07d513a648cb6f9240729bbae546017b6b62df55d53d7865bb"
+    },
+    "fixed_steps.csv": {
+      "bytes": 13052,
+      "sha256": "967b33a0c54732be81396c52fdfef74f5c8d26db303672875342d9265d0165ff"
+    },
+    "local_estimator.csv": {
+      "bytes": 8492,
+      "sha256": "ab56f84a8003ddff54f28f9f1b358a0a48d8bfb15e9b28ec9a3687d54a989461"
+    },
+    "local_orders.csv": {
+      "bytes": 1555,
+      "sha256": "600ade75639f932fcefd25f7f5273b98a843b3ad17ed56505156e9eebb35e0c0"
+    },
+    "pilots.csv": {
+      "bytes": 852,
+      "sha256": "b10813a88353c2117e36ea2bba7adf0ff5575fd9143af7a3fe10c8d6d4a235a8"
+    },
+    "pilots.npz": {
+      "bytes": 21532,
+      "sha256": "84c8f17695369be54e2cd8207c4ac710d224bf87671c7e52e204332a262d059f"
+    },
+    "prior_gpu_statistics_reproduction.json": {
+      "bytes": 3619,
+      "sha256": "19793a33c73a0f22cea9393efd91a3d7fe10831a4a043fac354edf8221dc2a7f"
+    },
+    "protocol_used.json": {
+      "bytes": 2267,
+      "sha256": "0faeb02f22cdf45a072e8cb63fc57669dee49a072d0367ee8ba329e47e836169"
+    },
+    "scipy_reference.csv": {
+      "bytes": 254,
+      "sha256": "ea6a452192059a779b0f61db4ea1ce0a6d635257f8fb8dce0e8e386ae1d1c3ec"
+    },
+    "summary.json": {
+      "bytes": 7593,
+      "sha256": "719fbe79d2e19f479bd82dda43eb2559d1daeb4b8384b59d99fb378e945e7a44"
+    },
+    "trajectories.npz": {
+      "bytes": 744746,
+      "sha256": "762e7a0f6853782e78f6ca847f5127609fd2500c9dd25f97859094e0442cc81b"
+    },
+    "verification.json": {
+      "bytes": 623,
+      "sha256": "0b4853c1d1672e9f9ca354c25e17305942acd00bd4a3ff9abb1bcd2d11466571"
+    }
+  }
+}

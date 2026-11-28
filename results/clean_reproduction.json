@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "fresh_environment_installed": true,
+  "isolated_project_directory": true,
+  "original_workspace_required_at_runtime": false,
+  "numeric_csv_files": {
+    "fixed_steps.csv": {
+      "byte_identical": true,
+      "sha256": "967b33a0c54732be81396c52fdfef74f5c8d26db303672875342d9265d0165ff"
+    },
+    "equal_total_budget.csv": {
+      "byte_identical": true,
+      "sha256": "36e6e382081eeeb3fe5fccc7b7d13eef2a26710f6781225c07287858fc685f33"
+    },
+    "local_estimator.csv": {
+      "byte_identical": true,
+      "sha256": "ab56f84a8003ddff54f28f9f1b358a0a48d8bfb15e9b28ec9a3687d54a989461"
+    },
+    "local_orders.csv": {
+      "byte_identical": true,
+      "sha256": "600ade75639f932fcefd25f7f5273b98a843b3ad17ed56505156e9eebb35e0c0"
+    },
+    "pilots.csv": {
+      "byte_identical": true,
+      "sha256": "b10813a88353c2117e36ea2bba7adf0ff5575fd9143af7a3fe10c8d6d4a235a8"
+    },
+    "scipy_reference.csv": {
+      "byte_identical": true,
+      "sha256": "ea6a452192059a779b0f61db4ea1ce0a6d635257f8fb8dce0e8e386ae1d1c3ec"
+    }
+  },
+  "numeric_arrays_identical": 310,
+  "independent_verification_reports_identical": true,
+  "platform": "macOS ARM64",
+  "scope": "A clean directory and newly installed Python environment on the same host. Cross-hardware or professor-machine execution has not been tested.",
+  "new_gpu_hours": 0,
+  "hpc_jobs_submitted": 0
+}

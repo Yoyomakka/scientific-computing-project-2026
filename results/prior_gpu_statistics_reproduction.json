@@ -1,0 +1,169 @@
+{
+  "passed": true,
+  "numpy_version": "2.5.5",
+  "adjusted_intervals_reproduced": 11,
+  "image_arm_means_reproduced": 6,
+  "model_calls": 0,
+  "new_gpu_hours": 0,
+  "scope": "CPU inference from archived measurements and per-case summaries. No image regeneration, metric recomputation or raw tensor extraction.",
+  "checks": [
+    {
+      "item": "LRX default_15_rho_predictor",
+      "actual": [
+        0.9771062271062271,
+        0.9640567765567765,
+        0.9878663003663003
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "LRX default_15_rho_corrector",
+      "actual": [
+        0.9436813186813185,
+        0.9210164835164835,
+        0.9594780219780219
+      ],
+      "maximum_absolute_difference": 1.1102230246251565e-16
+    },
+    {
+      "item": "LRX paired_relative_maximum_reduction",
+      "actual": [
+        0.18048342552415744,
+        0.08379534279173725,
+        0.27493018934770386
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "half full mse",
+      "actual": [
+        0.0012974542554502477,
+        -0.0010311239233502076,
+        0.004756890699081851
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "half full lpips",
+      "actual": [
+        0.008829912250803318,
+        0.0002984519760502737,
+        0.017829690260305158
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "half default mse",
+      "actual": [
+        0.0035433879593824713,
+        0.001315191540670213,
+        0.0061883631041070005
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "half default lpips",
+      "actual": [
+        0.03299270647767116,
+        0.02284321703052683,
+        0.04299809701785762
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "half mean half mse",
+      "actual": [
+        0.016319299901738304
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "half mean half lpips",
+      "actual": [
+        0.221225209748809
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "half mean full mse",
+      "actual": [
+        0.017616754157188552
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "half mean full lpips",
+      "actual": [
+        0.2300551219996123
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "half mean default mse",
+      "actual": [
+        0.019862687861120776
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "half mean default lpips",
+      "actual": [
+        0.25421791622648016
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "tilt quadratic_lambda_15 mse",
+      "actual": [
+        0.00045189330671746575,
+        -0.001142605005587427,
+        0.0024868247645940754
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "tilt quadratic_lambda_15 lpips",
+      "actual": [
+        0.0039511342329205945,
+        -0.0025933274268481908,
+        0.010847103745686591
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "tilt reflected_tilt mse",
+      "actual": [
+        0.00014760180545181356,
+        -0.0015041851921189676,
+        0.001273268970467713
+      ],
+      "maximum_absolute_difference": 0.0
+    },
+    {
+      "item": "tilt reflected_tilt lpips",
+      "actual": [
+        0.006836668013420422,
+        -0.0015637179172017567,
+        0.01410333642295429
+      ],
+      "maximum_absolute_difference": 0.0
+    }
+  ],
+  "largest_absolute_difference": 1.1102230246251565e-16,
+  "runtime_random_draws": 0,
+  "random_table_sha256": "2d435caa0edd9db56555e0a2783dd58654e24ddc1352cc4f62a3f0eb5f90d8d3",
+  "random_table_shapes": {
+    "lrx": [
+      100000,
+      12
+    ],
+    "half": [
+      100000,
+      128
+    ],
+    "tilt": [
+      100000,
+      128
+    ]
+  }
+}

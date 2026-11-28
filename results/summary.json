@@ -1,0 +1,252 @@
+{
+  "completed_utc": "2026-11-24T19:51:20.647827+00:00",
+  "protocol_sha256": "0faeb02f22cdf45a072e8cb63fc57669dee49a072d0367ee8ba329e47e836169",
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "macOS-27.0.1-arm64-arm-64bit"
+  },
+  "experiments": {
+    "fixed_step_trajectories": 90,
+    "equal_budget_trajectories": 78,
+    "exact_start_estimator_probes": 64,
+    "pilots": 10
+  },
+  "convergence_orders": {
+    "decay": {
+      "euler_uniform": 1.00105905204918,
+      "heun_uniform": 2.001903986973818,
+      "euler_pilot": 1.001114333086535,
+      "euler_oracle_local": 1.001117091737401,
+      "euler_oracle_terminal": 1.0010590520490912
+    },
+    "variable_rate": {
+      "euler_uniform": 0.9782184315381441,
+      "heun_uniform": 1.9897569205472834,
+      "euler_pilot": 0.9838674740357122,
+      "euler_oracle_local": 0.9837726923328974,
+      "euler_oracle_terminal": 0.9852287177410717
+    }
+  },
+  "estimator_orders": [
+    {
+      "problem": "decay",
+      "time": 0.0,
+      "metric": "discrepancy",
+      "fitted_order": 2.0000000000000004,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "decay",
+      "time": 0.0,
+      "metric": "euler_local_error",
+      "fitted_order": 1.998920625143839,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "decay",
+      "time": 0.0,
+      "metric": "heun_local_error",
+      "fitted_order": 2.9991904375055816,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "decay",
+      "time": 0.25,
+      "metric": "discrepancy",
+      "fitted_order": 1.9999999999157592,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "decay",
+      "time": 0.25,
+      "metric": "euler_local_error",
+      "fitted_order": 1.9989206251208271,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "decay",
+      "time": 0.25,
+      "metric": "heun_local_error",
+      "fitted_order": 2.999190260474186,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "decay",
+      "time": 0.5,
+      "metric": "discrepancy",
+      "fitted_order": 1.9999999999143314,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "decay",
+      "time": 0.5,
+      "metric": "euler_local_error",
+      "fitted_order": 1.998920625005162,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "decay",
+      "time": 0.5,
+      "metric": "heun_local_error",
+      "fitted_order": 2.999190592410089,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "decay",
+      "time": 0.75,
+      "metric": "discrepancy",
+      "fitted_order": 2.000000000051111,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "decay",
+      "time": 0.75,
+      "metric": "euler_local_error",
+      "fitted_order": 1.9989206251808227,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "decay",
+      "time": 0.75,
+      "metric": "heun_local_error",
+      "fitted_order": 2.9991904840919843,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "variable_rate",
+      "time": 0.0,
+      "metric": "discrepancy",
+      "fitted_order": 2.0278603839419844,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "variable_rate",
+      "time": 0.0,
+      "metric": "euler_local_error",
+      "fitted_order": 2.0177747855841424,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "variable_rate",
+      "time": 0.0,
+      "metric": "heun_local_error",
+      "fitted_order": 2.996965276170095,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "variable_rate",
+      "time": 0.25,
+      "metric": "discrepancy",
+      "fitted_order": 2.004802827210484,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "variable_rate",
+      "time": 0.25,
+      "metric": "euler_local_error",
+      "fitted_order": 2.0027724929059345,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "variable_rate",
+      "time": 0.25,
+      "metric": "heun_local_error",
+      "fitted_order": 2.9925325210489206,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "variable_rate",
+      "time": 0.5,
+      "metric": "discrepancy",
+      "fitted_order": 2.006191116437573,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "variable_rate",
+      "time": 0.5,
+      "metric": "euler_local_error",
+      "fitted_order": 2.0055440344061206,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "variable_rate",
+      "time": 0.5,
+      "metric": "heun_local_error",
+      "fitted_order": 2.9649921307013196,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "variable_rate",
+      "time": 0.75,
+      "metric": "discrepancy",
+      "fitted_order": 2.0068663632302055,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "variable_rate",
+      "time": 0.75,
+      "metric": "euler_local_error",
+      "fitted_order": 2.009067254205336,
+      "fit_smallest_h": 0.0009765625
+    },
+    {
+      "problem": "variable_rate",
+      "time": 0.75,
+      "metric": "heun_local_error",
+      "fitted_order": 3.027659684761624,
+      "fit_smallest_h": 0.0009765625
+    }
+  ],
+  "scipy_reference": [
+    {
+      "problem": "decay",
+      "method": "DOP853",
+      "rtol": 1e-11,
+      "atol": 1e-13,
+      "rhs_calls": 92,
+      "checked_points": 1001,
+      "maximum_absolute_error": 1.1224354778960333e-11,
+      "endpoint_error": 2.2226664952995634e-13
+    },
+    {
+      "problem": "variable_rate",
+      "method": "DOP853",
+      "rtol": 1e-11,
+      "atol": 1e-13,
+      "rhs_calls": 359,
+      "checked_points": 1001,
+      "maximum_absolute_error": 6.80442369116463e-11,
+      "endpoint_error": 2.62545540863357e-12
+    }
+  ],
+  "actual_rhs_call_ledger": {
+    "pilot_rhs": 992,
+    "fixed_step_deployment_rhs": 49056,
+    "measurement_rhs": 49056,
+    "budget_deployment_rhs": 51424,
+    "estimator_probe_rhs": 128,
+    "scipy_reference_rhs": 451
+  },
+  "actual_total_rhs_calls": 151107,
+  "cost_scope": "Actual ledger counts each executed RHS evaluation once. Row-level method costs charge a fresh pilot, even where this experiment reused a cached pilot for several comparisons. Exact-solution calculations and mesh algebra are not RHS calls. Oracle results are diagnostic only.",
+  "random_draws": 0,
+  "new_gpu_hours": 0.0,
+  "hpc_jobs_submitted": 0,
+  "experiment_wall_seconds": 0.08073649974539876,
+  "source_sha256": {
+    "._make_figures.py": "d500c9c75c52a9d2c28b5156e8e5c6104494adc0d4a2274ca62cf7203041f0a4",
+    "._ode_core.py": "d500c9c75c52a9d2c28b5156e8e5c6104494adc0d4a2274ca62cf7203041f0a4",
+    "._reproduce_gpu_statistics.py": "d500c9c75c52a9d2c28b5156e8e5c6104494adc0d4a2274ca62cf7203041f0a4",
+    "._run_all.py": "d500c9c75c52a9d2c28b5156e8e5c6104494adc0d4a2274ca62cf7203041f0a4",
+    "._run_experiments.py": "d500c9c75c52a9d2c28b5156e8e5c6104494adc0d4a2274ca62cf7203041f0a4",
+    "._verify_results.py": "d500c9c75c52a9d2c28b5156e8e5c6104494adc0d4a2274ca62cf7203041f0a4",
+    "make_figures.py": "9bb8ebb215f5a5049b36098a6456703dcfbb1541c41bbdec98cea10cd9847be4",
+    "ode_core.py": "3924a1ed46d6658c37affa5858f85c9d778a020ad713dabd707521ac88d7e945",
+    "reproduce_gpu_statistics.py": "4b17e06e442c700191facf2a2f008cfdcfd0973897d9801ffd15219f842d0b50",
+    "run_all.py": "054fb30a6919e93629afec18c7479b91de5fdf68e5f562ad708667bcd8a0edc2",
+    "run_experiments.py": "30d753dc258a41c4a7eb3151bba0f88dacb03b13aca5534ac1e1b59997f5af7a",
+    "verify_results.py": "017f518f44988bbfd46d8aa6170d5be524a84eab2519bcae2a0e9125fe0a6ff0"
+  }
+}

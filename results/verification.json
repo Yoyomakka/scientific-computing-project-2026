@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "independent_linear_recurrence_trajectories": 90,
+  "budget_rows_checked": 78,
+  "maximum_trajectory_absolute_difference": 1.305622276959184e-13,
+  "maximum_local_error_absolute_difference": 8.881784197001252e-16,
+  "maximum_relative_mesh_mass_discrepancy": 3.5162877386324437e-16,
+  "largest_small_h_effectivity_deviation": 0.003234384671679802,
+  "expected_euler_and_heun_orders_verified": true,
+  "decay_uniform_endpoint_optimality_verified": true,
+  "exact_rhs_ledger_reconciled": true,
+  "actual_total_rhs_calls": 151107,
+  "scipy_references_checked": true,
+  "extra_rhs_calls_for_verifier": 0
+}
