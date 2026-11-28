@@ -1,0 +1,7 @@
+{
+  "added_on": "2026-11-28",
+  "timing": "Added as a supplementary diagnostic after the first completed phase-2 run; no methods, parameters, primary endpoints or selection rules changed.",
+  "definition": "Maximum absolute difference on 1001 common uniform times between the exact solution and the piecewise-linear interpolation of the numerical trajectory.",
+  "column": "common_grid_max_error",
+  "scope": "This includes interpolation error. Primary endpoint and exact-start local-error comparisons remain those in protocol_goal.json."
+}

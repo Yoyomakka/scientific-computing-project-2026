@@ -1,0 +1,13 @@
+._*
+**/._*
+__pycache__/
+*.pyc
+.venv/
+.matplotlib-cache/
+reproduced_results/
+*.log
+*.aux
+*.out
+*.synctex.gz
+output/pdf/main.pdf
+*.zip

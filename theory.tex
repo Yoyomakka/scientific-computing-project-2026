@@ -1,0 +1,111 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,geometry}
+\geometry{margin=1in}
+\title{Residual-Based Step-Size Selection for ODEs: Error Analysis}
+\date{24 November 2026}
+\begin{document}
+\maketitle
+\section{The two initial-value problems}
+Both problems have $y(0)=1$ and $0\leq t\leq 1$:
+\[
+ y'=-y,\quad y(t)=e^{-t};\qquad
+ y'=(-1+9t^2)y,\quad y(t)=e^{-t+3t^3}.
+\]
+They have the form $y'=a(t)y$. Differentiating gives
+$y''=(a'+a^2)y$. Consequently the leading absolute Euler one-step
+coefficient is $C(t)=\tfrac12|(a'(t)+a(t)^2)y(t)|$.
+
+\section{What the Euler--Heun discrepancy estimates}
+Start a step at the exact state $y=y(t)$. Set
+\[
+ k_1=f(t,y),\quad y_E=y+hk_1,\quad
+ k_2=f(t+h,y_E),\quad y_H=y+\tfrac h2(k_1+k_2).
+\]
+For a sufficiently smooth right-hand side,
+\[
+ y(t+h)=y+hf+\tfrac{h^2}{2}(f_t+f_yf)+O(h^3),
+ \qquad k_2=f+h(f_t+f_yf)+O(h^2).
+\]
+Thus the exact-start Euler error and embedded discrepancy satisfy
+\[
+ \ell_E:=y(t+h)-y_E=\tfrac{h^2}{2}(f_t+f_yf)+O(h^3),
+ \qquad
+ \Delta:=y_H-y_E=\tfrac{h^2}{2}(f_t+f_yf)+O(h^3).
+\]
+At points with $f_t+f_yf\neq0$, $|\Delta|/|\ell_E|\to1$ as $h\to0$.
+The Heun one-step error is $O(h^3)$. Under the usual smoothness and
+stability assumptions, uniform-step Euler and Heun have global errors
+$O(h)$ and $O(h^2)$, respectively. Here ``one-step error'' is not divided
+by $h$; some textbook definitions of local truncation error use that division.
+The discrepancy primarily estimates Euler's error, not Heun's remaining error.
+
+\section{A residual-informed fixed-budget mesh}
+Let $\rho(t)>0$, $\int_0^1\rho(t)\,dt=1$, be a node density. In the
+fine-mesh approximation $h(t)\simeq1/(N\rho(t))$, the peak leading
+Euler one-step error is
+\[
+ \max_t \frac{C(t)}{N^2\rho(t)^2}.
+\]
+If $Q=\max_t C(t)/\rho(t)^2$, then
+$\int_0^1\sqrt{C(t)}\,dt\leq\sqrt Q\int_0^1\rho(t)\,dt=\sqrt Q$.
+Equality is achieved by
+\[
+ \rho_{\rm local}(t)=\frac{\sqrt{C(t)}}{\int_0^1\sqrt{C(s)}\,ds}.
+\]
+This minimizes the continuous leading minimax proxy; it is not an exact
+finite-mesh terminal-error theorem.
+
+In the deployable construction, an $M$-step uniform Heun pilot advances
+without access to the exact solution. Its cellwise
+$\widehat C_i=|y_H-y_E|/h_i^2$ defines a piecewise-constant
+$\rho_i=\sqrt{\max(\widehat C_i,\epsilon)}$. Mesh nodes divide the
+integral of this density into $N$ equal masses. The inverse is evaluated
+analytically within each pilot cell. The pilot costs $2M$ RHS calls and
+the Euler deployment costs $N$ calls.
+
+\section{Why local and terminal objectives differ}
+For the scalar linear equation, a perturbation introduced at time $t$
+is transported to $T=1$ by
+\[
+ G(1,t)=\exp\!\left(\int_t^1 a(s)\,ds\right)=\frac{y(1)}{y(t)}.
+\]
+For same-sign leading errors, the leading terminal-error approximation is
+$\int_0^1G(1,t)C(t)/(N\rho(t))\,dt$. Its minimizing density is
+$\rho_{\rm terminal}\propto\sqrt{G(1,t)C(t)}$ by Cauchy--Schwarz.
+This oracle uses exact problem information and appears only as a diagnostic.
+
+For $y'=-y$, $G(1,t)C(t)=e^{-1}/2$ is constant. In fact a stronger
+exact statement holds. Positive Euler steps $0<h_i<1$ with
+$\sum_i h_i=1$ produce
+\[
+ y_N=\prod_{i=1}^N(1-h_i)
+ \leq (1-1/N)^N<e^{-1}
+\]
+by concavity of $\log(1-h)$. Uniform Euler therefore has the smallest
+absolute terminal error among these $N$-step Euler meshes, even though a
+nonuniform mesh can reduce the maximum local error.
+
+\section{Accounting and scope}
+Euler costs $N$ RHS evaluations, Heun costs $2N$, and fresh pilot Euler
+costs $2M+N$. At total budget $B$, the corresponding deployment step
+counts are $B$, $\lfloor B/2\rfloor$, and $B-2M$ (when positive).
+If the same mesh serves $K$ uses of the same calibrated problem, the
+conditional amortized cost is $N+2M/K$. This is an accounting identity,
+not evidence of transfer to a new equation. Oracle evaluations and
+exact-answer measurements are not hidden inside deployable cost comparisons;
+they are separately labeled and the actual RHS measurement ledger is saved.
+
+These derivations concern the stated scalar Euler--Heun setting. The
+archived diffusion experiments use UniPC and finite RK4 references;
+the scalar derivation is not asserted as a theorem for that sampler.
+
+\begin{thebibliography}{9}
+\bibitem{bg} D. Bindel and J. Goodman. \emph{Principles of Scientific Computing},
+2009, Chapters 3 and 8. https://math.nyu.edu/\~{}shelley/Classes/SciComp/BindelGoodman.pdf
+\bibitem{sr} L. F. Shampine and M. W. Reichelt. The MATLAB ODE Suite.
+\emph{SIAM Journal on Scientific Computing}, 18(1):1--22, 1997.
+DOI: 10.1137/S1064827594276424.
+\bibitem{scipy} SciPy documentation, \texttt{scipy.integrate.solve\_ivp}, DOP853.
+https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve\_ivp.html
+\end{thebibliography}
+\end{document}

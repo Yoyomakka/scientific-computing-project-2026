@@ -1,0 +1,10 @@
+{
+  "frozen_at_utc": "2026-11-28T16:46:17.552152+00:00",
+  "design_sha256": "c89b87f5100d39b618346b4e4432489c6b6c5c23fd85c502605d6d77f601f97d",
+  "definition": "Protocol saved before first phase-2 outcome; not a public preregistration.",
+  "source_sha256": {
+    "goal_core.py": "3790e68b9c81e03db92f1a5da69b4d0e2e141cfe6bb30f2b5bc035ec25810823",
+    "run_goal_experiments.py": "bf91f280fbd58d6b5f4972c4e331dc222699bd6c5c9fc8c703fa674bdd7845af",
+    "verify_goal_results.py": "3a95ffd8203af6bbe50ff031c5584e39dcc486fd88e78b5341cdb0a3d397ea57"
+  }
+}
