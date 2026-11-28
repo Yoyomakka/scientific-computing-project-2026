@@ -1,0 +1,1375 @@
+{
+  "frozen_utc": "2026-11-21T00:56:42.571172+00:00",
+  "design_sha256": "182bde4f23dd37f9288e4a876d1266ec84e1ea65ed29746a2c14a76aef663d3f",
+  "exclusions_sha256": "8f3826d5e6d0cf5392225332f598f38d34a5d403af680ec00be6d74623eb2add",
+  "manifest_sha256": "70b321a123fe454783c5e3fa709904d0fa8577ead464b357d52a3480d77542a3",
+  "annotation_sha256": "afe3b30e403dd7f228e2373023abbd60042a6e10ec6874d3652df034d289ebb9",
+  "calibration_study_sha256": "33966e4ece16fe055bf111c8d76b4d7f0189e48006615cd1b3738e7927a5d773",
+  "source_protocol_sha256": "5d750b3de38bef409f1de9fba45f03c78f07312b7cb06187bb5c4e3da9bce70e",
+  "reference_protocol_sha256": "e0f2354867a95831935092d99fa1ebe6a58105e33f0134e77b39f64c48ad0841",
+  "runtime": {
+    "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "model_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "scheduler": "UniPCMultistepScheduler",
+    "diffusers_version": "0.38.0",
+    "dtype": "torch.float16",
+    "height": 512,
+    "width": 512,
+    "guidance_scale": 7.5,
+    "negative_prompt": null,
+    "safety_checker": "pipeline_default_enabled",
+    "lpips_backbone": "alex",
+    "black_threshold": 0.02,
+    "determinism": {
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "allow_tf32": false
+    }
+  },
+  "nodes": {
+    "default": [
+      999,
+      932,
+      866,
+      799,
+      733,
+      666,
+      599,
+      533,
+      466,
+      400,
+      333,
+      266,
+      200,
+      133,
+      67
+    ],
+    "half": [
+      999,
+      932,
+      877,
+      826,
+      778,
+      731,
+      679,
+      622,
+      560,
+      492,
+      421,
+      340,
+      247,
+      152,
+      67
+    ],
+    "full": [
+      999,
+      932,
+      874,
+      819,
+      769,
+      718,
+      664,
+      605,
+      542,
+      476,
+      406,
+      328,
+      241,
+      149,
+      67
+    ],
+    "reference": [
+      999,
+      994,
+      989,
+      984,
+      979,
+      974,
+      969,
+      964,
+      959,
+      954,
+      949,
+      944,
+      939,
+      934,
+      929,
+      924,
+      919,
+      914,
+      909,
+      904,
+      899,
+      894,
+      889,
+      884,
+      879,
+      874,
+      869,
+      864,
+      859,
+      854,
+      849,
+      844,
+      839,
+      834,
+      829,
+      824,
+      819,
+      814,
+      809,
+      804,
+      799,
+      794,
+      789,
+      784,
+      779,
+      774,
+      769,
+      764,
+      759,
+      754,
+      749,
+      744,
+      739,
+      734,
+      729,
+      724,
+      719,
+      714,
+      709,
+      704,
+      699,
+      694,
+      689,
+      684,
+      679,
+      674,
+      669,
+      664,
+      659,
+      654,
+      649,
+      644,
+      639,
+      634,
+      629,
+      624,
+      619,
+      614,
+      609,
+      604,
+      599,
+      594,
+      589,
+      584,
+      579,
+      574,
+      569,
+      564,
+      559,
+      554,
+      549,
+      544,
+      539,
+      534,
+      529,
+      524,
+      519,
+      514,
+      509,
+      504,
+      500,
+      495,
+      490,
+      485,
+      480,
+      475,
+      470,
+      465,
+      460,
+      455,
+      450,
+      445,
+      440,
+      435,
+      430,
+      425,
+      420,
+      415,
+      410,
+      405,
+      400,
+      395,
+      390,
+      385,
+      380,
+      375,
+      370,
+      365,
+      360,
+      355,
+      350,
+      345,
+      340,
+      335,
+      330,
+      325,
+      320,
+      315,
+      310,
+      305,
+      300,
+      295,
+      290,
+      285,
+      280,
+      275,
+      270,
+      265,
+      260,
+      255,
+      250,
+      245,
+      240,
+      235,
+      230,
+      225,
+      220,
+      215,
+      210,
+      205,
+      200,
+      195,
+      190,
+      185,
+      180,
+      175,
+      170,
+      165,
+      160,
+      155,
+      150,
+      145,
+      140,
+      135,
+      130,
+      125,
+      120,
+      115,
+      110,
+      105,
+      100,
+      95,
+      90,
+      85,
+      80,
+      75,
+      70,
+      65,
+      60,
+      55,
+      50,
+      45,
+      40,
+      35,
+      30,
+      25,
+      20,
+      15,
+      10,
+      5
+    ]
+  },
+  "full_captions": [
+    {
+      "prompt_id": 1,
+      "prompt": "A plaza with a clock tower near the beach.",
+      "coco_image_id": 377393,
+      "coco_annotation_id": 733191,
+      "selection_sha256": "0000987b6ffb869ca76a17169fef454e2b8a156e959ddd1ae950bf4ff25858a1"
+    },
+    {
+      "prompt_id": 2,
+      "prompt": "A girl sitting next to three old suitcases.",
+      "coco_image_id": 437351,
+      "coco_annotation_id": 223212,
+      "selection_sha256": "0002d1fd5c7642e55ab4d113cd2a5d7e999c3ae85a24fc0b9f0389c07ad70677"
+    },
+    {
+      "prompt_id": 3,
+      "prompt": "A group of young men eating pizza in a restaurant.",
+      "coco_image_id": 209530,
+      "coco_annotation_id": 725925,
+      "selection_sha256": "0007033f6499b14e66d538772696c2aad219002dd85b26a36c767b0c0645e9c7"
+    },
+    {
+      "prompt_id": 4,
+      "prompt": "The large group of children are outside posing for a photo.",
+      "coco_image_id": 250282,
+      "coco_annotation_id": 510523,
+      "selection_sha256": "0008a005c2d6404c89b86d8e6007836000fac38d6d3dc5900317fa5126dff2c8"
+    },
+    {
+      "prompt_id": 5,
+      "prompt": "A woman that is sitting on a couch holding a remote.",
+      "coco_image_id": 445792,
+      "coco_annotation_id": 474052,
+      "selection_sha256": "00093931561dbafb5f1d0f07d0aa862b92c0ede86ca90b8f8d8b92aa8060b302"
+    },
+    {
+      "prompt_id": 6,
+      "prompt": "A toasted sandwich with sliced fruit and a fork.",
+      "coco_image_id": 304984,
+      "coco_annotation_id": 668618,
+      "selection_sha256": "0016136746e7ec93e45bce8cbe5d3e2daeb89e4101a62e2aaddfc141322495f8"
+    },
+    {
+      "prompt_id": 7,
+      "prompt": "A computer mouse sitting on top of a computer desk.",
+      "coco_image_id": 372466,
+      "coco_annotation_id": 734512,
+      "selection_sha256": "0019aa15a150ea92fd4f1acf6ba10db78ca689318ab544eade93fe1e6ad49777"
+    },
+    {
+      "prompt_id": 8,
+      "prompt": "some snow skiers one in a blue jacket the other white",
+      "coco_image_id": 414170,
+      "coco_annotation_id": 402400,
+      "selection_sha256": "001b3880023697e7a98cbdd6711be9d36ddbadf59d5ce0629249c714e89792a9"
+    },
+    {
+      "prompt_id": 9,
+      "prompt": "A boy skateboarding on a stake board ramp",
+      "coco_image_id": 187990,
+      "coco_annotation_id": 683411,
+      "selection_sha256": "001de7b6598cc482c7862ceab70028ca33631e23e2c86fe2ab2b168da9c22001"
+    },
+    {
+      "prompt_id": 10,
+      "prompt": "Two horses standing around n a field near a brick building",
+      "coco_image_id": 234807,
+      "coco_annotation_id": 739907,
+      "selection_sha256": "001fbb9322c4495cc6faf482ed990699e4a20b34ad77fc957372425e21791e78"
+    },
+    {
+      "prompt_id": 11,
+      "prompt": "A herd of cows standing on a grass covered hillside.",
+      "coco_image_id": 119038,
+      "coco_annotation_id": 588640,
+      "selection_sha256": "0029db9ebe185a994f252bee2ad1820abed0d06a80b2e21d55bae5a8cba2c688"
+    },
+    {
+      "prompt_id": 12,
+      "prompt": "a person riding a skate board on a city street",
+      "coco_image_id": 279278,
+      "coco_annotation_id": 393271,
+      "selection_sha256": "0036d265fffb4d1feb56fc320c2fcb80a3235e600d5ee55250b517840a871250"
+    },
+    {
+      "prompt_id": 13,
+      "prompt": "Red and white park bench sitting underneath a large tree.",
+      "coco_image_id": 551350,
+      "coco_annotation_id": 532069,
+      "selection_sha256": "003d86f7f8f8ae2b6df7a2f31692133411fe20d2848f57888a9d5cfe925d1fbb"
+    },
+    {
+      "prompt_id": 14,
+      "prompt": "Man in white outfit swinging a racket at a tennis ball.",
+      "coco_image_id": 493905,
+      "coco_annotation_id": 284062,
+      "selection_sha256": "00421ea0d9e52e4e98dd9fbd5c5b970c3762e39b71ff605b5a477e93fedf0714"
+    },
+    {
+      "prompt_id": 15,
+      "prompt": "a yellow and blue bus is on a busy street",
+      "coco_image_id": 124798,
+      "coco_annotation_id": 791826,
+      "selection_sha256": "004a670d65c91f57c746f592e43eab107a64963e2a1a3648a92e1d286217a6f2"
+    },
+    {
+      "prompt_id": 16,
+      "prompt": "A clock set up in front of windows where you can see the shadows of people inside.",
+      "coco_image_id": 331317,
+      "coco_annotation_id": 343883,
+      "selection_sha256": "00516946f1b8cb7658fefe811437a53e71551481ae8ccb39c12787446967e764"
+    },
+    {
+      "prompt_id": 17,
+      "prompt": "Person skiing on snowy slopes with wires above",
+      "coco_image_id": 357742,
+      "coco_annotation_id": 371471,
+      "selection_sha256": "0054e7986e61402fc648000dfe4dfd49f2bdefdd050c0c02e4fd0934fa468c57"
+    },
+    {
+      "prompt_id": 18,
+      "prompt": "A very tall brick clock tower with a clock on each of it's sides.",
+      "coco_image_id": 414676,
+      "coco_annotation_id": 734871,
+      "selection_sha256": "00561d720efe0331192e238ccb401d8ce0d0498f70cc7ee7100ed73246106c97"
+    },
+    {
+      "prompt_id": 19,
+      "prompt": "A ripe tangerine atop a worn wooden picnic table.",
+      "coco_image_id": 446117,
+      "coco_annotation_id": 673638,
+      "selection_sha256": "005eac63dffc34b25744fb248458e94aa633f7759d5a0485f2b7366a6f6be159"
+    },
+    {
+      "prompt_id": 20,
+      "prompt": "Two men holding wine glasses posing for a photo",
+      "coco_image_id": 418062,
+      "coco_annotation_id": 44180,
+      "selection_sha256": "0060791685086b55d584978f78cc679a762b14440f8e8a9fcda1d2616b2648ef"
+    },
+    {
+      "prompt_id": 21,
+      "prompt": "A tall clock sitting next to a fence and a forest.",
+      "coco_image_id": 179653,
+      "coco_annotation_id": 533623,
+      "selection_sha256": "0060f873e74934090344df44a5599cca640acc210fe60e8486e75161734b1c7e"
+    },
+    {
+      "prompt_id": 22,
+      "prompt": "The person with the tye dye shirt is choosing a seat.",
+      "coco_image_id": 545594,
+      "coco_annotation_id": 564526,
+      "selection_sha256": "0068f96278b67740d884cce5019fc751ddb1eefb01588bd386d8f28352042924"
+    },
+    {
+      "prompt_id": 23,
+      "prompt": "A plate full of noodles and broccoli, next to a knife and fork.",
+      "coco_image_id": 352900,
+      "coco_annotation_id": 822504,
+      "selection_sha256": "006e61d632c9b043c3c1e20f3980841dd3e533b7baba4184cd4c89cfa262f3f9"
+    },
+    {
+      "prompt_id": 24,
+      "prompt": "A highway at dusk with cars traveling between cities.",
+      "coco_image_id": 225532,
+      "coco_annotation_id": 205327,
+      "selection_sha256": "0076fd09f7c7a7a63181497a8c4d778c236610d9f060d2017407e02ce3fe30a8"
+    },
+    {
+      "prompt_id": 25,
+      "prompt": "This is a field of giraffes roaming together.",
+      "coco_image_id": 450758,
+      "coco_annotation_id": 824162,
+      "selection_sha256": "00860840bb31d0f02a058cfa2676a4e075d0304ac34c66c0c95aeae2af657cc4"
+    },
+    {
+      "prompt_id": 26,
+      "prompt": "A man sits on top of a toilet.",
+      "coco_image_id": 408696,
+      "coco_annotation_id": 379496,
+      "selection_sha256": "008c35da7537c8e09eb206c380c347649314b431779f3413ef9f6247a15eb2d4"
+    },
+    {
+      "prompt_id": 27,
+      "prompt": "Three persons seated on a bench near a pool of water",
+      "coco_image_id": 420916,
+      "coco_annotation_id": 672698,
+      "selection_sha256": "0090e6958cb069316155eb45609b380549de52d5ebe4ccd8c1deff9c1a3af5bd"
+    },
+    {
+      "prompt_id": 28,
+      "prompt": "a number of cows behind a fence near one another",
+      "coco_image_id": 415990,
+      "coco_annotation_id": 782262,
+      "selection_sha256": "0092c79f3759f8f32b476354be0a1538232857fdd63a8eaf1c1868b3b5e78f8e"
+    },
+    {
+      "prompt_id": 29,
+      "prompt": "A town square that has a skateboarding ramp that a boy is using.",
+      "coco_image_id": 176799,
+      "coco_annotation_id": 743144,
+      "selection_sha256": "009d6da1ba5805aa48f059aac7a6163a6deee7cfc223864a7e6e99022f104d67"
+    },
+    {
+      "prompt_id": 30,
+      "prompt": "A woman holding a tennis racket in her hand.",
+      "coco_image_id": 515828,
+      "coco_annotation_id": 742473,
+      "selection_sha256": "009e9b2ba0717cc7283e600418327e56ed9abcc9a3bf5db34058529a6c48c0b4"
+    },
+    {
+      "prompt_id": 31,
+      "prompt": "A sign advertising The Cave Restaurant and Lounge",
+      "coco_image_id": 404601,
+      "coco_annotation_id": 742340,
+      "selection_sha256": "00a2a4d16eb06e82f18b6473d6a11e63e2778eba51e17879d0b6e2c012aabd64"
+    },
+    {
+      "prompt_id": 32,
+      "prompt": "A shot of the blue water with people flying a kite.",
+      "coco_image_id": 459809,
+      "coco_annotation_id": 437103,
+      "selection_sha256": "00a3ed38bcb7b5a8fd8f1b57eb0f30a7225204dacbfe83c2e32c4d13a4025ff3"
+    },
+    {
+      "prompt_id": 33,
+      "prompt": "a open field with large elephants standing in it.",
+      "coco_image_id": 108864,
+      "coco_annotation_id": 343556,
+      "selection_sha256": "00af45b5d18565ee3862235df9a2e8d48827fe1a3d32027029c040ec00bec93c"
+    },
+    {
+      "prompt_id": 34,
+      "prompt": "A close up of two pastries and a cup of coffee.",
+      "coco_image_id": 183965,
+      "coco_annotation_id": 704955,
+      "selection_sha256": "00b7161f305f074760258171da7d972ab025180732c1935952de2803ca09dba1"
+    },
+    {
+      "prompt_id": 35,
+      "prompt": "A woman holding a child wrapped in a towel brushing her teeth.",
+      "coco_image_id": 500565,
+      "coco_annotation_id": 285753,
+      "selection_sha256": "00b8cccb2fe45e2192ececd6139ac5cd4d9141ffe91e6084037b6bb6dd203ec8"
+    },
+    {
+      "prompt_id": 36,
+      "prompt": "The old fashioned train is going over the bridge.",
+      "coco_image_id": 579818,
+      "coco_annotation_id": 574768,
+      "selection_sha256": "00beb86c3084a53e754610c757c5a1c9c4bb59d74ee4f12f6c9cd6d284665de2"
+    },
+    {
+      "prompt_id": 37,
+      "prompt": "a close up of a child on a couch",
+      "coco_image_id": 422670,
+      "coco_annotation_id": 349076,
+      "selection_sha256": "00ca188d093ae0a19ab24be5cefff3ec4b8603ec325207f826cf15679d5b3256"
+    },
+    {
+      "prompt_id": 38,
+      "prompt": "A couple of elephants standing in the water.",
+      "coco_image_id": 210708,
+      "coco_annotation_id": 307432,
+      "selection_sha256": "00cf837dea2e2a7f092b64b9180a151f6ff739deb2e3fb7bafc9c0516a00e3ea"
+    },
+    {
+      "prompt_id": 39,
+      "prompt": "Couple of people standing at an intersection waiting to cross.",
+      "coco_image_id": 11197,
+      "coco_annotation_id": 657677,
+      "selection_sha256": "00d4d9fa2fcec7c8ed287802a8d931914cbb67858eb9b2aea881bd3e1c62f9e1"
+    },
+    {
+      "prompt_id": 40,
+      "prompt": "Two young people standing in a living room holding game controllers.",
+      "coco_image_id": 465549,
+      "coco_annotation_id": 627882,
+      "selection_sha256": "00da23d8587e66b0dce0365de0caf48e9a1774ea8a341dde22ac5e8acda844d8"
+    },
+    {
+      "prompt_id": 41,
+      "prompt": "A vase sitting on top of a table with flowers in it.",
+      "coco_image_id": 467315,
+      "coco_annotation_id": 637198,
+      "selection_sha256": "00e4ea7028f58555e449bf7c676f36bd1a0530134d8e04c8110e5abc439268ce"
+    },
+    {
+      "prompt_id": 42,
+      "prompt": "TWO GIRAFFES STANDING IN THE SHADE OF A TREE.",
+      "coco_image_id": 349302,
+      "coco_annotation_id": 74615,
+      "selection_sha256": "00e7f4790374b2e7febf70041b6c8fbf07f867e8b65ab39d6f6c0146655bbab6"
+    },
+    {
+      "prompt_id": 43,
+      "prompt": "a yellow white and black bus and some people",
+      "coco_image_id": 128372,
+      "coco_annotation_id": 427953,
+      "selection_sha256": "00e98ae7343babc08ca1058fc7aca7a29ff1a3967f9e4f596d0fe1cc41689212"
+    },
+    {
+      "prompt_id": 44,
+      "prompt": "A colorful but blurry street scene at night features a car driving through an intersection.",
+      "coco_image_id": 558558,
+      "coco_annotation_id": 22565,
+      "selection_sha256": "00e9a9b2bf4f386e15b49663a3887d06c85b6652739d258d9f9c71837d47fcb2"
+    },
+    {
+      "prompt_id": 45,
+      "prompt": "A cat sleeping on the ground using a shoe as a pillow.",
+      "coco_image_id": 18833,
+      "coco_annotation_id": 809289,
+      "selection_sha256": "00ecb83db7b357f058059c23344198a9e61eb0e7c5106288225ccfe815ce77b0"
+    },
+    {
+      "prompt_id": 46,
+      "prompt": "a number of dogs running in a field with people on a bench",
+      "coco_image_id": 372819,
+      "coco_annotation_id": 468268,
+      "selection_sha256": "00f12e30c603ccc2cc925fffd21595eb8e177e7b080c1069392e16aa613c1807"
+    },
+    {
+      "prompt_id": 47,
+      "prompt": "Two women play a game in a living room.",
+      "coco_image_id": 215259,
+      "coco_annotation_id": 253582,
+      "selection_sha256": "00f5fc986b92f3e1f25af8f0100a4f3403e5cc71aa895b36ce0de745f780e5a4"
+    },
+    {
+      "prompt_id": 48,
+      "prompt": "A man standing in a public area near some other people",
+      "coco_image_id": 352684,
+      "coco_annotation_id": 382820,
+      "selection_sha256": "00fa1b1e450822c37dbf80f49133bc15953870c4887ffe3d874ff4a08346f424"
+    },
+    {
+      "prompt_id": 49,
+      "prompt": "A hot dog on a bun covered in ketchup and mustard.",
+      "coco_image_id": 311950,
+      "coco_annotation_id": 95825,
+      "selection_sha256": "00fb48fac2351b06379581188dfef94174552a1d3e531b7c4a979e325b1100d7"
+    },
+    {
+      "prompt_id": 50,
+      "prompt": "A train is traveling along a stretch of track.",
+      "coco_image_id": 440617,
+      "coco_annotation_id": 261518,
+      "selection_sha256": "00fe12a4566d8760ebf39b896fc85009667e633d16f2c33bbbad0b4fa21beb98"
+    },
+    {
+      "prompt_id": 51,
+      "prompt": "Several different fire hydrants that have been painted various colors.",
+      "coco_image_id": 338191,
+      "coco_annotation_id": 469669,
+      "selection_sha256": "01030a9173229dc625040d9f7d5733aacfee28354ca5426e9f567f61624eaefd"
+    },
+    {
+      "prompt_id": 52,
+      "prompt": "A cat is playing with a plan in a park.",
+      "coco_image_id": 222235,
+      "coco_annotation_id": 127936,
+      "selection_sha256": "01074094948661f8cb9c3079edf36a3d759ecc05a001911a15e91dd5ba4bdb63"
+    },
+    {
+      "prompt_id": 53,
+      "prompt": "Fruits and vegetables are being sold in a market.",
+      "coco_image_id": 378873,
+      "coco_annotation_id": 145149,
+      "selection_sha256": "010ae864c98b8706a9854b66381de07c4a3e11015dfd6964b61de023e8324c4c"
+    },
+    {
+      "prompt_id": 54,
+      "prompt": "People stand around an antique motorcycle in a grassy area.",
+      "coco_image_id": 308631,
+      "coco_annotation_id": 70908,
+      "selection_sha256": "011120457fd5245bc3964b179d320726733da23f3c1389b2955fc5d97a25029b"
+    },
+    {
+      "prompt_id": 55,
+      "prompt": "An unattended office containing several computers and a chair.",
+      "coco_image_id": 189820,
+      "coco_annotation_id": 723695,
+      "selection_sha256": "011a45558b315588ee5da4256eea9b90dd44e05bbdcf5d4d3776f03e0a0bc5c7"
+    },
+    {
+      "prompt_id": 56,
+      "prompt": "A person holding a plate with food",
+      "coco_image_id": 105335,
+      "coco_annotation_id": 533753,
+      "selection_sha256": "011ab176fe33877d9ff4751cb32a8f2cb18e8b8d368c9d24798813accfb8f40b"
+    },
+    {
+      "prompt_id": 57,
+      "prompt": "A man is taking a picture of himself in the bathroom using the mirror for a reflection.",
+      "coco_image_id": 384808,
+      "coco_annotation_id": 591209,
+      "selection_sha256": "011dd3fcf1bd07537b6e5e261d7848e2e9b28b58ea076f23b97ec34e709f702e"
+    },
+    {
+      "prompt_id": 58,
+      "prompt": "Black and white photo of cows near a windmill, house and shed.",
+      "coco_image_id": 221155,
+      "coco_annotation_id": 429095,
+      "selection_sha256": "01234ca7f25ffc87dc1582402eb771b6b76f84612e211d2113397f5df6bb44a3"
+    },
+    {
+      "prompt_id": 59,
+      "prompt": "a girl toddler laying on a day bed",
+      "coco_image_id": 468577,
+      "coco_annotation_id": 767447,
+      "selection_sha256": "0123650587bd38e6f57964aa653d0127bd436e7e3be9d2ba974439b7aa8d32f0"
+    },
+    {
+      "prompt_id": 60,
+      "prompt": "Four surfers are trying to catch a wave as they stand.",
+      "coco_image_id": 295316,
+      "coco_annotation_id": 754855,
+      "selection_sha256": "0127d5db8b29c3020fb1b89ea051357bda673f747d82e7ae868348ccc6ecdafc"
+    },
+    {
+      "prompt_id": 61,
+      "prompt": "A woman standing in front of a cow explaining a milking machine to a group of people.",
+      "coco_image_id": 114907,
+      "coco_annotation_id": 721472,
+      "selection_sha256": "0128f54e3319630fa5395f6225b511867179d1ba326eac5794f171627ec48865"
+    },
+    {
+      "prompt_id": 62,
+      "prompt": "A man riding a skateboard down a cement ramp.",
+      "coco_image_id": 245320,
+      "coco_annotation_id": 729815,
+      "selection_sha256": "012d0c10ec7c9dcf1ba647d689cbb1d8de77f80e4ca90961cc6e000a93151535"
+    },
+    {
+      "prompt_id": 63,
+      "prompt": "A little girl sitting on top of a bed next to a lamp.",
+      "coco_image_id": 46048,
+      "coco_annotation_id": 171090,
+      "selection_sha256": "012ef66c27468e68562955b7fc13a1ae04e09a093abddbfd748c0f41951a6405"
+    },
+    {
+      "prompt_id": 64,
+      "prompt": "A bed and chair sitting next to a window in a bedroom.",
+      "coco_image_id": 464358,
+      "coco_annotation_id": 250704,
+      "selection_sha256": "0132c3369785ab47a863187fc9d72153517a10cdcb67a3b077c2950c94ee2985"
+    },
+    {
+      "prompt_id": 65,
+      "prompt": "a white kitchen with a ceiling fan a stove and refrigerator",
+      "coco_image_id": 40471,
+      "coco_annotation_id": 51424,
+      "selection_sha256": "0139949cf57578068c3e2db2d142c9193c11d71da54a50b53bbeac91009487d6"
+    },
+    {
+      "prompt_id": 66,
+      "prompt": "Two owls sitting together on a tree branch.",
+      "coco_image_id": 149622,
+      "coco_annotation_id": 266504,
+      "selection_sha256": "013a21c25f6c21ce429fa3fdb3e16a1b547f9235ef13deb6a539e80c59bbb65b"
+    },
+    {
+      "prompt_id": 67,
+      "prompt": "A person on some skis in the water.",
+      "coco_image_id": 377113,
+      "coco_annotation_id": 458836,
+      "selection_sha256": "013e237ec60667abcae41e6a609210c312233c2d7e5db2504709444417325a50"
+    },
+    {
+      "prompt_id": 68,
+      "prompt": "A shower base is installed as a bathroom undergoes renovations.",
+      "coco_image_id": 466085,
+      "coco_annotation_id": 40179,
+      "selection_sha256": "013e251bbc8e33b0a2f071a135c395cd748bf34495ee5ae3ec0a5176016e3371"
+    },
+    {
+      "prompt_id": 69,
+      "prompt": "a couple of pans you would use to pee in",
+      "coco_image_id": 35770,
+      "coco_annotation_id": 785347,
+      "selection_sha256": "01418bbcc538e2951fbec01849e26bb9af9abd4e51f6d8fcd8ece57b59d95fe2"
+    },
+    {
+      "prompt_id": 70,
+      "prompt": "A woman checks out a motorcycle in a parking lot",
+      "coco_image_id": 146667,
+      "coco_annotation_id": 190915,
+      "selection_sha256": "014370362de766fc8a4edfdf597be8a93a243adeb98e22a901f4406a4923af6f"
+    },
+    {
+      "prompt_id": 71,
+      "prompt": "A man is eating some food at a table.",
+      "coco_image_id": 400794,
+      "coco_annotation_id": 401427,
+      "selection_sha256": "0147927da99011fd0b1b8ebdea6cd819997bdd295474f291a927c33f193a2f60"
+    },
+    {
+      "prompt_id": 72,
+      "prompt": "Two college age boys playing Wii while others look on",
+      "coco_image_id": 300341,
+      "coco_annotation_id": 574673,
+      "selection_sha256": "014ef81dc4290a51c26328f20cb8c422fdb9ca91d527673e501a6444572d938e"
+    },
+    {
+      "prompt_id": 73,
+      "prompt": "A train is traveling quickly as a group of people look on.",
+      "coco_image_id": 471023,
+      "coco_annotation_id": 647568,
+      "selection_sha256": "015d781a8eb178f77e76aa4aaea79f45518538e58a23643680f393643e084f74"
+    },
+    {
+      "prompt_id": 74,
+      "prompt": "a person jumping a snow board in the air",
+      "coco_image_id": 425906,
+      "coco_annotation_id": 603924,
+      "selection_sha256": "016d618b3101c6d852cea60e40b40ef74a2e80f87b6b23723741987d31872d60"
+    },
+    {
+      "prompt_id": 75,
+      "prompt": "The dog is catching the Frisbee in mid air in the yard.",
+      "coco_image_id": 17029,
+      "coco_annotation_id": 781941,
+      "selection_sha256": "016da7c7f2938d28fe2ae7fff3ed71a591551e686cfaf615fecec064e976274b"
+    },
+    {
+      "prompt_id": 76,
+      "prompt": "A train pulling into a station outside during the day.",
+      "coco_image_id": 134722,
+      "coco_annotation_id": 798929,
+      "selection_sha256": "016e2cc282c699aac3a1b4e1ca05f712a1fe765794d5a8b350dff3235bc267ec"
+    },
+    {
+      "prompt_id": 77,
+      "prompt": "A toilet seat behind a tree in the open outdoor.",
+      "coco_image_id": 89761,
+      "coco_annotation_id": 411869,
+      "selection_sha256": "016f46f96c0a99425b003838528ff99815b2fbdb6dcadef708314556b2be1be1"
+    },
+    {
+      "prompt_id": 78,
+      "prompt": "A man walking his dog on a quiet country road.",
+      "coco_image_id": 324158,
+      "coco_annotation_id": 312860,
+      "selection_sha256": "016f6e5a6007263e9a8817ed011f87d958eaba2c57d6378231545a030945da33"
+    },
+    {
+      "prompt_id": 79,
+      "prompt": "A little girl is using the toy brush for a chew toy rather than brushing the teddy.",
+      "coco_image_id": 92091,
+      "coco_annotation_id": 66733,
+      "selection_sha256": "017675a2d47197f149601aaea27681f8083079140afcda9c005d00989bca1da6"
+    },
+    {
+      "prompt_id": 80,
+      "prompt": "Large group of little kids and adults sitting and surrounding a long table with blue plates.",
+      "coco_image_id": 122962,
+      "coco_annotation_id": 382354,
+      "selection_sha256": "017738faeadc0f2651511601843ff8b381fe83a3977ca716b9bb33c42d5e4421"
+    },
+    {
+      "prompt_id": 81,
+      "prompt": "Two people are riding elephants beside some trees.",
+      "coco_image_id": 267191,
+      "coco_annotation_id": 435390,
+      "selection_sha256": "0179705a4a9080f6b8fc6312db85bde5df4fa26205397baed18f5ffc37765ea9"
+    },
+    {
+      "prompt_id": 82,
+      "prompt": "a man laying in bed with a child reading a book",
+      "coco_image_id": 317999,
+      "coco_annotation_id": 17043,
+      "selection_sha256": "017e41629278c164890d51d4c8a8049c68d08721c86e598d1ecbf58b9faf038c"
+    },
+    {
+      "prompt_id": 83,
+      "prompt": "A tugboat is pulling another boat in the middle of a water.",
+      "coco_image_id": 144932,
+      "coco_annotation_id": 667298,
+      "selection_sha256": "018f0b5363930615bbd55573cd4a17e32757d3e2fe092554b0499041b9eeafe6"
+    },
+    {
+      "prompt_id": 84,
+      "prompt": "A brown bird perched on top of a metal fence.",
+      "coco_image_id": 407518,
+      "coco_annotation_id": 621423,
+      "selection_sha256": "018f1beb34051e5a55570b6cdf416053ad3dc374b7e0c4b2988913e045296e49"
+    },
+    {
+      "prompt_id": 85,
+      "prompt": "A wooden table holding two vases of flowers.",
+      "coco_image_id": 213224,
+      "coco_annotation_id": 409283,
+      "selection_sha256": "0194a560d0343035ea047cdd7bc73521b41fe22311f5c03be9f19144dbd38dbc"
+    },
+    {
+      "prompt_id": 86,
+      "prompt": "A barber shop with a young child getting a haircut.",
+      "coco_image_id": 297562,
+      "coco_annotation_id": 24826,
+      "selection_sha256": "019848e2e9c8a8c3689aaa3e60e2670059e4f56b5780e5d0102be31873a3b9e1"
+    },
+    {
+      "prompt_id": 87,
+      "prompt": "A man fixing a toilet in a black and white photo.",
+      "coco_image_id": 3156,
+      "coco_annotation_id": 746718,
+      "selection_sha256": "019b724fae064da834cc3139cfaa09bafcd25b2c9bdce6fe9e37d9666c3717e2"
+    },
+    {
+      "prompt_id": 88,
+      "prompt": "Pair of surfers paddling out to open ocean.",
+      "coco_image_id": 214703,
+      "coco_annotation_id": 626053,
+      "selection_sha256": "01a01169a311034bc2492c85398aff7aad3ea34caa94566590874819256dd884"
+    },
+    {
+      "prompt_id": 89,
+      "prompt": "A man is searching for food in a refrigerator.",
+      "coco_image_id": 425226,
+      "coco_annotation_id": 715136,
+      "selection_sha256": "01a4545178f56382aed69c38d9b175fcd09c7077c7dab3997283346da71d63e3"
+    },
+    {
+      "prompt_id": 90,
+      "prompt": "A person holds a plastic hot dog in a plastic bun.",
+      "coco_image_id": 283268,
+      "coco_annotation_id": 196727,
+      "selection_sha256": "01a727275242e26e761d0dce2d471e8abbbaaeadd41bd7088c6f187d4a12fc84"
+    },
+    {
+      "prompt_id": 91,
+      "prompt": "A jet fighter style airplane parked near a crowd of people who are walking about.",
+      "coco_image_id": 504000,
+      "coco_annotation_id": 795115,
+      "selection_sha256": "01b13d49b94b0f7826b5fda2eb45553a45a1272817017dd41f7f0a7a3ce1a431"
+    },
+    {
+      "prompt_id": 92,
+      "prompt": "A landscape view of a railroad yard and train",
+      "coco_image_id": 100274,
+      "coco_annotation_id": 500309,
+      "selection_sha256": "01b19a1012a26007f4127e41cb888299b8fc272db6ba5656ea666f639f9e82f4"
+    },
+    {
+      "prompt_id": 93,
+      "prompt": "A room with a large cabinet filled with white towels.",
+      "coco_image_id": 370818,
+      "coco_annotation_id": 665849,
+      "selection_sha256": "01b3e016177defc4ad749a575eb1ef7321720811a3995192c9ef4e54ccb2608f"
+    },
+    {
+      "prompt_id": 94,
+      "prompt": "A woman on skis standing sideways in the snow.",
+      "coco_image_id": 327605,
+      "coco_annotation_id": 760608,
+      "selection_sha256": "01c0060b2b06e73052181e2ba1784d84f15b388ba852fad98050b08316d69e18"
+    },
+    {
+      "prompt_id": 95,
+      "prompt": "a man on a surfboard in the water at the beach",
+      "coco_image_id": 278973,
+      "coco_annotation_id": 673731,
+      "selection_sha256": "01c2bdfa9e849018c1a19c1e7b30ac9924c154424be8a0c5c0a01c397070bc44"
+    },
+    {
+      "prompt_id": 96,
+      "prompt": "A small office with a laptop, computer, and a printer.",
+      "coco_image_id": 154705,
+      "coco_annotation_id": 474482,
+      "selection_sha256": "01c6442849a5c2a708f6d74fd37d577099be5d66fc9ce3b45830a289685b20a7"
+    },
+    {
+      "prompt_id": 97,
+      "prompt": "A man stands poised with a baseball bat.",
+      "coco_image_id": 427077,
+      "coco_annotation_id": 379191,
+      "selection_sha256": "01c68765ec4c181d821f1fcd19636b39df6286d4ef6a37e88fd8de9d8986b30d"
+    },
+    {
+      "prompt_id": 98,
+      "prompt": "an image of a female tennis player that is returning a serve",
+      "coco_image_id": 229849,
+      "coco_annotation_id": 276845,
+      "selection_sha256": "01c7e8c3020c24555734966c8ac8f3511226c61d911f45aa5e1fdddd404223b7"
+    },
+    {
+      "prompt_id": 99,
+      "prompt": "A lady wearing a pink shoe and blue jeans.",
+      "coco_image_id": 48153,
+      "coco_annotation_id": 49132,
+      "selection_sha256": "01cb0a199909ff39d87737e2db703514bca800cec603efcdda3f7426114842ea"
+    },
+    {
+      "prompt_id": 100,
+      "prompt": "Some children who are playing video games together.",
+      "coco_image_id": 518770,
+      "coco_annotation_id": 517996,
+      "selection_sha256": "01cc372549497161b40781af6b1e36cb6764d8a034a22b775d3a0d426f35125d"
+    },
+    {
+      "prompt_id": 101,
+      "prompt": "A police man on a motorcycle is idle in front of a bush.",
+      "coco_image_id": 230008,
+      "coco_annotation_id": 60801,
+      "selection_sha256": "01d1e863fd5ef901bd5d02788f99c391c4ba50a76705aa99c97453f730d856b1"
+    },
+    {
+      "prompt_id": 102,
+      "prompt": "A large passenger boat is floating down a canal.",
+      "coco_image_id": 378139,
+      "coco_annotation_id": 176772,
+      "selection_sha256": "01d986edb3be7cc7bfbeecbb8dd14f4d183519351cc8c0d52a1db988ac3fcc17"
+    },
+    {
+      "prompt_id": 103,
+      "prompt": "A group of boys wearing black and red uniforms and black boots carries black umbrellas.",
+      "coco_image_id": 477288,
+      "coco_annotation_id": 78584,
+      "selection_sha256": "01da35dc2cedeb3b8dcffaadce85a1daee441afe57f1431fba6105484b932eb5"
+    },
+    {
+      "prompt_id": 104,
+      "prompt": "A brown building has graffiti on the side.",
+      "coco_image_id": 528977,
+      "coco_annotation_id": 341454,
+      "selection_sha256": "01db5fddddaa44f5cb01131e1030be59dbdae8747a3489a710880b93da37665d"
+    },
+    {
+      "prompt_id": 105,
+      "prompt": "Metal jar holding scissors, ladles, and tongs on a counter.",
+      "coco_image_id": 550322,
+      "coco_annotation_id": 237951,
+      "selection_sha256": "01db82138e54546150c41a09c14ea722a81819da4acf3e6c2631fe25e3624664"
+    },
+    {
+      "prompt_id": 106,
+      "prompt": "Young child looking enthused over some dessert on table",
+      "coco_image_id": 99810,
+      "coco_annotation_id": 771157,
+      "selection_sha256": "01dbc38e358884a3031da8126dc9668eaa7a943fb5abaa0fd76f2c0acad866c2"
+    },
+    {
+      "prompt_id": 107,
+      "prompt": "A man wearing black skiing down a slope.",
+      "coco_image_id": 544444,
+      "coco_annotation_id": 279903,
+      "selection_sha256": "01e104633a41a127e161fcf1a9ce6de5685b6110b3ff3219ed23d395dea868d4"
+    },
+    {
+      "prompt_id": 108,
+      "prompt": "A small piece of dessert sitting on a gray plate.",
+      "coco_image_id": 119677,
+      "coco_annotation_id": 772008,
+      "selection_sha256": "01e5092099f7f022dc716c379ec8492d6aaf9e9d6e5cc5fadb6f882b397b93a2"
+    },
+    {
+      "prompt_id": 109,
+      "prompt": "Closeup of a white and yellow vase with a red circle at the bottom.",
+      "coco_image_id": 521601,
+      "coco_annotation_id": 314100,
+      "selection_sha256": "01e92bc1fc906fc9ab2de26acd518961cbe3dd503a2e2dd066f54a618ac479ac"
+    },
+    {
+      "prompt_id": 110,
+      "prompt": "A bench in the middle of a lush, green forest.",
+      "coco_image_id": 472030,
+      "coco_annotation_id": 552865,
+      "selection_sha256": "01ef6e9b27c92a220ef025ad328c4f17e436de562831e749a93d6c8d73f77052"
+    },
+    {
+      "prompt_id": 111,
+      "prompt": "A bus and a few cars are riding in the rain.",
+      "coco_image_id": 84170,
+      "coco_annotation_id": 142956,
+      "selection_sha256": "01efa5ba76f6f2bb0c3bd60988702225e9d1db7fdc4137dd2d4254b1606d2606"
+    },
+    {
+      "prompt_id": 112,
+      "prompt": "A camera sits on a tripod connected to a laptop.",
+      "coco_image_id": 11813,
+      "coco_annotation_id": 651742,
+      "selection_sha256": "01f44e607dac680e343f7a62effb434f91853258c3423116578ffcd6d15e9372"
+    },
+    {
+      "prompt_id": 113,
+      "prompt": "A group of women siting around a cat as they pet it.",
+      "coco_image_id": 176857,
+      "coco_annotation_id": 681449,
+      "selection_sha256": "01fb6a3dabff3efcdc9f39e158105cf7507fb7eaa79a44d961fa645978944bbc"
+    },
+    {
+      "prompt_id": 114,
+      "prompt": "A plate topped with vegetables, meat and fruit.",
+      "coco_image_id": 493799,
+      "coco_annotation_id": 165510,
+      "selection_sha256": "01fe8b049a99c73d6dd08ef664b32293235de929d2d432954f39df4686d96a4c"
+    },
+    {
+      "prompt_id": 115,
+      "prompt": "two zebras are walking through a field together",
+      "coco_image_id": 454750,
+      "coco_annotation_id": 418498,
+      "selection_sha256": "02008abbb79a4a48a0eba4792999aac6ddeeaf5fc0c86580a247ed2c01153b13"
+    },
+    {
+      "prompt_id": 116,
+      "prompt": "The table has been decorated with a very modern look.",
+      "coco_image_id": 140076,
+      "coco_annotation_id": 791997,
+      "selection_sha256": "020675f35742558850ca5888411f6609c167a86bb24548d3f17e7d6bfe6e4cb5"
+    },
+    {
+      "prompt_id": 117,
+      "prompt": "A colorful living area with living room, dining room and a kitchen.",
+      "coco_image_id": 543047,
+      "coco_annotation_id": 59897,
+      "selection_sha256": "02068d1bdca5bec321f2a0068e3175174559562cc3d97151b5885ca846362bc0"
+    },
+    {
+      "prompt_id": 118,
+      "prompt": "A person with an umbrella and two dogs walking in the snow.",
+      "coco_image_id": 512836,
+      "coco_annotation_id": 15673,
+      "selection_sha256": "021723b48e7e95f77b3f55019b665fd71c921407c61739f1def76622f22982b3"
+    },
+    {
+      "prompt_id": 119,
+      "prompt": "An elephant eating something from a hanging net.",
+      "coco_image_id": 286503,
+      "coco_annotation_id": 325661,
+      "selection_sha256": "0219c4547867a3479ca25f815f969a83ef5d570e1322f9f68db861ae6c1d06a9"
+    },
+    {
+      "prompt_id": 120,
+      "prompt": "Person on motorcycle in a very scenic rock area.",
+      "coco_image_id": 427338,
+      "coco_annotation_id": 132245,
+      "selection_sha256": "021de35c66ec934ba871c6cff158861a7901b80f3583771fc8d1011851eff94d"
+    },
+    {
+      "prompt_id": 121,
+      "prompt": "THREE GIRAFFES STANDING NEAR A TREE IN A FOREST.",
+      "coco_image_id": 235252,
+      "coco_annotation_id": 124560,
+      "selection_sha256": "022263c95492606908afe79b66657720622a6d5cdac01f6b951be53d542f1837"
+    },
+    {
+      "prompt_id": 122,
+      "prompt": "A white and gray bird soaring over the blue ocean.",
+      "coco_image_id": 236690,
+      "coco_annotation_id": 121895,
+      "selection_sha256": "02259b58239a277120a6adfb4175ddc505ba99f34e99b31cbdbabd788478330b"
+    },
+    {
+      "prompt_id": 123,
+      "prompt": "A hand with scissors cutting into some sheets of paper.",
+      "coco_image_id": 255483,
+      "coco_annotation_id": 272310,
+      "selection_sha256": "0228ae3687702da097c6e53aa523b160d5fa68d35a3d921d6909debd4897bcda"
+    },
+    {
+      "prompt_id": 124,
+      "prompt": "a close up of a train with a view inside",
+      "coco_image_id": 482978,
+      "coco_annotation_id": 311376,
+      "selection_sha256": "0231e0d278cb1d697be58f78bac4b6640e1ebd0f55130ef0614c506171a8a732"
+    },
+    {
+      "prompt_id": 125,
+      "prompt": "a conveyor belt with a lot of donuts getting fried up",
+      "coco_image_id": 254016,
+      "coco_annotation_id": 484117,
+      "selection_sha256": "023e5b61a0c9876aa8c40407346a6a1a34c07508fb483221bfb08991125fceda"
+    },
+    {
+      "prompt_id": 126,
+      "prompt": "A man holding a tennis racket picks rubs his eye.",
+      "coco_image_id": 257865,
+      "coco_annotation_id": 244220,
+      "selection_sha256": "0248c9bbb2e9b8f65eea380206109690a39779b443b3432b50e97a41b7d6fbcf"
+    },
+    {
+      "prompt_id": 127,
+      "prompt": "A black and white cat laying next to a remote control.",
+      "coco_image_id": 476810,
+      "coco_annotation_id": 662011,
+      "selection_sha256": "024d7669c5f83bca35335eb41de105a5527933e15c49f17235fe530c4061fba7"
+    },
+    {
+      "prompt_id": 128,
+      "prompt": "a group of people on some horses that are standing on a road.",
+      "coco_image_id": 431876,
+      "coco_annotation_id": 278723,
+      "selection_sha256": "024e7da2de397f3549cf12387204c78199b35681a5793f7c9490e58ac3e7bb86"
+    }
+  ],
+  "caption_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128
+  ],
+  "seeds": [
+    1970846063,
+    1820378616,
+    799949279,
+    897419222
+  ],
+  "arm_order": [
+    "reference",
+    "default",
+    "full",
+    "half"
+  ],
+  "historical_control_anchors": [
+    {
+      "case": "p0003_s1975576345",
+      "prompt": {
+        "prompt_id": 3,
+        "prompt": "A gray and white kitten sitting in a bathroom sink.",
+        "coco_image_id": 209747,
+        "coco_annotation_id": 85477,
+        "selection_sha256": "0ccc822d217c3ce8d8627db22b3a7b18e5b613f8fd72d2e834c007dd8a2ee412"
+      },
+      "seed": 1975576345
+    },
+    {
+      "case": "p0003_s94706340",
+      "prompt": {
+        "prompt_id": 3,
+        "prompt": "A gray and white kitten sitting in a bathroom sink.",
+        "coco_image_id": 209747,
+        "coco_annotation_id": 85477,
+        "selection_sha256": "0ccc822d217c3ce8d8627db22b3a7b18e5b613f8fd72d2e834c007dd8a2ee412"
+      },
+      "seed": 94706340
+    },
+    {
+      "case": "p0003_s1220745216",
+      "prompt": {
+        "prompt_id": 3,
+        "prompt": "A gray and white kitten sitting in a bathroom sink.",
+        "coco_image_id": 209747,
+        "coco_annotation_id": 85477,
+        "selection_sha256": "0ccc822d217c3ce8d8627db22b3a7b18e5b613f8fd72d2e834c007dd8a2ee412"
+      },
+      "seed": 1220745216
+    },
+    {
+      "case": "p0003_s508376101",
+      "prompt": {
+        "prompt_id": 3,
+        "prompt": "A gray and white kitten sitting in a bathroom sink.",
+        "coco_image_id": 209747,
+        "coco_annotation_id": 85477,
+        "selection_sha256": "0ccc822d217c3ce8d8627db22b3a7b18e5b613f8fd72d2e834c007dd8a2ee412"
+      },
+      "seed": 508376101
+    }
+  ],
+  "bootstrap_seed": 2026112021,
+  "bootstrap_draws": 100000,
+  "reference_nfe": 200,
+  "full_generation_calls": 125440,
+  "replay_calls": 60
+}

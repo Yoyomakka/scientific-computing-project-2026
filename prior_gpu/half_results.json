@@ -1,0 +1,114 @@
+{
+  "cases": 512,
+  "captions": 128,
+  "seeds": [
+    1970846063,
+    1820378616,
+    799949279,
+    897419222
+  ],
+  "reference": "matched native UniPC-200",
+  "means": {
+    "half": {
+      "mse": 0.016319299901738304,
+      "lpips": 0.221225209748809
+    },
+    "full": {
+      "mse": 0.017616754157188552,
+      "lpips": 0.2300551219996123
+    },
+    "default": {
+      "mse": 0.019862687861120776,
+      "lpips": 0.25421791622648016
+    }
+  },
+  "family": "98.75% marginal whole-caption percentile intervals for four jointly frozen comparisons",
+  "contrasts": [
+    {
+      "comparator": "full",
+      "endpoint": "mse",
+      "comparator_minus_half": 0.0012974542554502477,
+      "lower": -0.0010311239233502076,
+      "upper": 0.004756890699081851,
+      "captions_favoring_half": 95,
+      "captions_equal": 0
+    },
+    {
+      "comparator": "full",
+      "endpoint": "lpips",
+      "comparator_minus_half": 0.008829912250803318,
+      "lower": 0.0002984519760502737,
+      "upper": 0.017829690260305158,
+      "captions_favoring_half": 94,
+      "captions_equal": 0
+    },
+    {
+      "comparator": "default",
+      "endpoint": "mse",
+      "comparator_minus_half": 0.0035433879593824713,
+      "lower": 0.001315191540670213,
+      "upper": 0.0061883631041070005,
+      "captions_favoring_half": 116,
+      "captions_equal": 0
+    },
+    {
+      "comparator": "default",
+      "endpoint": "lpips",
+      "comparator_minus_half": 0.03299270647767116,
+      "lower": 0.02284321703052683,
+      "upper": 0.04299809701785762,
+      "captions_favoring_half": 115,
+      "captions_equal": 0
+    }
+  ],
+  "black": {
+    "half": 2,
+    "full": 5,
+    "default": 3,
+    "reference": 4
+  },
+  "safety_flag": {
+    "half": 2,
+    "full": 5,
+    "default": 3,
+    "reference": 4
+  },
+  "generation_seconds_sum": {
+    "half": 768.5037487377413,
+    "full": 768.5225349862594,
+    "default": 769.6387279315386,
+    "reference": 9305.389838261297
+  },
+  "calls": {
+    "successful_panel": 125440,
+    "successful_replays": 60,
+    "other_attempts": 0,
+    "all": 125500
+  },
+  "descriptive_black_output_accounting": {
+    "full": {
+      "all_three_decodable": 506,
+      "some_black": 6,
+      "arm_unconditional_contribution_from_black_cases": {
+        "mse": 0.0005380655311455484,
+        "lpips": 0.0004569183220155537
+      },
+      "conditional_decodable_means": {
+        "mse": 0.0007683933336838064,
+        "lpips": 0.008472278441777342
+      }
+    },
+    "default": {
+      "all_three_decodable": 507,
+      "some_black": 5,
+      "arm_unconditional_contribution_from_black_cases": {
+        "mse": 0.0006720860546920449,
+        "lpips": 0.001158608589321375
+      },
+      "conditional_decodable_means": {
+        "mse": 0.0028996184915216928,
+        "lpips": 0.03214804362689367
+      }
+    }
+  }
+}

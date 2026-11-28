@@ -1,0 +1,30 @@
+{
+  "pass_all": true,
+  "remote_archive_sha256": "3c053b067addd7cf5a34fe1b075bfc6cae558d58e1eda372d825770d1c3e498c",
+  "protocol_sha256": "ae9de2828c048092a258feb72103b1c305798541f4a878671e04b5af0aabe81e",
+  "reconstructed_time_inputs_and_journals": 125500,
+  "successful_replay_shards": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "local_sampled_pngs": 16,
+  "mac_standard_lpips_and_mse_pairs": 12,
+  "mac_sample_max_abs_difference": {
+    "mse": 2.5599456478231364e-09,
+    "lpips": 5.960464477539063e-08
+  },
+  "remote_independent_cpu_pairs": 1536,
+  "remote_cpu_max_abs_difference": {
+    "mse": 2.515437708128232e-08,
+    "lpips": 3.2782554626464844e-07
+  },
+  "independent_cluster_bootstrap_draws": 100000,
+  "initial_latent_hashes_by_seed": {
+    "1970846063": "c1f6f9e3dbbb4a4237ea06e1b5ec11255abab9ce1694df7c1bec2510ae0e3289",
+    "1820378616": "983a4c1f192133757a0e81af62fcd94ac12b3a8f7963f91b887ab192dfb4e9c2",
+    "799949279": "afdf9eecab37ae5a168ff27ce0e35647a28b54cee63d6458f6c92957fa00adee",
+    "897419222": "6e3c23ad245e0196725fb89e9b6a85693e9ab99d1e4e48aec2788df9420d7acb"
+  }
+}

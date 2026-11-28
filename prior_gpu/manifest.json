@@ -1,0 +1,60 @@
+{
+  "scope": "Archived measurements and fixed protocols for CPU reproduction of statistics. No new GPU generation, new metric extraction, or raw tensor re-extraction is claimed by this lightweight package.",
+  "files": {
+    "lrx_per_case.json": {
+      "sha256": "9a27ca04b2728f15499ffefd2b839fb1d60228fe1653cba9834b923118eab596",
+      "source_in_original_workspace": "research_work/lrx_heldout_cycle_20261120/local_full_verification/per_case_primary.json",
+      "bytes": 10696
+    },
+    "lrx_primary.json": {
+      "sha256": "3252c348225e068c0f16846c8e76e4587cc3cf7444b1325e5ed3208a2286e4d9",
+      "source_in_original_workspace": "research_work/lrx_heldout_cycle_20261120/local_full_verification/primary_analysis.json",
+      "bytes": 16231
+    },
+    "lrx_protocol.json": {
+      "sha256": "45931db12ac3d0cda15f555428bcf3250d0fe2bbc566753259f8db9677c37ce4",
+      "source_in_original_workspace": "research_work/recovered_hpc/lrx_heldout_full_verified/data/code/protocol_frozen.json",
+      "bytes": 13715
+    },
+    "half_paired.csv": {
+      "sha256": "86fb3df121643b9a35f0b519ecd3a16a0e1149b5fd2135b08475f179bc8c666f",
+      "source_in_original_workspace": "research_work/half_calibration_replication_20261120/paired.csv",
+      "bytes": 400354
+    },
+    "half_results.json": {
+      "sha256": "3c5b334ad6c5fa11f45986cafdadeae95e97da250eab256a05ba8549c1b1ccaa",
+      "source_in_original_workspace": "research_work/half_calibration_replication_20261120/results.json",
+      "bytes": 2813
+    },
+    "half_protocol.json": {
+      "sha256": "ae9de2828c048092a258feb72103b1c305798541f4a878671e04b5af0aabe81e",
+      "source_in_original_workspace": "research_work/half_calibration_replication_20261120/protocol.json",
+      "bytes": 41272
+    },
+    "half_verification.json": {
+      "sha256": "99b85b20218885390f190448d9dc876c27f925e344423cf10a4da83b1bdb7361",
+      "source_in_original_workspace": "research_work/half_calibration_replication_20261120/VERIFICATION.json",
+      "bytes": 1089
+    },
+    "tilt_paired.csv": {
+      "sha256": "bd9cff9b649859c6031205c59d47ba110b9f0b8b4bc0f4da3f89a06e035bc26b",
+      "source_in_original_workspace": "research_work/transport_schedule_cycle_20261120/paired.csv",
+      "bytes": 714829
+    },
+    "tilt_results.json": {
+      "sha256": "d128595f236bf09cd54f8a1e1fbd923939f8715a85d6d7bc6687e45ab7b22967",
+      "source_in_original_workspace": "research_work/transport_schedule_cycle_20261120/results.json",
+      "bytes": 2288
+    },
+    "tilt_protocol.json": {
+      "sha256": "09fcb7372118df0b14a25d030daf945255eff308fcdd18ffb76803f5dc2ed757",
+      "source_in_original_workspace": "research_work/transport_schedule_cycle_20261120/protocol.json",
+      "bytes": 5553
+    },
+    "tilt_verification.json": {
+      "sha256": "c638ddfc74a8978379af5307f7765d8e4061f97c5c8571ccd1094de86f30a8b7",
+      "source_in_original_workspace": "research_work/transport_schedule_cycle_20261120/verification.json",
+      "bytes": 1160
+    }
+  }
+}

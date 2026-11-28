@@ -1,0 +1,513 @@
+{
+  "complete": true,
+  "completed_at_utc": "2026-11-20T21:41:56.732616+00:00",
+  "protocol_sha256": "45931db12ac3d0cda15f555428bcf3250d0fe2bbc566753259f8db9677c37ce4",
+  "cases": 24,
+  "caption_clusters": 12,
+  "fixed_seeds": 2,
+  "metric_rows": 2688,
+  "mature_fine_target_intervals": 624,
+  "primary_family": [
+    {
+      "endpoint": "default_15_rho_predictor",
+      "mean": 0.9771062271062271,
+      "lower": 0.9640567765567765,
+      "upper": 0.9878663003663003,
+      "undefined_cases": [],
+      "confidence": 0.9833333333333333,
+      "captions": 12,
+      "fixed_seeds": 2,
+      "resamples": 100000
+    },
+    {
+      "endpoint": "default_15_rho_corrector",
+      "mean": 0.9436813186813185,
+      "lower": 0.9210164835164835,
+      "upper": 0.9594780219780218,
+      "undefined_cases": [],
+      "confidence": 0.9833333333333333,
+      "captions": 12,
+      "fixed_seeds": 2,
+      "resamples": 100000
+    },
+    {
+      "endpoint": "paired_relative_maximum_reduction",
+      "mean": 0.18048342552415744,
+      "lower": 0.08379534279173725,
+      "upper": 0.27493018934770386,
+      "undefined_cases": [],
+      "confidence": 0.9833333333333333,
+      "captions": 12,
+      "fixed_seeds": 2,
+      "resamples": 100000
+    }
+  ],
+  "all_case_summaries_sha256": "9a27ca04b2728f15499ffefd2b839fb1d60228fe1653cba9834b923118eab596",
+  "tensor_audit_sha256": "e0b327dd1e0349c10f0196bd0ff0a0a6a9fe7efd80629b987ce68515a4946449",
+  "cache_audit_sha256": "785fe9849769c0fb5ef6b93d512be74571cb3e7cd76cc3b3a61d8f6abdf7ad72",
+  "other_results_descriptive": {
+    "default_15|rk4_128|global_history_node": {
+      "cases": 24,
+      "mature_intervals": 312,
+      "predictor_rho_mean_over_all_cases": 0.9771062271062272,
+      "corrector_rho_mean_over_all_cases": 0.9436813186813188,
+      "predictor_undefined": 0,
+      "corrector_undefined": 0,
+      "startup_intervals": 24
+    },
+    "default_15|rk4_128|matched_start_rk4_128": {
+      "cases": 24,
+      "mature_intervals": 312,
+      "predictor_rho_mean_over_all_cases": 0.9771062271062272,
+      "corrector_rho_mean_over_all_cases": 0.9436813186813188,
+      "predictor_undefined": 0,
+      "corrector_undefined": 0,
+      "startup_intervals": 24
+    },
+    "default_15|rk4_128|matched_start_rk4_64": {
+      "cases": 24,
+      "mature_intervals": 312,
+      "predictor_rho_mean_over_all_cases": 0.9771062271062272,
+      "corrector_rho_mean_over_all_cases": 0.9436813186813188,
+      "predictor_undefined": 0,
+      "corrector_undefined": 0,
+      "startup_intervals": 24
+    },
+    "default_15|rk4_64|global_history_node": {
+      "cases": 24,
+      "mature_intervals": 312,
+      "predictor_rho_mean_over_all_cases": 0.9773351648351648,
+      "corrector_rho_mean_over_all_cases": 0.9436813186813188,
+      "predictor_undefined": 0,
+      "corrector_undefined": 0,
+      "startup_intervals": 24
+    },
+    "position_15|rk4_128|global_history_node": {
+      "cases": 24,
+      "mature_intervals": 312,
+      "predictor_rho_mean_over_all_cases": 0.9429945054945055,
+      "corrector_rho_mean_over_all_cases": 0.8832417582417582,
+      "predictor_undefined": 0,
+      "corrector_undefined": 0,
+      "startup_intervals": 24
+    },
+    "position_15|rk4_128|matched_start_rk4_128": {
+      "cases": 24,
+      "mature_intervals": 312,
+      "predictor_rho_mean_over_all_cases": 0.9429945054945055,
+      "corrector_rho_mean_over_all_cases": 0.8832417582417582,
+      "predictor_undefined": 0,
+      "corrector_undefined": 0,
+      "startup_intervals": 24
+    },
+    "position_15|rk4_128|matched_start_rk4_64": {
+      "cases": 24,
+      "mature_intervals": 312,
+      "predictor_rho_mean_over_all_cases": 0.9429945054945055,
+      "corrector_rho_mean_over_all_cases": 0.8832417582417582,
+      "predictor_undefined": 0,
+      "corrector_undefined": 0,
+      "startup_intervals": 24
+    },
+    "position_15|rk4_64|global_history_node": {
+      "cases": 24,
+      "mature_intervals": 312,
+      "predictor_rho_mean_over_all_cases": 0.9429945054945055,
+      "corrector_rho_mean_over_all_cases": 0.8832417582417582,
+      "predictor_undefined": 0,
+      "corrector_undefined": 0,
+      "startup_intervals": 24
+    }
+  },
+  "reference_diagnostics_empirical_not_bounds": {
+    "matched_start_fine_minus_coarse_rms": {
+      "mature_intervals": 624,
+      "zero_error_denominators": 0,
+      "max_absolute_rms": 9.380894089792588e-05,
+      "max_share_of_corrector_error": 0.012656616615025176,
+      "median_share_of_corrector_error": 9.097266693888646e-05,
+      "above0_10": 0
+    },
+    "matched_start_fine_minus_global_fine_node_rms": {
+      "mature_intervals": 624,
+      "zero_error_denominators": 0,
+      "max_absolute_rms": 2.024220161878292e-06,
+      "max_share_of_corrector_error": 0.0004196685359630727,
+      "median_share_of_corrector_error": 2.2659471126922245e-05,
+      "above0_10": 0
+    },
+    "global_fine_minus_coarse_node_rms": {
+      "mature_intervals": 624,
+      "zero_error_denominators": 0,
+      "max_absolute_rms": 0.001319861458202,
+      "max_share_of_corrector_error": 0.7161716998879295,
+      "median_share_of_corrector_error": 0.0007800091526171711,
+      "above0_10": 15
+    },
+    "global_increment_fine_minus_coarse_rms": {
+      "mature_intervals": 624,
+      "zero_error_denominators": 0,
+      "max_absolute_rms": 0.0006584710886784,
+      "max_share_of_corrector_error": 0.266329823507329,
+      "median_share_of_corrector_error": 0.0003871223032685595,
+      "above0_10": 5
+    }
+  },
+  "secondary_resolution_mask_descriptive": {
+    "default_15": {
+      "cases_retained": 24,
+      "flagged_intervals": 0,
+      "per_case": [
+        {
+          "prompt_id": 2,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9780219780219779,
+          "rho_corrector": 0.9065934065934067
+        },
+        {
+          "prompt_id": 2,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9945054945054945,
+          "rho_corrector": 0.9340659340659341
+        },
+        {
+          "prompt_id": 3,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9725274725274725,
+          "rho_corrector": 0.967032967032967
+        },
+        {
+          "prompt_id": 3,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 1.0,
+          "rho_corrector": 0.9725274725274725
+        },
+        {
+          "prompt_id": 4,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9615384615384615,
+          "rho_corrector": 0.8956043956043955
+        },
+        {
+          "prompt_id": 4,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9945054945054945,
+          "rho_corrector": 0.989010989010989
+        },
+        {
+          "prompt_id": 5,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.989010989010989,
+          "rho_corrector": 0.9120879120879121
+        },
+        {
+          "prompt_id": 5,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 1.0,
+          "rho_corrector": 0.9725274725274725
+        },
+        {
+          "prompt_id": 6,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9505494505494506,
+          "rho_corrector": 0.901098901098901
+        },
+        {
+          "prompt_id": 6,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9780219780219779,
+          "rho_corrector": 0.9615384615384615
+        },
+        {
+          "prompt_id": 7,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9945054945054945,
+          "rho_corrector": 0.9615384615384615
+        },
+        {
+          "prompt_id": 7,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9945054945054945,
+          "rho_corrector": 0.9780219780219779
+        },
+        {
+          "prompt_id": 8,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.989010989010989,
+          "rho_corrector": 0.9120879120879121
+        },
+        {
+          "prompt_id": 8,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9945054945054945,
+          "rho_corrector": 0.989010989010989
+        },
+        {
+          "prompt_id": 9,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.989010989010989,
+          "rho_corrector": 0.967032967032967
+        },
+        {
+          "prompt_id": 9,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9835164835164836,
+          "rho_corrector": 0.9395604395604396
+        },
+        {
+          "prompt_id": 10,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9285714285714285,
+          "rho_corrector": 0.967032967032967
+        },
+        {
+          "prompt_id": 10,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9835164835164836,
+          "rho_corrector": 0.9560439560439561
+        },
+        {
+          "prompt_id": 11,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9835164835164836,
+          "rho_corrector": 0.9285714285714285
+        },
+        {
+          "prompt_id": 11,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9945054945054945,
+          "rho_corrector": 0.9780219780219779
+        },
+        {
+          "prompt_id": 12,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9395604395604396,
+          "rho_corrector": 0.7692307692307693
+        },
+        {
+          "prompt_id": 12,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9835164835164836,
+          "rho_corrector": 0.9560439560439561
+        },
+        {
+          "prompt_id": 13,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9340659340659341,
+          "rho_corrector": 0.9835164835164836
+        },
+        {
+          "prompt_id": 13,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9395604395604396,
+          "rho_corrector": 0.9505494505494506
+        }
+      ],
+      "scope": "Secondary descriptive interval mask at0.10; no primary case or interval is removed from the full-sample analysis."
+    },
+    "position_15": {
+      "cases_retained": 24,
+      "flagged_intervals": 0,
+      "per_case": [
+        {
+          "prompt_id": 2,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.967032967032967,
+          "rho_corrector": 0.9505494505494506
+        },
+        {
+          "prompt_id": 2,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9725274725274725,
+          "rho_corrector": 0.9560439560439561
+        },
+        {
+          "prompt_id": 3,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9780219780219779,
+          "rho_corrector": 0.9230769230769231
+        },
+        {
+          "prompt_id": 3,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.901098901098901,
+          "rho_corrector": 0.945054945054945
+        },
+        {
+          "prompt_id": 4,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9780219780219779,
+          "rho_corrector": 0.945054945054945
+        },
+        {
+          "prompt_id": 4,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.967032967032967,
+          "rho_corrector": 0.9725274725274725
+        },
+        {
+          "prompt_id": 5,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9230769230769231,
+          "rho_corrector": 0.7252747252747254
+        },
+        {
+          "prompt_id": 5,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9725274725274725,
+          "rho_corrector": 0.8076923076923077
+        },
+        {
+          "prompt_id": 6,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.7142857142857143,
+          "rho_corrector": 0.5274725274725275
+        },
+        {
+          "prompt_id": 6,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.8681318681318682,
+          "rho_corrector": 0.8956043956043955
+        },
+        {
+          "prompt_id": 7,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9725274725274725,
+          "rho_corrector": 0.967032967032967
+        },
+        {
+          "prompt_id": 7,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9615384615384615,
+          "rho_corrector": 0.9395604395604396
+        },
+        {
+          "prompt_id": 8,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.989010989010989,
+          "rho_corrector": 0.9505494505494506
+        },
+        {
+          "prompt_id": 8,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9725274725274725,
+          "rho_corrector": 0.7472527472527472
+        },
+        {
+          "prompt_id": 9,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.945054945054945,
+          "rho_corrector": 0.7637362637362637
+        },
+        {
+          "prompt_id": 9,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.967032967032967,
+          "rho_corrector": 0.9505494505494506
+        },
+        {
+          "prompt_id": 10,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.8956043956043955,
+          "rho_corrector": 0.8186813186813187
+        },
+        {
+          "prompt_id": 10,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9780219780219779,
+          "rho_corrector": 0.9340659340659341
+        },
+        {
+          "prompt_id": 11,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9175824175824175,
+          "rho_corrector": 0.8736263736263737
+        },
+        {
+          "prompt_id": 11,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9285714285714285,
+          "rho_corrector": 0.9230769230769231
+        },
+        {
+          "prompt_id": 12,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.945054945054945,
+          "rho_corrector": 0.901098901098901
+        },
+        {
+          "prompt_id": 12,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.989010989010989,
+          "rho_corrector": 0.9340659340659341
+        },
+        {
+          "prompt_id": 13,
+          "seed": 58841202,
+          "kept_intervals": 13,
+          "rho_predictor": 0.9835164835164836,
+          "rho_corrector": 0.945054945054945
+        },
+        {
+          "prompt_id": 13,
+          "seed": 1948502732,
+          "kept_intervals": 13,
+          "rho_predictor": 0.945054945054945,
+          "rho_corrector": 0.901098901098901
+        }
+      ],
+      "scope": "Secondary descriptive interval mask at0.10; no primary case or interval is removed from the full-sample analysis."
+    }
+  },
+  "mean_position_rho_predictor_descriptive": 0.9429945054945055,
+  "mean_position_rho_corrector_descriptive": 0.8832417582417582,
+  "paired_cases_monitor_lower_maximum": 22,
+  "unet_forward_calls_for_analysis": 0,
+  "scope": "New-caption numerical replication, motivated by known development diagnostics; primary three-endpoint95%Bonferroni family conditional on12caption clusters and twofixedseeds. All cases retained. Matched-start RK4 targets have empirical resolution checks, not an exact-error guarantee. No image efficacy, causal share, global LTE alignment or terminal-error bound established."
+}

@@ -1,0 +1,92 @@
+{
+  "protocol_sha256": "09fcb7372118df0b14a25d030daf945255eff308fcdd18ffb76803f5dc2ed757",
+  "cases": 512,
+  "caption_clusters": 128,
+  "fixed_seeds": [
+    1975576345,
+    94706340,
+    1220745216,
+    508376101
+  ],
+  "reference": "UniPC-200",
+  "family": "4 two-sided paired comparisons; 98.75% marginal intervals",
+  "comparisons": [
+    {
+      "comparator": "quadratic_lambda_15",
+      "endpoint": "mse",
+      "mean": 0.00045189330671746575,
+      "lower": -0.001142605005587427,
+      "upper": 0.0024868247645940754
+    },
+    {
+      "comparator": "quadratic_lambda_15",
+      "endpoint": "lpips",
+      "mean": 0.0039511342329205945,
+      "lower": -0.0025933274268481908,
+      "upper": 0.010847103745686591
+    },
+    {
+      "comparator": "reflected_tilt",
+      "endpoint": "mse",
+      "mean": 0.00014760180545181356,
+      "lower": -0.0015041851921189676,
+      "upper": 0.001273268970467713
+    },
+    {
+      "comparator": "reflected_tilt",
+      "endpoint": "lpips",
+      "mean": 0.006836668013420422,
+      "lower": -0.0015637179172017567,
+      "upper": 0.01410333642295429
+    }
+  ],
+  "arms": {
+    "residual_tilt": {
+      "mse": 0.01887377634079712,
+      "lpips": 0.20639777413816773,
+      "black": 0.00390625
+    },
+    "reflected_tilt": {
+      "mse": 0.019021378146248935,
+      "lpips": 0.21323444215158815,
+      "black": 0.0
+    },
+    "default_15": {
+      "mse": 0.027727415468461913,
+      "lpips": 0.28776269476657035,
+      "black": 0.005859375
+    },
+    "position_15": {
+      "mse": 0.02500027506312108,
+      "lpips": 0.2657415549692814,
+      "black": 0.0
+    },
+    "uniform_lambda_15": {
+      "mse": 0.024924372704390407,
+      "lpips": 0.2656503054458881,
+      "black": 0.0
+    },
+    "quadratic_lambda_15": {
+      "mse": 0.019325669647514587,
+      "lpips": 0.21034890837108833,
+      "black": 0.00390625
+    },
+    "hso_15": {
+      "mse": 0.02196927977820451,
+      "lpips": 0.2275629267714976,
+      "black": 0.00390625
+    },
+    "ays_15": {
+      "mse": 0.03264779946221097,
+      "lpips": 0.3378562516227248,
+      "black": 0.005859375
+    },
+    "dm_15": {
+      "mse": 0.027321598245407586,
+      "lpips": 0.28755840716621606,
+      "black": 0.001953125
+    }
+  },
+  "reference_black_count": 3,
+  "all_gains_supported": false
+}

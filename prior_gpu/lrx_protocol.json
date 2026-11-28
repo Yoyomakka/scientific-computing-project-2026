@@ -1,0 +1,314 @@
+{
+  "protocol": "lrx_heldout_v1",
+  "frozen_at_utc": "2026-11-20T18:49:48.170653+00:00",
+  "status": "FROZEN_BEFORE_ANY_NEW_EXPERIMENT_OUTPUT",
+  "classification": "New-caption numerical replication motivated by previously observed development diagnostics. All settings frozen before this cohort diagnostic model outputs. Not an image-efficacy test, exact LTE bound, or global LTE-alignment verification.",
+  "question": "How strongly does the predictor-corrector gap track the predictor error and the remaining corrector error when the reference history and the local target each have an explicit, independent resolution check?",
+  "runtime": {
+    "model_id": "stable-diffusion-v1-5/stable-diffusion-v1-5",
+    "model_revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "scheduler": "UniPCMultistepScheduler",
+    "diffusers_version": "0.38.0",
+    "dtype": "torch.float32",
+    "height": 512,
+    "width": 512,
+    "guidance_scale": 7.5,
+    "negative_prompt": null,
+    "safety_checker": "pipeline_default_enabled",
+    "lpips_backbone": "alex",
+    "black_threshold": 0.02,
+    "determinism": {
+      "cudnn_benchmark": false,
+      "cudnn_deterministic": true,
+      "allow_tf32": false
+    }
+  },
+  "diagnostic_precision": "float32 weights and states; TF32 disabled",
+  "note": "Exploratory mechanism study; all new settings fixed before diagnostic model outputs. Not a replacement of existing all-output image studies.",
+  "runtime_override": "float32 weights and states, TF32 disabled, fractional timesteps, as in the archived diagnostic; the runner refuses any other loaded dtype.",
+  "mechanism_prompts": [
+    {
+      "prompt_id": 2,
+      "prompt": "A view of the street signs \"W 122 St.\", \"Seminary Row\", and \"Broadway\" in front of an old red brick building.",
+      "coco_image_id": 500826,
+      "coco_annotation_id": 433951,
+      "selection_sha256": "0005676ea447bbd8dfb0e820bafa4ab35ccd3efff93c6a4aab1c89e63f49883c"
+    },
+    {
+      "prompt_id": 3,
+      "prompt": "A knot of sheep are huddled close and looking out of a barbed wire fence with a frost-covered landscape behind them.",
+      "coco_image_id": 269196,
+      "coco_annotation_id": 769629,
+      "selection_sha256": "000b4bf13e2fb30c74ccacc184539310b9544048d641f657671e1eaf12d20468"
+    },
+    {
+      "prompt_id": 4,
+      "prompt": "A bird walking on a tiled floor in a cafeteria",
+      "coco_image_id": 82696,
+      "coco_annotation_id": 83084,
+      "selection_sha256": "001c0eef0877296d4399757d5ccfef8872c3dc1a7264b1407d1062d12d0f3870"
+    },
+    {
+      "prompt_id": 5,
+      "prompt": "A parking meeter next to a wall that reads \"tie.\"",
+      "coco_image_id": 64495,
+      "coco_annotation_id": 209567,
+      "selection_sha256": "001cc8d79dd0fd91fd62e98fbb4e6157398d7e9a47ed8a8b9aaec74a90a5856c"
+    },
+    {
+      "prompt_id": 6,
+      "prompt": "A person reaches for a container on a counter.",
+      "coco_image_id": 465806,
+      "coco_annotation_id": 548729,
+      "selection_sha256": "001f3147ac692ebf60d939f21fb6d9d3caa65e5c9406f66e7752887026524c97"
+    },
+    {
+      "prompt_id": 7,
+      "prompt": "A man standing near the ocean with his surf board",
+      "coco_image_id": 512985,
+      "coco_annotation_id": 822609,
+      "selection_sha256": "001fbe12c03337b9a956ceb031ce3d5127c6906d92310714efffd150e6bb2fe6"
+    },
+    {
+      "prompt_id": 8,
+      "prompt": "A room with purple walls, carpet and bed comforter.",
+      "coco_image_id": 1993,
+      "coco_annotation_id": 793877,
+      "selection_sha256": "0020eaf38b1faed0eb0de10367e1ab424abc92d5587bf47666a9971005ba6bac"
+    },
+    {
+      "prompt_id": 9,
+      "prompt": "A woman tennis player in a black army shirt and tennis skirt, swinging a tennis racket.",
+      "coco_image_id": 65736,
+      "coco_annotation_id": 398256,
+      "selection_sha256": "00216eccad1930994b1c0a9bcbf84b0c11dccc0850cfa7eb54facdf4c545c6a9"
+    },
+    {
+      "prompt_id": 10,
+      "prompt": "A man riding a wave on top of a white surfboard.",
+      "coco_image_id": 32570,
+      "coco_annotation_id": 220769,
+      "selection_sha256": "0022d4658c7a3ba6a82a31648b67b43857cc222a00d6a3fb64b9cccce67245b6"
+    },
+    {
+      "prompt_id": 11,
+      "prompt": "The man is swinging the tennis racket in the air.",
+      "coco_image_id": 248112,
+      "coco_annotation_id": 390301,
+      "selection_sha256": "002446f34ebb6d9c4d36824104ff2d46ec86dbcaf2e3b872d669b4e6538db2cb"
+    },
+    {
+      "prompt_id": 12,
+      "prompt": "A green netted bed in a light filled bedroom.",
+      "coco_image_id": 10092,
+      "coco_annotation_id": 519347,
+      "selection_sha256": "0024b606f0d9275341920ace7ed1077c5c83f06de41cedcbe5b1b06782628906"
+    },
+    {
+      "prompt_id": 13,
+      "prompt": "A room filled with furniture and very large rugs.",
+      "coco_image_id": 546964,
+      "coco_annotation_id": 462892,
+      "selection_sha256": "0026a935449f89c54f189d502b7a593c7284fac19e18c89dd93a79978f45dc58"
+    }
+  ],
+  "seeds": [
+    58841202,
+    1948502732
+  ],
+  "grids": {
+    "default_15": [
+      999,
+      932,
+      866,
+      799,
+      733,
+      666,
+      599,
+      533,
+      466,
+      400,
+      333,
+      266,
+      200,
+      133,
+      67
+    ],
+    "position_15": [
+      999,
+      932,
+      874,
+      819,
+      769,
+      718,
+      664,
+      605,
+      542,
+      476,
+      406,
+      328,
+      241,
+      149,
+      67
+    ]
+  },
+  "full": {
+    "grids": [
+      "default_15",
+      "position_15"
+    ],
+    "global_steps": [
+      64,
+      128
+    ],
+    "local_steps": [
+      64,
+      128
+    ],
+    "planned_guided_evaluations_per_case": 10954,
+    "plan": {
+      "query_nodes": 28,
+      "distinct_intervals": 27,
+      "global_rk4": {
+        "64": 1641,
+        "128": 3237
+      },
+      "local_diagnostics": 116,
+      "local_targets": {
+        "64": 2004,
+        "128": 3956
+      },
+      "total": 10954
+    },
+    "cases": 24,
+    "shards": 4
+  },
+  "smoke": {
+    "grids": [
+      "default_15"
+    ],
+    "global_steps": [
+      16,
+      32
+    ],
+    "local_steps": [
+      16,
+      32
+    ],
+    "planned_guided_evaluations_per_case": 2160,
+    "plan": {
+      "query_nodes": 16,
+      "distinct_intervals": 14,
+      "global_rk4": {
+        "16": 433,
+        "32": 833
+      },
+      "local_diagnostics": 58,
+      "local_targets": {
+        "16": 288,
+        "32": 548
+      },
+      "total": 2160
+    },
+    "cases": 1,
+    "purpose": "One distinct caption at coarse16/32resolution for technical checks only; no efficacy selection.",
+    "shards": 1
+  },
+  "budget": {
+    "cap_guided_evaluations": 270000,
+    "cap_cfg_branch_evaluations": 540000,
+    "planned_full": 262896,
+    "planned_smoke": 2160,
+    "planned_total": 265056,
+    "plan_tolerance_guided_evaluations_per_case": 8,
+    "plan_tolerance_reason": "Scheduler float32 planning allowance inherited from audited kernels; exact runtime plan reserved before calls, hard cap unchanged.",
+    "rule": "One attempt per case; unknown or failed reservations stay spent. Per-case U-Net prehook refuses the first call beyond the reserved plan. Stop on technical failure; no silent regeneration.",
+    "units": "One guided evaluation is one physical batched-CFG U-Net forward invocation; two CFG branches."
+  },
+  "saved_for_audit": "Initial latent; both global references at every query node and their projected endpoints; predictor and corrector tensors for each history and grid; the guided model outputs at every reference node state and at every predicted state (the solver caches follow from these and the noise table); both matched-start targets for every interval; the noise table; per-interval scalar rows; evaluation accounting.",
+  "targets": {
+    "global_history_node": "Error of the teacher-forced predictor and corrector outputs against the same RK4 reference whose states supplied the history, at both global resolutions.",
+    "matched_start": "On the finer history only: error of the same outputs against an RK4 integration of the one interval from the exact float32 starting latent, at two nested local resolutions.",
+    "reference_checks": "Per interval: difference of the two matched-start targets; difference between the finer matched-start target and the finer global node state; node and increment differences between the two global references."
+  },
+  "reporting": "All24cases, all intervals, startup and mature separately. Primary bootstrap family has three endpoints and12caption clusters/twofixedseeds; small numerical replication, not population-of-seeds or general solver-quality inference. Reference differences empirical, not certified bounds.",
+  "not_included": "New decoded images or quality endpoints; new solver or scheduling variants; global LTE guarantee; controlled hardware comparison to prior2080Ti development diagnostics.",
+  "initial_latents": {
+    "file": "initial_latents.npz",
+    "source": "Frozen CUDA generator inputs from zero-model preparation job5317527; generation code and input specification pinned before diagnostic outputs",
+    "input_plan_sha256": "53a0234e3c5c142331c956fc36858abd2523adaf4225cb2f057942d487b2031c",
+    "generator_sha256": "1bfd4874512c44583d703ca69756fcc4fdb2b2edba94e1012c48f97d74f625bd",
+    "arrays": 26,
+    "check": "Every used latent must be bit-identical to Model.initial with its frozen seed."
+  },
+  "initial_latents_sha256": "f42dfec53e66816a7073e1faa6afdf72257ae5d521204ee2e0a90d3990d12bf6",
+  "code_sha256": {
+    "run_local_reference.py": "f88bbe819e0e363cc4b1d8872b75133db80c83cd087e83f099a181b109c4bca3",
+    "lrx_core.py": "eb39ca9cd620427c2050253f6a3a8dd9977774feef9dc992f1a0c02ab41f4085",
+    "aistats_gap_mechanism.py": "69ac79b128c06b01ef325cd988879406cb700275507a422fea5e8105494d9169",
+    "run_gap_followup.py": "4d3fc720a9a9f965ca15105d4dadc55e3146c7094e237148b52188848107e7d0"
+  },
+  "analysis": {
+    "primary_tests": 3,
+    "confidence": 0.9833333333333333,
+    "resamples": 100000,
+    "seed": 20261130,
+    "bootstrap": "whole-caption, bothfixedseeds held together",
+    "primary_endpoints": [
+      "default mature-step within-case Spearman(gap,predictor error)",
+      "default mature-step within-case Spearman(gap,corrector error)",
+      "mean paired relative reduction of maximum mature corrector error, monitor versus default"
+    ],
+    "primary_history": "rk4_128",
+    "primary_target": "matched_start_rk4_128",
+    "undefined_case_policy": "Retain every case. If a primary correlation or denominator is undefined in any case, report the undefined count and no interval for that endpoint; never drop the case.",
+    "other_results": "Every method/history/target and reference-resolution diagnostic descriptive. No exact-error bound or image-quality inference. Reference-mask sensitivity secondary at0.10, shown beside unfiltered results."
+  },
+  "resume": "A case is skipped only if its receipt identity (protocol, code and latent hashes, mode) and all file checksums match. Changing any of them requires a new output directory.",
+  "provenance": {
+    "parent_lrx_protocol_sha256": "0acfd2d6c3c59b02a6cee0a073ac788612d4e0852fb609c990956aa6af190b84",
+    "input_plan_sha256": "53a0234e3c5c142331c956fc36858abd2523adaf4225cb2f057942d487b2031c",
+    "initial_preparation_job": "5317527"
+  },
+  "source_base": "/gpfsnyu/scratch/tz2882/aistats_rebuttal_20261118/strong_baseline-v1/source",
+  "source_inventory_sha256": "812b34316b0e8d4e545906ea806a9e909d8108e7a24d823e9ba7d6c1839481c2",
+  "input_plan_sha256": "53a0234e3c5c142331c956fc36858abd2523adaf4225cb2f057942d487b2031c",
+  "smoke_prompts": [
+    {
+      "prompt_id": 1,
+      "prompt": "A giraffe is looking over a metal fence.",
+      "coco_image_id": 248810,
+      "coco_annotation_id": 675519,
+      "selection_sha256": "000085fdc75dbe218563b86b56acd7dcf8bd217a0646c5d37425e012057a2282"
+    }
+  ],
+  "hardware": {
+    "gpu_name_contains": "3080 Ti",
+    "full_shards": 4,
+    "smoke_shards": 1,
+    "all_methods_on_same_case_device": true
+  },
+  "publication": "New results and prose remain draft-only, show proposed changes before further official publication.",
+  "runtime_expected": {
+    "torch": "2.7.0+cu118",
+    "diffusers": "0.38.0"
+  },
+  "bundle_code_sha256": {
+    "analyze_lrx_descriptive.py": "24563f580cd4dc3cb8849d2575786b68fabb6800269c5a838b524985f88b0d95",
+    "analyze_primary.py": "6b35e6c052cef2844844432a974d35473ed5a80f75f5a0960afbced0655792f8",
+    "crosscheck_primary.py": "240ff6189ba7968276945b586ee931b6d28b4be393290b8b517780be84bf37b0",
+    "lrx_core.py": "eb39ca9cd620427c2050253f6a3a8dd9977774feef9dc992f1a0c02ab41f4085",
+    "negative_smoke.py": "00c949c9405de3a58d4000cc24bb709e2986e1e619a47971262be2df311e80cf",
+    "pipeline.py": "6788f2528c40c19a2b79fbbdf0e0c48f7c39eeba6182dcb663c2f7c434330f55",
+    "run_cpu.slurm": "b3e6f09780618f0bf5215959e3a2f7880890ae5ac833d1a4d0f0153bb0bd7877",
+    "run_gpu.slurm": "fdf29213fd0baf75e82d8c529d41e3d6ded5098a828e7f4ca9b9ff1c5857ac1e",
+    "run_local_reference.py": "f88bbe819e0e363cc4b1d8872b75133db80c83cd087e83f099a181b109c4bca3",
+    "test_lrx_core.py": "4a6efa89bbadbcabb61c45c13603315e422a9517834ce8f685bead1002c6d753",
+    "test_lrx_tensor_layout.py": "dde90e30fd2732f8a27589ab0eb9ebdd3ecc642af196771061d1e7a087db211d",
+    "verify_lrx_solver_cache.py": "2bc87a728c6e8b86be6012cb77afad3b8a7c1e2283062ae41d6adc68f5269444",
+    "verify_lrx_tensors.py": "0580d22705793ef90885c6a8330b1a58d75703109fc912f6bc664fbfe2914dbe",
+    "input_plan.json": "53a0234e3c5c142331c956fc36858abd2523adaf4225cb2f057942d487b2031c"
+  },
+  "preoutput_checks_sha256": "b8d860c20dfc5a0a08fb739b6ff120967b92e687727ecc3b54c59637dc3959d1",
+  "freeze_script_sha256": "4bcf86029664d338a2f8ec5d2aa5bae7985068c8641135e51e0445290babe559"
+}
