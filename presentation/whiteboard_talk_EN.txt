@@ -1,0 +1,76 @@
+Scientific Computing whiteboard talk — Tianhao Zhang
+Prepared 28 November 2026. Target: 25 minutes explanation + approximately 5 minutes questions.
+Agree the actual slot and whether Q&A is included with Sean.
+
+ONE SENTENCE
+A local residual is informative, but terminal accuracy also depends on transport, signed cancellation and the cost of obtaining that information.
+
+BOARD 1: MOTIVATION (0–5 min)
+Draw local defect -> propagation -> final error, with construction cost underneath.
+Explain the prior AISTATS diffusion setting: fixed NFE, useful local signal, gains over default but uncertainty over a strong baseline.
+Keep RK4 local targets and UniPC-200 image references separate.
+State three questions: can a pilot estimate terminal influence; does it improve the same Euler deployment; does it survive full cost and transfer?
+Use the decay example as the hook: lower local peak, slightly worse endpoint.
+
+BOARD 2: LOCAL DEFECT (5–9 min)
+k1=f(t,y), yE=y+h*k1
+yH=y+h/2*(k1+f(t+h,yE))
+ellE=C_s*h^2+O(h^3), Delta=yH-yE=C_s*h^2+O(h^3)
+C_s=(f_t+f_y*f)/2.
+Delta estimates the leading Euler defect, not Heun's remaining error.
+For rho>0, integral rho=1, h≈1/(N*rho):
+peak proxy=max C/(N^2*rho^2), C=abs(C_s).
+The integral inequality yields rho_local proportional to sqrt(C).
+
+BOARD 3: TERMINAL PROPAGATION (9–14 min)
+e(1)≈sum G(1,t_{i+1})*ell_i.
+z'=-f_y*z, z(1)=1, z(t)=G(1,t).
+Absolute leading proxy=(1/N)*integral abs(G*C_s)/rho.
+Cauchy-Schwarz -> rho_goal proportional to sqrt(abs(G*C_s)).
+This is a leading absolute proxy; signed cancellation prevents a universal finite-grid endpoint-optimality claim.
+
+Prove decay:
+yN=product(1-hi) <= (1-1/N)^N < exp(-1), positive sub-unit steps.
+Uniform Euler is exactly terminal-optimal under these conditions.
+G*C=exp(-1)/2 is constant, so goal weighting recovers uniform spacing.
+
+BOARD 4: IMPLEMENTATION AND COST (14–18 min)
+Draw a 32-cell Heun pilot.
+C_hat=(Heun-Euler)/h^2.
+Jacobian at pilot nodes -> trapezoidal integrals -> reverse cumulative log propagation.
+Positive monitor -> exact cumulative mass inversion -> fixed-grid Euler.
+Model has no exact-solution API; true solutions/oracles are evaluation-only.
+
+Costs:
+Euler N RHS; Heun 2N RHS.
+Local pilot 2M+N RHS.
+Goal pilot 2M+N RHS and M+1 analytic Jacobians.
+Both RHS-only and RHS+Jacobian pricing are reported.
+At W=256, M=32: Euler 256 steps; Heun 128; local 192; goal 159.
+
+BOARD 5: RESULTS (18–23 min)
+N=128, b=9: goal error≈0.426998, local≈0.473108, diagnostic oracle≈0.426788.
+Logistic r=10: goal lowers the endpoint error but raises the largest local defect.
+At fresh W=256 both pilots lose to uniform Euler on the three primary cases; Heun is much better.
+The result is conditional value, not universal superiority.
+
+Transfer: calibrate b=9, freeze, test b=3,6,12; three offsets balance targets at every K.
+B=256: frozen goal improves mean error≈7.72% at K=2 and≈23.34% at K=20.
+At K=20 the worst individual target remains≈0.55% worse.
+Heun remains stronger; repeated deterministic solves are repeated uses, not independent observations.
+
+BOARD 6: REPRODUCIBILITY (23–25 min)
+RUNME generates both phases, all report figures/tables and archived statistical inference.
+Independent recurrences, mass, budgets and holdout boundaries check 3,300 new trajectories.
+No new ODE randomness. All actual bootstrap index rows are supplied and hashed, not merely seeds.
+No new GPU hours were needed.
+
+REHEARSE THESE QUESTIONS (25–30 min)
+Why not use Heun? On these smooth problems Heun is the strongest matched-work control. This project isolates mesh effects rather than proving scheduling beats higher order.
+Why can a pilot beat the oracle? The oracle optimizes an absolute leading proxy; finite-step signed cancellation and higher-order terms affect the actual terminal error.
+Why doesn't effectivity converge to one with N? M is fixed, so pilot/coefficient/transport bias persists.
+What is Jacobian cost? Actual counts are separate; one scalar-Jacobian unit is declared, not a universal hardware model. RHS-only curves are also supplied.
+Is this online adaptation? No; the pilot freezes a mesh before deployment.
+Does this prove a UniPC result? No; scalar first-order analysis omits high dimension, multistep cache and image objectives.
+What runs on a laptop? All new experiments/report figures and the archived GPU statistical layer, not original image generation.
+How are random choices reproduced? The analysis reads all frozen integer resampling rows directly.

@@ -1,0 +1,21 @@
+Submission checklist — updated 2026-11-28
+
+Prepared locally:
+- Pilot propagation, nonlinear cases, actual held-out reuse and independent verification.
+- Actual numerical bootstrap tables; zero analysis-time random draws.
+- RUNME, pinned dependencies, report figure/table generation.
+- Six-page report source/PDF and timed English whiteboard talk.
+
+Public repository:
+https://github.com/Yoyomakka/scientific-computing-project-2026
+publication.json supplies this URL to the generated first-page report link.
+The final delivery workflow checks a new public HTTPS clone, installs the pinned
+dependencies in a fresh environment, and compares all numerical outputs and figures.
+Validation evidence is retained separately in the local course archive.
+
+Remaining person actions:
+- Tianhao reviews and edits the report and practices explaining its derivations.
+- Agree the whiteboard time with Sean and give the talk.
+- Submit project_Tianhao_Zhang.pdf before 2026-12-22 23:59 on Gradescope; save receipt.
+
+No message was sent to Sean and no Gradescope submission was made by this preparation workflow.
