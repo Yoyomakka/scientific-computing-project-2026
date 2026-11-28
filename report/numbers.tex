@@ -1,0 +1,42 @@
+% Generated from complete result tables by RUNME; do not edit numbers.
+\newcommand{\RepositoryLine}{\textbf{Public repository:} \url{https://github.com/Yoyomakka/scientific-computing-project-2026}}
+\newcommand{\RateGoalGain}{9.75}
+\newcommand{\LogisticGoalGain}{71.19}
+\newcommand{\RateGoalError}{0.426998}
+\newcommand{\RateOracleError}{0.426788}
+\newcommand{\TransferMeanGain}{23.34}
+\newcommand{\TransferWorstLoss}{0.55}
+\newcommand{\TransferMeanAtTwo}{7.72}
+\newcommand{\PathDiscrepancy}{\ensuremath{6.86\times10^{-13}}}
+\newcommand{\MassDiscrepancy}{\ensuremath{1.25\times10^{-12}}}
+\newcommand{\FixedCount}{288}
+\newcommand{\BudgetCount}{960}
+\newcommand{\InfeasibleCount}{192}
+\newcommand{\TransferCount}{2052}
+\newcommand{\BatchCount}{270}
+\newcommand{\CaseCount}{8}
+\newcommand{\VerifiedCount}{3300}
+\newcommand{\FixedResultsTable}{\begin{tabular}{lrrr}\toprule Method & Decay & Variable rate & Logistic \\\midrule
+Uniform Euler & 0.001442 & 0.5452 & 0.0001313 \\
+Uniform Heun & \ensuremath{3.764\times10^{-6}} & 0.003972 & \ensuremath{6.499\times10^{-6}} \\
+Local pilot + Euler & 0.001472 & 0.4731 & 0.0003219 \\
+Goal pilot + Euler & 0.001442 & 0.427 & \ensuremath{9.274\times10^{-5}} \\
+Goal oracle (diagnostic) & 0.001442 & 0.4268 & 0.0001066 \\
+\bottomrule\end{tabular}}
+\newcommand{\BudgetResultsTable}{\begin{tabular}{lrrrr}\toprule Method & Steps & Decay & Variable rate & Logistic \\\midrule
+Uniform Euler & 256 & 0.0007197 & 0.2818 & \ensuremath{6.658\times10^{-5}} \\
+Uniform Heun & 128 & \ensuremath{3.764\times10^{-6}} & 0.003972 & \ensuremath{6.499\times10^{-6}} \\
+Local pilot + Euler & 192 & 0.0009804 & 0.3206 & 0.000217 \\
+Goal pilot + Euler & 159 & 0.00116 & 0.3468 & \ensuremath{7.477\times10^{-5}} \\
+\bottomrule\end{tabular}}
+\newcommand{\TransferResultsTable}{\begin{tabular}{rrrr}\toprule Uses $K$ & Frozen goal mean & Worst target & Heun mean \\\midrule
+1 & 1.187 & 1.583 & 0.02374 \\
+2 & 0.9228 & 1.218 & 0.02374 \\
+5 & 0.8136 & 1.069 & 0.02374 \\
+10 & 0.7816 & 1.026 & 0.02374 \\
+20 & 0.7666 & 1.006 & 0.02374 \\
+\bottomrule\end{tabular}}
+\newcommand{\ArchivedCorrelation}{0.944}
+\newcommand{\ArchivedReduction}{18.0}
+\newcommand{\RuntimeDraws}{0}
+\newcommand{\RandomTableHash}{2d435caa0edd9db5}

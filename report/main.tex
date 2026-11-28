@@ -1,0 +1,176 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=0.70in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,graphicx,xcolor,hyperref,caption,float}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue,pdftitle={From Local Residuals to Terminal Accuracy},pdfauthor={Tianhao Zhang}}
+\captionsetup{font=footnotesize,labelfont=bf}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\textfloatsep}{7pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{2pt}
+\input{numbers.tex}
+\newcommand{\fig}[3]{\begin{figure}[H]\centering\includegraphics[width=\linewidth,height=#2,keepaspectratio]{figures/#1}\caption{#3}\end{figure}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries From Local Residuals to Terminal Accuracy}\\[5pt]
+{\large Pilot-estimated propagation weighting for ODE timestep selection}\\[6pt]
+Tianhao Zhang\\
+Scientific Computing: MATH-GA.2043 / CSCI-CS.2112 \quad November 2026
+\end{center}
+{\small\RepositoryLine}
+
+\begin{abstract}
+A predictor--corrector discrepancy can identify where a low-order solver makes local errors, but its reduction need not improve the final answer. I investigate this distinction using exact-answer scalar ODEs and connect it to existing diffusion-ODE experiments. A coarse Heun pilot estimates both Euler's defect coefficient and the transport of perturbations to the terminal time. The resulting fixed mesh closely matches a terminal-aware oracle on a linear variable-rate problem and improves equal-step terminal errors in selected nonlinear tests. These gains do not imply a full-cost advantage: pilot construction and Jacobian work often erase them, and uniform Heun remains substantially more accurate on the tested smooth problems. Reusing a frozen mesh improves mean performance on held-out parameters while still permitting individual deterioration. All scalar experiments are deterministic; archived GPU confidence intervals use supplied numerical resampling tables.
+\end{abstract}
+
+\section{Motivation and relation to existing work}
+In my existing Residual-Equidistributed Timesteps (RET) project, an offline grid redistributes a fixed number of expensive neural ODE evaluations using a solver-internal discrepancy. Three archived studies motivate this course investigation. On 12 held-out prompts with two fixed seeds, the discrepancy had mean corrector-error rank correlation \ArchivedCorrelation; a residual grid reduced peak mature-interval error by \ArchivedReduction\% against finite RK4 targets. A separate 512-case calibration replication improved reference-image fidelity, whereas residual tilting of a strong quadratic baseline remained uncertain (Figure~\ref{fig:gpu}). These are distinct cohorts and finite references, not a proof about exact diffusion endpoints.
+
+Classical timestep selection balances error, stability and work \cite{bg,sr}. Optimal-control and adjoint analyses explicitly account for propagation \cite{utumi,cao}. My contribution here is a transparent implementation and independent experimental audit of that idea in a finite-budget, offline-pilot setting. The central questions are: does an estimated transport factor improve a local monitor, does the gain survive full construction cost, and does a frozen calibration transfer to new parameters?
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=1.8in,keepaspectratio]{figures/06_archived_gpu_contrasts.pdf}
+\caption{Archived endpoint contrasts from two distinct cohorts, reproduced with fixed numerical bootstrap tables. Positive differences favor RET or tilt. Bars are 98.75\% whole-caption percentile intervals within each four-comparison family. The full quadratic/reflected-baseline family has no interval excluding zero. All eight contrasts remain in the supplementary figure and data. This reproduces statistics, not image generation.}\label{fig:gpu}
+\end{figure}
+
+\newpage
+\section{Local defects, propagation and different mesh objectives}
+For a sufficiently smooth scalar IVP \(y'=f(t,y)\), define Euler and Heun steps from the same state by
+\[
+ k_1=f(t,y),\qquad y_E=y+hk_1,\qquad
+ y_H=y+\frac h2\{k_1+f(t+h,y_E)\}.
+\]
+Starting at the exact solution, Taylor expansion gives
+\begin{align}
+ \ell_E&=y(t+h)-y_E=C_s(t)h^2+O(h^3),&
+ C_s(t)&=\tfrac12(f_t+f_yf),\\
+ y_H-y_E&=C_s(t)h^2+O(h^3).
+\end{align}
+Thus the discrepancy estimates the leading \emph{Euler} defect; it is not an estimate of Heun's remaining \(O(h^3)\) local error. For \(C=|C_s|\) and a positive density \(\rho\) with \(\int_0^1\rho=1\), a fine \(N\)-step mesh has \(h(t)\simeq[N\rho(t)]^{-1}\). Its leading maximum local error is
+\[
+ \max_t \frac{C(t)}{N^2\rho(t)^2},
+ \qquad
+ \rho_{\mathrm{local}}(t)=
+ \frac{\sqrt{C(t)}}{\int_0^1\sqrt{C(s)}\,ds}.
+\]
+Indeed, if \(Q=\max C/\rho^2\), then \(\int\sqrt C\leq\sqrt Q\int\rho=\sqrt Q\), with equality at this density. This is a continuous leading-order result, not an exact finite-grid optimum.
+
+Let \(G(1,t)\) transport a perturbation at \(t\) to \(1\). Linearization about the exact trajectory gives the leading representation
+\[
+ e(1)\simeq\sum_i G(1,t_{i+1})\ell_i
+       \simeq \frac1N\int_0^1\frac{G(1,t)C_s(t)}{\rho(t)}\,dt.
+\]
+For \(Q(y)=y(1)\), the scalar adjoint satisfies \(z'=-f_y(t,y(t))z,\ z(1)=1\), and \(z(t)=G(1,t)\). Cauchy--Schwarz minimizes the absolute upper-bound proxy
+\[
+ \frac1N\int_0^1\frac{|G(1,t)C_s(t)|}{\rho(t)}\,dt
+ \quad\text{at}\quad
+ \rho_{\mathrm{goal}}(t)\propto\sqrt{|G(1,t)C_s(t)|}.
+\]
+When signed defects cancel, this proxy need not minimize the actual absolute terminal error. Replacing exact \(G,C_s\) by pilot estimates introduces another approximation. The numerical oracle is therefore a diagnostic reference, not a universal lower bound.
+
+\subsection*{An exact counterexample}
+For \(y'=-y,\ y(0)=1\), positive steps \(0<h_i<1,\ \sum h_i=1\), produce
+\[
+ y_N=\prod_{i=1}^N(1-h_i)\leq(1-1/N)^N<e^{-1}.
+\]
+The inequality follows from concavity of \(\log(1-h)\). Uniform Euler therefore minimizes absolute terminal error among such \(N\)-step Euler grids. Yet the local monitor is nonuniform because \(C=e^{-t}/2\). Here \(GC=e^{-1}/2\) is constant, so the goal monitor correctly recovers a uniform grid. This explains how a smaller maximum local error can coexist with a worse final value.
+
+\newpage
+\section{Deployable pilot, frozen protocol and verification}
+The deployable constructor accepts only an RHS, an analytic Jacobian and an initial value. It has no exact-solution or true-propagation API. An \(M\)-step uniform Heun pilot supplies
+\[
+ \widehat C_{s,i}=(y_{H,i+1}-y_{E,i+1})/h_i^2.
+\]
+Jacobians at the \(M+1\) pilot nodes give trapezoidal integrals \(I_i\) of \(f_y\). A reversed cumulative sum computes \(\log\widehat z(t_i)=\sum_{j\geq i}I_j\); the cell-midpoint weight uses half of \(I_i\). I form positive cellwise monitors from \(\sqrt{|\widehat C_s|}\) or \(\sqrt{|\widehat z\widehat C_s|}\), with a relative \(10^{-12}\) floor, and invert their cumulative mass exactly within each pilot cell. Euler then advances on the frozen grid.
+
+\textbf{Two cost models.} Local-pilot Euler costs \(2M+N\) RHS calls; goal-pilot Euler additionally uses \(M+1\) analytic Jacobians. I report both RHS-only budgets and the conservative scalar work model
+\[
+ W=\#\mathrm{RHS}+\#\mathrm{Jacobian}.
+\]
+A unit Jacobian price is a stated model, not a universal equivalence. Monitor inversion and scalar exponentials are not assigned RHS prices; full-run elapsed time is recorded separately. These call-based comparisons make no wall-time speedup claim. Uniform Heun costs \(2N\) RHS calls. Oracle work is excluded from deployable equal-budget comparisons.
+
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+Family & Equation and initial value & Fixed parameters\\\midrule
+Decay & \(y'=-ay,\ y(0)=1\) & \(a=1\)\\
+Variable rate & \(y'=(-1+bt^2)y,\ y(0)=1\) & \(b=3,6,9,12\)\\
+Logistic & \(y'=ry(1-y),\ y(0)=0.05\) & \(r=2,5,10\)\\\bottomrule
+\end{tabular}
+\end{center}
+All tests use \([0,1]\), with exact answers \(e^{-at}\), \(e^{-t+bt^3/3}\), and \(1/(1+19e^{-rt})\). The protocol fixes \(M=32\) for primary comparisons, sensitivity \(M=8,16,32,64,128\), six step counts \(32\)--\(1024\), and six budgets \(64\)--\(2048\). The primary displayed cases were specified before outcomes. Every parameter, feasible pilot size, null effect and infeasible budget remains in the tables. A supplemental common-grid trajectory diagnostic, added after the first run, uses piecewise-linear interpolation at 1,001 times and is labeled separately.
+
+\fig{03_propagation_estimation.pdf}{1.65in}{Exact propagation is evaluation-only. Coarse pilots can misestimate nonlinear transport; increasing \(M\) improves this estimate at an explicit construction cost. For logistic \(r=10\), the \(M=32\) maximum relative midpoint propagation error is about 5.31\%.}
+
+\textbf{Independent verification.} The new suite contains \FixedCount\ fixed-step, \BudgetCount\ feasible budget and \TransferCount\ transfer trajectories; \InfeasibleCount\ additional budget combinations are recorded as infeasible. A verifier checks \VerifiedCount\ trajectories with factored linear or extended-precision logistic recurrences, exact-start defects, monitor mass, budget identities, held-out boundaries and the complete callback ledger. Maximum path and relative mass discrepancies are \PathDiscrepancy\ and \MassDiscrepancy. A poisoned exact API checks for information leakage. DOP853 independently checks all eight analytic solutions; an RK23 tolerance sweep is supplied as an adaptive reference, not as an exactly prescribed-budget competitor.
+
+\newpage
+\section{Results: equal steps and complete work}
+At fixed \(N=128\), goal-pilot Euler reduces variable-rate terminal error by \RateGoalGain\% relative to local-pilot Euler. Its error, \RateGoalError, is close to the diagnostic goal oracle's \RateOracleError. For logistic \(r=10\), the corresponding gain is \LogisticGoalGain\%. However, this comes with a larger maximum local defect (Figure~\ref{fig:tradeoff}); changing the objective changes where resolution is spent. In decay, goal weighting nearly recovers the exact uniform-grid optimum. Finite-grid cancellation also allows a pilot grid to outperform the absolute-proxy oracle on a particular nonlinear case; this does not contradict a theorem of global optimality, because no such theorem is asserted.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=1.65in,keepaspectratio]{figures/01_local_terminal_tradeoff.pdf}
+\caption{Prespecified primary cases at \(N=128,\ M=32\). Ratios use equal-\(N\) uniform Euler. Local and terminal objectives can move in opposite directions.}\label{fig:tradeoff}
+\end{figure}
+\begin{center}\small
+\FixedResultsTable
+\end{center}
+{\small Table 1. Absolute terminal errors at equal deployment step count \(N=128\). The Heun row spends twice as many deployment RHS calls; this table isolates mesh effects rather than equal cost.}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=1.65in,keepaspectratio]{figures/02_full_cost.pdf}
+\caption{Full fresh-construction comparison with \(W=\#\mathrm{RHS}+\#\mathrm{Jacobian}\). The fixed primary pilot \(M=32\) is infeasible at the smallest goal budget. Uniform Heun is substantially more accurate on these smooth problems. The package also provides RHS-only curves and every feasible pilot sensitivity.}\label{fig:cost}
+\end{figure}
+\begin{center}\small
+\BudgetResultsTable
+\end{center}
+{\small Table 2. Absolute terminal errors at work budget \(W=256\), charging all fresh construction. Step counts differ across policies.}
+
+A favorable equal-step comparison is consequently insufficient. Goal construction leaves only 159 Euler steps at \(W=256\), compared with 192 for a local pilot, 256 for uniform Euler and 128 Heun steps. On these three cases, neither fresh pilot beats uniform Euler at this budget. Higher order is the strongest control here, and all adverse comparisons remain reported.
+
+\newpage
+\section{Held-out reuse and limitations of error prediction}
+For a genuine parameter-transfer test, I calibrate only at \(b=9\), freeze the monitor, and deploy on \(b\in\{3,6,12\}\). For each \(K\in\{1,2,5,10,20\}\), three separately charged batches cycle the target list with different offsets. This balances the target parameters at every \(K\); repeated deterministic equations are repeated uses, not independent statistical replicates. Every policy receives total work \(KB\). Fresh policies rebuild on each target; frozen policies pay for one source calibration. There are \BatchCount\ batches over three prescribed per-target budgets.
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=1.9in,keepaspectratio]{figures/04_heldout_transfer.pdf}
+\caption{Held-out transfer at \(B=256\) per target. The mean is balanced across target parameters. The worst-target panel prevents mean improvement from hiding deterioration on an individual equation.}\label{fig:transfer}
+\end{figure}
+\begin{center}\small
+\TransferResultsTable
+\end{center}
+{\small Table 3. Error ratios to same-budget uniform Euler. Values below one are improvements; the worst-target ratio is a maximum over individual held-out solves.}
+
+Frozen goal weighting improves the balanced mean by \TransferMeanAtTwo\% at \(K=2\) and \TransferMeanGain\% at \(K=20\). Nevertheless, even at \(K=20\) an individual target is \TransferWorstLoss\% worse than uniform Euler. Uniform Heun remains far better. Thus this experiment supports a conditional mean benefit on a fixed family, not uniform transfer or applicability to new diffusion prompts.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\linewidth,height=1.55in,keepaspectratio]{figures/05_endpoint_prediction.pdf}
+\caption{Signed leading-error prediction divided by actual signed terminal error, using the fixed \(M=32\) pilot. Refining the deployment mesh alone does not eliminate pilot bias. Nonlinear cancellation makes the prediction less reliable.}\label{fig:prediction}
+\end{figure}
+The logistic equation supplies a useful boundary: \(C_s\) changes sign as the trajectory crosses \(y=1/2\), and transport also changes with the pilot state. A smaller absolute-error upper-bound proxy need not preserve favorable signed cancellation. This explains why a useful mesh can coexist with a biased terminal-error estimate. The results are deterministic comparisons on specified equations, not population-level statistical claims.
+
+\newpage
+\section{Reproducibility, interpretation and conclusions}
+\textbf{One-command reproduction.} The companion package includes source, exact problem definitions, frozen protocols, data lineage, independent verifiers, vectors of all trajectories, and figure/table builders. With Python 3.12:
+\begin{verbatim}
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements-lock.txt
+.venv/bin/python RUNME.py --output reproduced_results
+\end{verbatim}
+The command recomputes both scalar phases, independently verifies their outputs, reproduces archived GPU statistics, regenerates every figure used here as vector PDF, and writes this report's numeric macros and tables. Optional TeX compilation typesets the regenerated report source. Software versions, output locations and measured run time are saved separately from deterministic numerical outputs.
+
+\textbf{Actual numerical random tables.} The new ODE and transfer experiments use no random inputs. Historical confidence intervals read all 100,000 integer resampling rows for each of three studies from \path{random_tables/bootstrap_indices.npz}; no run-time generator is used. The table hash begins \texttt{\RandomTableHash}. The package includes the full tables, their shapes and value hashes, the original manufacturing seeds and a one-time audit utility. The CSV previews contain only the first 20 rows; the NPZ contains every row. This supplies the actual random choices rather than relying on seeds alone. It reproduces all 11 adjusted intervals and six arm means to approximately \(10^{-16}\).
+
+\textbf{Scope of archived evidence.} The GPU component reproduces statistical inference from supplied measurements and protocols. It does not regenerate diffusion images, recompute neural image metrics or reconstruct raw latent diagnostics. RK4 local references and UniPC-200 image references belong to different studies and are not pooled. Earlier compute accounting covers the whole rebuttal program; all new course-specific scalar work uses a local CPU with zero new GPU hours. These Euler--Heun arguments are not a theorem for UniPC.
+
+\textbf{Interpretation.} The useful distinction is between estimating a local defect, transporting its effect, and paying to obtain that information. The existing AISTATS project had already exposed limitations of fitting a propagation weight on a tiny calibration split. Here, mechanism-based pilot estimates can be checked against exact transport. This controlled setting explains both improvements and failures without claiming a new universal scheduling principle.
+
+\textbf{Conclusions.} Propagation weighting improves selected equal-step terminal results, but full-cost and strong-baseline comparisons materially narrow the claim. Frozen reuse yields a mean benefit on a prescribed held-out parameter family while permitting individual losses. A complete account therefore requires signed-error behavior, construction cost and explicit transfer tests. Possible extensions are vector-valued goals and genuinely stiff systems, with their Jacobian and stability costs included; they are not needed to establish the present conclusions.
+
+{\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{bg} D. Bindel and J. Goodman. \emph{Principles of Scientific Computing}, 2009, Chapters 3 and 8. \url{https://math.nyu.edu/~shelley/Classes/SciComp/BindelGoodman.pdf}.
+\bibitem{sr} L. F. Shampine and M. W. Reichelt. The MATLAB ODE Suite. \emph{SIAM J. Sci. Comput.}, 18(1):1--22, 1997. \href{https://doi.org/10.1137/S1064827594276424}{doi:10.1137/S1064827594276424}.
+\bibitem{utumi} M. Utumi, R. Takaki and T. Kawai. Optimal time step control for the numerical solution of ordinary differential equations. \emph{SIAM J. Numer. Anal.}, 33(4):1644--1653, 1996. \href{https://doi.org/10.1137/S003614299426358X}{doi:10.1137/S003614299426358X}.
+\bibitem{cao} Y. Cao and L. Petzold. A posteriori error estimation and global error control for ordinary differential equations by the adjoint method. \emph{SIAM J. Sci. Comput.}, 26(2):359--374, 2004. \href{https://doi.org/10.1137/S1064827503420969}{doi:10.1137/S1064827503420969}.
+\bibitem{scipy} SciPy documentation. \texttt{solve\_ivp}: RK23 and DOP853. \url{https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html}.
+\end{thebibliography}
+}
+\end{document}
