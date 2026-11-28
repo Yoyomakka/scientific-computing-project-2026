@@ -1,0 +1,47 @@
+{
+  "protocol_sha256": "c89b87f5100d39b618346b4e4432489c6b6c5c23fd85c502605d6d77f601f97d",
+  "case_count": 8,
+  "fixed_step_trajectories": 288,
+  "budget_rows": 1152,
+  "feasible_budget_trajectories": 960,
+  "infeasible_budget_rows": 192,
+  "transfer_batches": 270,
+  "transfer_case_runs": 2052,
+  "primary_cases": [
+    "decay_a1",
+    "rate_b9",
+    "logistic_r10"
+  ],
+  "actual_call_ledger": {
+    "construction_rhs": 53504,
+    "construction_jacobian": 14795,
+    "fixed_deployment_rhs": 112896,
+    "measurement_rhs": 112896,
+    "budget_deployment_rhs": 683456,
+    "reference_rhs": 2467,
+    "adaptive_reference_rhs": 9381,
+    "transfer_deployment_rhs": 550260
+  },
+  "cost_scope": "Ledger counts actual executed callback calls. Fixed/budget sweeps reuse cached pilots, while row-level costs charge a fresh pilot. Transfer rebuilds fresh pilots on every target and charges each frozen calibration once per batch. Evaluation and reference calls are separate.",
+  "random_draws": 0,
+  "new_gpu_hours": 0,
+  "hpc_jobs_submitted": 0,
+  "constructor_has_exact_solution_api": false,
+  "source_sha256": {
+    "RUNME.py": "8837a45fa351a2ce3560344ab5dd7d8cf7de8b560429acb93c4f7e17bb8955fc",
+    "build_reports.py": "87e7098d9e638b6e5da62c337764cbc4d03e89bf34e25848a06a3eab03626302",
+    "goal_core.py": "2d5728c6f5f5de1b8fce8ebbb02f443e4f2c470718c60a857fd7237903f5a868",
+    "make_figures.py": "9bb8ebb215f5a5049b36098a6456703dcfbb1541c41bbdec98cea10cd9847be4",
+    "make_goal_figures.py": "af298870fddb1a0f95db7176b899ba6f7f79cbaa1e83c433113c9cf4179a0f52",
+    "ode_core.py": "7b983788bdbb5d1c3f4479f44fa835eb090da64a63d2f24d3b48f60241a58443",
+    "prepare_random_tables.py": "4db4847140f73a1b421f28098d5fdbcba2244a649dd9f562f7b5883214a6058e",
+    "report_support.py": "b72dee5ebc568c835ecb372e3345b40efd92e0b0c6d8b3c0fb54cc63d6aa2285",
+    "reproduce_gpu_statistics.py": "1e806f3a3cbe0a17134e74af2f091477cd7fda693e50e4d999900b72c2a17c6a",
+    "run_all.py": "054fb30a6919e93629afec18c7479b91de5fdf68e5f562ad708667bcd8a0edc2",
+    "run_experiments.py": "e40d7680006d56e2f7ae1e8951c806e9abfd17ecf932e356a673726071305ce8",
+    "run_goal_experiments.py": "7f69036f3937d0713c0c89764587ee28b3cd5418476233ea5044e2e419e61b29",
+    "validate_reference_outputs.py": "13ba5f9874738ca4fc465c03784084c0abb7292a9b2fee87dc04dc47d636c5c6",
+    "verify_goal_results.py": "5208e49be25203172183c1f133a96f8530fef773bef842f2581014b5d6fc08a1",
+    "verify_results.py": "017f518f44988bbfd46d8aa6170d5be524a84eab2519bcae2a0e9125fe0a6ff0"
+  }
+}

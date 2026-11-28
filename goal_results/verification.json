@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "independent_trajectories_checked": 3300,
+  "fixed_local_defect_checks": 288,
+  "budget_rows_checked": 1152,
+  "transfer_batches_checked": 270,
+  "maximum_path_discrepancy": 6.856737400084967e-13,
+  "maximum_local_defect_discrepancy": 3.552713678800501e-15,
+  "maximum_relative_mass_discrepancy": 1.2493339696106887e-12,
+  "exact_call_ledger_reconciled": true,
+  "heldout_calibration_boundary_checked": true,
+  "constructor_no_exact_solution_test_passed": true,
+  "decay_uniform_endpoint_optimality_checked": true,
+  "extra_verifier_callback_calls": {
+    "construction_rhs": 64,
+    "construction_jacobian": 33
+  },
+  "random_draws": 0
+}

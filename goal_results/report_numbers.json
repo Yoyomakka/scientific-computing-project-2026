@@ -1,0 +1,315 @@
+{
+  "fixed_N128": {
+    "decay_a1": {
+      "uniform_euler": {
+        "endpoint_error": 0.001441725249405168,
+        "max_local_error": 3.0438260243514925e-05
+      },
+      "uniform_heun": {
+        "endpoint_error": 3.7642782991786916e-06,
+        "max_local_error": 7.931788148507479e-08
+      },
+      "local_pilot": {
+        "endpoint_error": 0.0014722234252334543,
+        "max_local_error": 1.9157744118092346e-05
+      },
+      "goal_pilot": {
+        "endpoint_error": 0.0014417252502452738,
+        "max_local_error": 3.0440713773782768e-05
+      },
+      "goal_oracle": {
+        "endpoint_error": 0.001441725249405279,
+        "max_local_error": 3.0438260243514925e-05
+      },
+      "goal_improvement_over_local_percent": 2.0715724573764582
+    },
+    "rate_b9": {
+      "uniform_euler": {
+        "endpoint_error": 0.54521322624786,
+        "max_local_error": 0.017402804340848732
+      },
+      "uniform_heun": {
+        "endpoint_error": 0.003972375632194769,
+        "max_local_error": 0.00027531362103605517
+      },
+      "local_pilot": {
+        "endpoint_error": 0.47310773347373036,
+        "max_local_error": 0.0011719915762569144
+      },
+      "goal_pilot": {
+        "endpoint_error": 0.42699779472464616,
+        "max_local_error": 0.003864533345190324
+      },
+      "goal_oracle": {
+        "endpoint_error": 0.42678821694070734,
+        "max_local_error": 0.0034197580888877255
+      },
+      "goal_improvement_over_local_percent": 9.746181574866286
+    },
+    "logistic_r10": {
+      "uniform_euler": {
+        "endpoint_error": 0.00013133093382666772,
+        "max_local_error": 0.0002935642550616624
+      },
+      "uniform_heun": {
+        "endpoint_error": 6.499108667568088e-06,
+        "max_local_error": 6.7726758948838395e-06
+      },
+      "local_pilot": {
+        "endpoint_error": 0.00032189090449785684,
+        "max_local_error": 0.00043363554757158695
+      },
+      "goal_pilot": {
+        "endpoint_error": 9.274378832291319e-05,
+        "max_local_error": 0.0011478966522617817
+      },
+      "goal_oracle": {
+        "endpoint_error": 0.00010663864345350493,
+        "max_local_error": 0.0006558050338248966
+      },
+      "goal_improvement_over_local_percent": 71.187819529231
+    }
+  },
+  "strict_B256": {
+    "decay_a1": {
+      "uniform_euler": {
+        "steps": 256,
+        "error": 0.0007196862799060955
+      },
+      "uniform_heun": {
+        "steps": 128,
+        "error": 3.7642782991786916e-06
+      },
+      "local_pilot": {
+        "steps": 192,
+        "error": 0.0009803575740303105
+      },
+      "goal_pilot": {
+        "steps": 159,
+        "error": 0.0011598947433347218
+      }
+    },
+    "rate_b9": {
+      "uniform_euler": {
+        "steps": 256,
+        "error": 0.28176060766205335
+      },
+      "uniform_heun": {
+        "steps": 128,
+        "error": 0.003972375632194769
+      },
+      "local_pilot": {
+        "steps": 192,
+        "error": 0.320585271804128
+      },
+      "goal_pilot": {
+        "steps": 159,
+        "error": 0.3467844009254071
+      }
+    },
+    "logistic_r10": {
+      "uniform_euler": {
+        "steps": 256,
+        "error": 6.657655431785425e-05
+      },
+      "uniform_heun": {
+        "steps": 128,
+        "error": 6.499108667568088e-06
+      },
+      "local_pilot": {
+        "steps": 192,
+        "error": 0.00021695324144543893
+      },
+      "goal_pilot": {
+        "steps": 159,
+        "error": 7.476740338319132e-05
+      }
+    }
+  },
+  "transfer_B256": {
+    "1": {
+      "uniform_heun": {
+        "mean_error": 0.01043672970377226,
+        "mean_ratio_to_uniform_euler": 0.023742669034454055,
+        "worst_per_target_ratio": 0.02468433972558711
+      },
+      "uniform_euler_mean_error": 0.4395769358797468,
+      "fresh_local": {
+        "mean_error": 0.5297897198373492,
+        "mean_ratio_to_uniform_euler": 1.2052263815367275,
+        "worst_per_target_ratio": 1.2350942557270506
+      },
+      "fresh_goal": {
+        "mean_error": 0.5188261442454498,
+        "mean_ratio_to_uniform_euler": 1.180285183086546,
+        "worst_per_target_ratio": 1.4847070224784615
+      },
+      "frozen_local": {
+        "mean_error": 0.4713051881383474,
+        "mean_ratio_to_uniform_euler": 1.072179065071058,
+        "worst_per_target_ratio": 1.671731710471822
+      },
+      "frozen_goal": {
+        "mean_error": 0.5215882533094801,
+        "mean_ratio_to_uniform_euler": 1.1865687453906109,
+        "worst_per_target_ratio": 1.5831299943632366
+      }
+    },
+    "2": {
+      "uniform_heun": {
+        "mean_error": 0.01043672970377226,
+        "mean_ratio_to_uniform_euler": 0.023742669034454055,
+        "worst_per_target_ratio": 0.02468433972558711
+      },
+      "uniform_euler_mean_error": 0.4395769358797468,
+      "fresh_local": {
+        "mean_error": 0.5297897198373492,
+        "mean_ratio_to_uniform_euler": 1.2052263815367275,
+        "worst_per_target_ratio": 1.2350942557270506
+      },
+      "fresh_goal": {
+        "mean_error": 0.5188261442454498,
+        "mean_ratio_to_uniform_euler": 1.180285183086546,
+        "worst_per_target_ratio": 1.4847070224784615
+      },
+      "frozen_local": {
+        "mean_error": 0.40670677279325257,
+        "mean_ratio_to_uniform_euler": 0.9252231852867586,
+        "worst_per_target_ratio": 1.434210202159599
+      },
+      "frozen_goal": {
+        "mean_error": 0.4056530914000205,
+        "mean_ratio_to_uniform_euler": 0.922826150075793,
+        "worst_per_target_ratio": 1.2181353596888254
+      }
+    },
+    "5": {
+      "uniform_heun": {
+        "mean_error": 0.01043672970377226,
+        "mean_ratio_to_uniform_euler": 0.023742669034454055,
+        "worst_per_target_ratio": 0.02468433972558711
+      },
+      "uniform_euler_mean_error": 0.4395769358797468,
+      "fresh_local": {
+        "mean_error": 0.5297897198373492,
+        "mean_ratio_to_uniform_euler": 1.2052263815367275,
+        "worst_per_target_ratio": 1.2350942557270506
+      },
+      "fresh_goal": {
+        "mean_error": 0.5188261442454498,
+        "mean_ratio_to_uniform_euler": 1.180285183086546,
+        "worst_per_target_ratio": 1.4847070224784615
+      },
+      "frozen_local": {
+        "mean_error": 0.3761013505785324,
+        "mean_ratio_to_uniform_euler": 0.8555984627032863,
+        "worst_per_target_ratio": 1.3226301874189483
+      },
+      "frozen_goal": {
+        "mean_error": 0.35762335680694496,
+        "mean_ratio_to_uniform_euler": 0.8135626044419639,
+        "worst_per_target_ratio": 1.0691562406088302
+      }
+    },
+    "10": {
+      "uniform_heun": {
+        "mean_error": 0.01043672970377226,
+        "mean_ratio_to_uniform_euler": 0.023742669034454055,
+        "worst_per_target_ratio": 0.02468433972558711
+      },
+      "uniform_euler_mean_error": 0.4395769358797468,
+      "fresh_local": {
+        "mean_error": 0.5297897198373492,
+        "mean_ratio_to_uniform_euler": 1.2052263815367275,
+        "worst_per_target_ratio": 1.2350942557270506
+      },
+      "fresh_goal": {
+        "mean_error": 0.5188261442454499,
+        "mean_ratio_to_uniform_euler": 1.1802851830865462,
+        "worst_per_target_ratio": 1.4847070224784615
+      },
+      "frozen_local": {
+        "mean_error": 0.3673683850086002,
+        "mean_ratio_to_uniform_euler": 0.8357317116135038,
+        "worst_per_target_ratio": 1.2909280992855603
+      },
+      "frozen_goal": {
+        "mean_error": 0.34359049097644095,
+        "mean_ratio_to_uniform_euler": 0.7816390327413255,
+        "worst_per_target_ratio": 1.0258909594234487
+      }
+    },
+    "20": {
+      "uniform_heun": {
+        "mean_error": 0.01043672970377226,
+        "mean_ratio_to_uniform_euler": 0.023742669034454055,
+        "worst_per_target_ratio": 0.02468433972558711
+      },
+      "uniform_euler_mean_error": 0.4395769358797468,
+      "fresh_local": {
+        "mean_error": 0.5297897198373492,
+        "mean_ratio_to_uniform_euler": 1.2052263815367275,
+        "worst_per_target_ratio": 1.2350942557270506
+      },
+      "fresh_goal": {
+        "mean_error": 0.5188261442454497,
+        "mean_ratio_to_uniform_euler": 1.1802851830865457,
+        "worst_per_target_ratio": 1.4847070224784615
+      },
+      "frozen_local": {
+        "mean_error": 0.363159220642799,
+        "mean_ratio_to_uniform_euler": 0.8261562220410648,
+        "worst_per_target_ratio": 1.2756415702656616
+      },
+      "frozen_goal": {
+        "mean_error": 0.3369814503432426,
+        "mean_ratio_to_uniform_euler": 0.7666040295513349,
+        "worst_per_target_ratio": 1.005525701266333
+      }
+    }
+  },
+  "design_selected_cases": [
+    "decay_a1",
+    "rate_b9",
+    "logistic_r10"
+  ],
+  "verification": {
+    "passed": true,
+    "independent_trajectories_checked": 3300,
+    "fixed_local_defect_checks": 288,
+    "budget_rows_checked": 1152,
+    "transfer_batches_checked": 270,
+    "maximum_path_discrepancy": 6.856737400084967e-13,
+    "maximum_local_defect_discrepancy": 3.552713678800501e-15,
+    "maximum_relative_mass_discrepancy": 1.2493339696106887e-12,
+    "exact_call_ledger_reconciled": true,
+    "heldout_calibration_boundary_checked": true,
+    "constructor_no_exact_solution_test_passed": true,
+    "decay_uniform_endpoint_optimality_checked": true,
+    "extra_verifier_callback_calls": {
+      "construction_rhs": 64,
+      "construction_jacobian": 33
+    },
+    "random_draws": 0
+  },
+  "summary": {
+    "protocol_sha256": "c89b87f5100d39b618346b4e4432489c6b6c5c23fd85c502605d6d77f601f97d",
+    "case_count": 8,
+    "fixed_step_trajectories": 288,
+    "budget_rows": 1152,
+    "feasible_budget_trajectories": 960,
+    "infeasible_budget_rows": 192,
+    "transfer_batches": 270,
+    "transfer_case_runs": 2052,
+    "primary_cases": [
+      "decay_a1",
+      "rate_b9",
+      "logistic_r10"
+    ],
+    "cost_scope": "Ledger counts actual executed callback calls. Fixed/budget sweeps reuse cached pilots, while row-level costs charge a fresh pilot. Transfer rebuilds fresh pilots on every target and charges each frozen calibration once per batch. Evaluation and reference calls are separate.",
+    "random_draws": 0,
+    "new_gpu_hours": 0,
+    "hpc_jobs_submitted": 0,
+    "constructor_has_exact_solution_api": false
+  }
+}
