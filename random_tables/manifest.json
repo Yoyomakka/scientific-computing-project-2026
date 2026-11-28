@@ -1,0 +1,50 @@
+{
+  "purpose": "Actual frozen whole-caption bootstrap index tables; zero runtime RNG calls.",
+  "draws_per_study": 100000,
+  "file": "bootstrap_indices.npz",
+  "bytes": 23070942,
+  "sha256": "2d435caa0edd9db56555e0a2783dd58654e24ddc1352cc4f62a3f0eb5f90d8d3",
+  "tables": {
+    "lrx": {
+      "shape": [
+        100000,
+        12
+      ],
+      "dtype": "uint8",
+      "manufacturing_seed": 20261130,
+      "manufacturing_generator": "NumPy PCG64, historical int64 draw stream",
+      "uncompressed_value_sha256": "f4fc190fe3bc07b364058688bcd858aa6cc84f047a7bfe0502874d8c4b226ed4",
+      "minimum": 0,
+      "maximum": 11,
+      "cluster_count": 12
+    },
+    "half": {
+      "shape": [
+        100000,
+        128
+      ],
+      "dtype": "uint8",
+      "manufacturing_seed": 2026112021,
+      "manufacturing_generator": "NumPy PCG64, historical int64 draw stream",
+      "uncompressed_value_sha256": "19246e7a559fb6a3f276097e8f2ca388f394847374d49a2b22035d75bfc39e3b",
+      "minimum": 0,
+      "maximum": 127,
+      "cluster_count": 128
+    },
+    "tilt": {
+      "shape": [
+        100000,
+        128
+      ],
+      "dtype": "uint8",
+      "manufacturing_seed": 2026112001,
+      "manufacturing_generator": "NumPy PCG64, historical int64 draw stream",
+      "uncompressed_value_sha256": "ffe9f663bea07df85f9103d94793fbdb1d640313e4cdf1351b7e6533a049fa67",
+      "minimum": 0,
+      "maximum": 127,
+      "cluster_count": 128
+    }
+  },
+  "interval_rule": "Historical percentile intervals with original Bonferroni families; table row order is preserved.",
+  "provenance": "Tables manufactured once from the original seeds and draw order, then supplied as immutable numerical inputs. prepare_random_tables.py is an audit/manufacturing utility and is not invoked during reproduction."
+}
