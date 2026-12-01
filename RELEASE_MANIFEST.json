@@ -1,0 +1,174 @@
+{
+  "assets": [
+    {
+      "bytes": 330888675,
+      "name": "course-source-c781328fe4e5d92f.zip",
+      "role": "source",
+      "sha256": "c781328fe4e5d92fca2562ebf4e160a4e47a40b4bbcecc303917c400b2c2095b",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/course-source-c781328fe4e5d92f.zip"
+    },
+    {
+      "bytes": 5297064,
+      "name": "sd15-technical-00.zip",
+      "role": "raw",
+      "sha256": "91c0d0a91c089833c65414cca02d83a56997c18c63c69ad924ee35c66a5443ca",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sd15-technical-00.zip"
+    },
+    {
+      "bytes": 2639660,
+      "name": "sd15-fresh_worker_replay-00.zip",
+      "role": "raw",
+      "sha256": "b27270e9d8880c1694162c2dc3b9a1e8c24a53297d4ff6c346e4c85a30e5ea94",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sd15-fresh_worker_replay-00.zip"
+    },
+    {
+      "bytes": 410413837,
+      "name": "sd15-calibration-00.zip",
+      "role": "raw",
+      "sha256": "8c8fc909de3abea79ccf7ba1e96dc2bfa9fd9b078361f6eea9a1c0e75091284a",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sd15-calibration-00.zip"
+    },
+    {
+      "bytes": 1697769834,
+      "name": "sd15-test-00.zip",
+      "role": "raw",
+      "sha256": "65818cd4c2eb40dff89555b56bc0b816a969c7351a1c52654157b75a914f1493",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sd15-test-00.zip"
+    },
+    {
+      "bytes": 1690592146,
+      "name": "sd15-test-01.zip",
+      "role": "raw",
+      "sha256": "0d657dfbdf4feb40612ee3ec5fb4de0acf1279c10cf36d4607bc23bf62ee2bef",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sd15-test-01.zip"
+    },
+    {
+      "bytes": 1701329835,
+      "name": "sd15-test-02.zip",
+      "role": "raw",
+      "sha256": "cbc2af04b87c1ab19468dca0c6e0fb2e643ea229bf1057ee5d57c353ef849738",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sd15-test-02.zip"
+    },
+    {
+      "bytes": 1692172256,
+      "name": "sd15-test-03.zip",
+      "role": "raw",
+      "sha256": "0b005562cccc3ba7c952bb357c74e9cb53851fdc09a57b3c392368f670dde3b9",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sd15-test-03.zip"
+    },
+    {
+      "bytes": 1692310762,
+      "name": "sd15-test-04.zip",
+      "role": "raw",
+      "sha256": "6555bd0f140d620a8d73290a946d5bc7bcf18c56bd4f1c7791bee4ec09a1a9ce",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sd15-test-04.zip"
+    },
+    {
+      "bytes": 887703162,
+      "name": "sd15-test-05.zip",
+      "role": "raw",
+      "sha256": "69809dd09eb938379dbfa39b66e9b5f732c3b0a6fdd4850f2da5a6e0303ffd36",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sd15-test-05.zip"
+    },
+    {
+      "bytes": 20157368,
+      "name": "sdxl-technical-00.zip",
+      "role": "raw",
+      "sha256": "2ad2969877c3ed3c85e37452b4c27a1de2826670e42999c91d291781cedf2e4a",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sdxl-technical-00.zip"
+    },
+    {
+      "bytes": 5113606,
+      "name": "sdxl-fresh_worker_replay-00.zip",
+      "role": "raw",
+      "sha256": "19f3851cebf81297d1011c9b3e733c1cf13c47de94d0bccc6ae9ee9e6c89e54b",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sdxl-fresh_worker_replay-00.zip"
+    },
+    {
+      "bytes": 1609412612,
+      "name": "sdxl-calibration-00.zip",
+      "role": "raw",
+      "sha256": "e8e8230555923df0c543ad6fb56868db5783956b16d96d858f66a77b8ccd3add",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sdxl-calibration-00.zip"
+    },
+    {
+      "bytes": 1679575225,
+      "name": "sdxl-test-00.zip",
+      "role": "raw",
+      "sha256": "df3b34196a2ac23914c331d95e100df115b405fb9bf20031cf3cb00c88a6ccd8",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sdxl-test-00.zip"
+    },
+    {
+      "bytes": 1665931986,
+      "name": "sdxl-test-01.zip",
+      "role": "raw",
+      "sha256": "75538f42553de72a31f9baada07f147044867a7d1b6517c000679da4560a2f23",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sdxl-test-01.zip"
+    },
+    {
+      "bytes": 1698488876,
+      "name": "sdxl-test-02.zip",
+      "role": "raw",
+      "sha256": "4f7542a2917e33bf442a6fd661b39cf237888814ced2c10429c915dac8de2a78",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sdxl-test-02.zip"
+    },
+    {
+      "bytes": 1686191786,
+      "name": "sdxl-test-03.zip",
+      "role": "raw",
+      "sha256": "31f28e6884fcbfc393118479b68d8e26a4525cd1e1d40e5f4bd9e926fa85f95d",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sdxl-test-03.zip"
+    },
+    {
+      "bytes": 1087421295,
+      "name": "sdxl-test-04.zip",
+      "role": "raw",
+      "sha256": "5156ff4af1371c50138bcbe2f9ee7f37564132013bdf3135a8748198839e4671",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sdxl-test-04.zip"
+    },
+    {
+      "bytes": 27881259,
+      "name": "sd15-fresh-environment-replay.zip",
+      "role": "raw",
+      "sha256": "aad279e09559d70e641740260d4e8456b50f6cbeaa89e65e05a44a77b73d929f",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sd15-fresh-environment-replay.zip"
+    },
+    {
+      "bytes": 104517115,
+      "name": "sdxl-fresh-environment-replay.zip",
+      "role": "raw",
+      "sha256": "7ed6bacf87032cea4c9367272d7fdfdd323c1d9f4f168527bd2f0efa58008633",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/sdxl-fresh-environment-replay.zip"
+    },
+    {
+      "bytes": 1520762593,
+      "name": "linux-cu118-wheels-00.zip",
+      "role": "wheels",
+      "sha256": "f06a7aac106a30b437a2a7bf0efd63e1201f1000a912c4dcf4799411295c023a",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/linux-cu118-wheels-00.zip"
+    },
+    {
+      "bytes": 1555868426,
+      "name": "linux-cu118-wheels-01.zip",
+      "role": "wheels",
+      "sha256": "8d061f7060636c7d231bd10e4a13502afe6f5c39f014523bfd422820498a798a",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/linux-cu118-wheels-01.zip"
+    },
+    {
+      "bytes": 78731754,
+      "name": "summary-and-verification.zip",
+      "role": "raw",
+      "sha256": "a3534555dace8948ab9742845632b78595cb552ca4a45b99d1d9ea3f6ee432b6",
+      "url": "https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v2/summary-and-verification.zip"
+    }
+  ],
+  "clean_artifact_reproduction_sha256": "b590206665008259aba66d7b97104e220ed4cb9dfdab950b46091a124a449844",
+  "complete_and_verified": true,
+  "model_weights_acquired_separately": true,
+  "original_analysis_sha256": "6ad300688f5503937878f6080ebf104b9f3349a20f5af2e34ab994e2bfa70189",
+  "release_tag": "expanded-v2",
+  "repository": "https://github.com/Yoyomakka/scientific-computing-project-2026",
+  "schema_version": 1,
+  "source_files": 455,
+  "wrapper_sha256": "21a68eae8410ffd73bf48bfad9314aab2976b6aaa44dab6f11142c15c720deb6"
+}

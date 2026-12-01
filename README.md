@@ -1,83 +1,47 @@
-# From Local Residuals to Terminal Accuracy
+# Scientific Computing Project 2026
 
-Author: **Tianhao Zhang, New York University**. Scientific Computing course project, November 2026.
+Tianhao Zhang — local error, terminal propagation and reproducible solver grids.
 
-Public repository: https://github.com/Yoyomakka/scientific-computing-project-2026
+The expanded project connects scalar ODE experiments to a frozen, paired SD1.5/SDXL study. It contains 768 SD1.5 and 192 SDXL held-out cases, six policies, four call budgets, native 400-call references, and a prespecified 96-case native-200 sensitivity subset. All 12 primary comparisons and all cost controls are retained. The reference is a finite numerical endpoint of the same solver; the experiment does not measure exact ODE error or human image preference.
 
-This package implements and audits Euler--Heun local-defect monitors, pilot-estimated terminal propagation, full-cost comparisons and held-out parameter reuse. Archived diffusion-ODE measurements supply the application background. It contains source, frozen protocols, data, actual numerical random tables, independent verifiers, vector figures and report sources.
+Read the [six-page report](project_Tianhao_Zhang.pdf). At 15 deployment calls, 3/12 adjusted primary intervals favor propagation, 4/12 favor its comparator, and 5/12 span zero. The historical shape has lower MSE in all four adjusted comparisons with propagation. After charging propagation's full construction cost, its mean MSE is lower than the native control in 0/4 comparisons. The report and supplied analysis retain these unfavorable results.
 
-## Complete reproduction
+`RUNME.py` is the entry point for **the complete expanded report**. It verifies and imports the source capsule and raw artifacts listed in `RELEASE_MANIFEST.json`, reruns both scalar phases, independently checks raw calibration interventions and the 200/400-reference latent/RGB losses, rebuilds every primary and secondary statistic, and regenerates report figures, numerical tables and TeX. Supply Tectonic to also compile the PDF.
 
-Clone the public repository, then use Python 3.12 (tested with 3.12.14):
+## Rebuild from the supplied raw outputs
 
-```bash
-git clone https://github.com/Yoyomakka/scientific-computing-project-2026.git
-cd scientific-computing-project-2026
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-lock.txt
-.venv/bin/python RUNME.py --output reproduced_results
+Use Python 3.12 and separate environments because the original scalar and diffusion plotting environments have different exact NumPy/Matplotlib versions. From a fresh clone:
+
+```sh
+python3.12 -m venv scalar_env
+scalar_env/bin/python -m pip install -r requirements-scalar.lock
+python3.12 -m venv report_env
+report_env/bin/python -m pip install -r requirements-report.lock
+python3.12 RUNME.py \
+  --scalar-python scalar_env/bin/python \
+  --analysis-python report_env/bin/python \
+  --tex-engine /ABS/PATH/TO/tectonic \
+  --output reproduced_course
 ```
 
-On Windows use .venv\Scripts\python. Dependency installation needs registry access. Afterwards RUNME uses only included files: no network, GPU, model weights, HPC account or external research checkout. Keep the environment on an internal/native filesystem if an external disk creates AppleDouble metadata.
+The output path must be new. Downloaded ZIPs are retained in `downloaded_artifacts/`; imported sources and data are in `course_workspace/`. Existing ZIPs are reused only after checking their size and SHA-256. To reuse a separately downloaded, complete artifact directory, add `--artifacts /ABS/ARTIFACTS`. `--prepare-only` fetches and verifies the material without running numerical analysis. Raw outputs are large: consult the exact byte counts in the release manifest and allow space for the archives, imported data and clean reproduction copy.
 
-Tested: macOS 27.0.1 ARM64, Apple M6, 16 GiB RAM; NumPy 2.5.5, SciPy 1.18.1, Matplotlib 3.11.2. A complete local run took approximately 14 seconds; allow a few minutes on other machines or for first font-cache creation. This is an observed runtime, not a speedup claim.
+The fast route reaggregates the supplied full-resolution LPIPS measurements. It independently recomputes all latent/RGB losses and statistics; it does **not** rerun the LPIPS network or generate new diffusion images. `REPRODUCTION_VERIFIED.json` records the actual verification scope, every non-identical floating statistic, and the comparisons to the original complete analysis. Scalar deterministic CSVs/arrays are checked against their supplied references. Neural statistics must agree within `rtol=1e-12, atol=1e-13`, with all qualitative conclusions unchanged.
 
-RUNME recomputes both scalar phases and actual transfer batches, reproduces archived GPU statistics, independently verifies trajectories/costs/information boundaries, regenerates every report figure/table, and assembles portable report inputs. REPRODUCTION_CHECKS.json contains deterministic hashes. Repeated runs replace files in the chosen output. --skip-figures is diagnostic-only, not full report reproduction.
+The same entry point also checks every recorded worker model inventory and independently compares all 60 supplied fresh-replay raw groups and 56 method-metric records with the original artifacts. The capsule retains the 147-file clean-source copy, reconstructed byte for byte against the actual HPC preparation inventory, and the two actual replay metric outputs. These checks read existing results and perform no new GPU inference. Installation wheels are independently hashed when included with `--include-wheels`.
 
-## Actual fixed numerical random tables
+## Regenerate images, calibration and neural metrics
 
-New ODE/transfer experiments are deterministic. Archived bootstrap analyses read all actual integer choices in random_tables/bootstrap_indices.npz: 100,000 rows per study, of shapes (100000,12), (100000,128), (100000,128), totaling 26.8 million integers. The analysis verifies file and uncompressed-array SHA-256 hashes, then reads the rows directly; it does not construct an RNG.
+The GPU route starts from the published model revisions and actual input tables. After `RUNME.py --prepare-only --include-wheels`, follow `course_workspace/diffusion/README.md` and `README_zh.md`. `GET_MODEL_ASSETS.py` downloads the exact public model and metric files and verifies their SHA-256. An independent empty-cache acquisition of all 34 required files is recorded in the capsule. Model weights are fetched from their official sources rather than being redistributed in this release.
 
-CSV files show only the first 20 rows; the NPZ contains every row. manifest.json records shapes, hashes and manufacturing seeds. prepare_random_tables.py is an optional one-time manufacturing/audit utility preserving the historical PCG64 draw order. RUNME never calls it, and it refuses to silently overwrite the frozen table.
+Use `PREPARE_REPLICA_PORTABLE.py` and `course_workspace/diffusion/README_PORTABLE.md` to make a new same-science Slurm copy with your account and absolute site paths. The portable entry point handles AppleDouble metadata on removable filesystems and preserves the original locked preparer. Then run `RUN_FULL_REPRODUCTION.py` there. The observed stack is Python 3.11.17, PyTorch 2.7.0+cu118, Diffusers 0.38.0 and RTX 3080 Ti GPUs, with four CPU threads per process; `requirements-gpu-observed.lock` contains all 70 exact dependencies. The released wheel assets support offline compute nodes. The GPU chain includes technical checks, calibration and grid locking, all 960 cases, all metrics, fresh-environment fixed-case replays, independent verification and packaging. Resource accounting includes failed attempts; the technical estimate and actual allocation must be distinguished. See the complete accounting evidence for measured time.
 
-## Design and interpretation
+Actual float32 Gaussian tensors and actual bootstrap index arrays are included. Reproduction reads those arrays; seeds alone are not used as a substitute for input tables. Each inference trajectory checks that Torch CPU/CUDA RNG states remain unchanged. This is not a claim that Python/NumPy RNG state was empirically checked.
 
-protocol.json records phase 1. protocol_goal.json fixed cases, parameters, M, budgets, primary displayed cases and holdout rules before new outcomes. protocol_goal_freeze.json records the local design hash, not a public preregistration. diagnostic_common_grid.json transparently records an added supplementary measurement after the first run; primary policies/endpoints did not change.
+The native-grid arm uses the same explicit-coefficient UniPC adapter as the alternative grids. A one-ULP stock/adapted sigma conversion difference on the observed AVX512 host is documented; identical-coefficient transition checks and full-case GPU replays establish the tested boundary. Do not interpret the record as universal bit identity across arbitrary GPU or library versions.
 
-All new problems use [0,1]: decay; y'=(-1+b*t^2)y for b=3,6,9,12; logistic for r=2,5,10. Core steppers, pilots, propagation and monitor inversion are implemented here. SciPy DOP853 checks analytic answers; RK23 is an additional library reference.
+## Source and history
 
-Deployable construction receives only an RHS, analytic Jacobian and initial value. Exact answers/propagation are evaluation-only. M=32 is primary; every specified pilot sensitivity and infeasible budget remains recorded.
+Every source file and actual scientific input is in the SHA-256 inventoried source capsule linked by `RELEASE_MANIFEST.json`; every generated raw archive is a release asset. The capsule separates `scalar/`, `diffusion/` and `course/` and includes the complete rendering source and verification tools. `SOURCE_MANIFEST.json` at the capsule root inventories those files. Private correspondence, proposal provenance and course-site downloads are excluded.
 
-RHS-only and conservative RHS-plus-Jacobian costs are both reported. Pricing an analytic scalar Jacobian as one RHS is a stated model, not a universal equivalence. Actual callback counts are separate. No scalar wall-time acceleration is claimed.
-
-Transfer calibrates b=9, freezes the monitor, then tests b=3,6,12. Three cyclic, separately charged batches balance targets at each K. Repeated deterministic solves are repeated uses, not independent statistical samples. Fresh pilots rebuild on each target; frozen pilots are charged once per batch. Per-target losses remain visible.
-
-The goal oracle optimizes an absolute leading proxy, not a universal finite-grid terminal-error bound under signed cancellation. Heun is a strong baseline. Null/adverse results are retained. Euler analysis is not a UniPC theorem.
-
-## Report/output mapping
-
-All following paths are under reproduced_results/:
-
-| Report item | Generated source |
-|---|---|
-| Figure 1: archived endpoint contrasts | phase2/figures/06_archived_gpu_contrasts.pdf |
-| Figure 2: propagation | phase2/figures/03_propagation_estimation.pdf |
-| Figure 3: local/terminal tradeoff | phase2/figures/01_local_terminal_tradeoff.pdf |
-| Figure 4: full fresh cost | phase2/figures/02_full_cost.pdf |
-| Figure 5: held-out reuse | phase2/figures/04_heldout_transfer.pdf |
-| Figure 6: signed error prediction | phase2/figures/05_endpoint_prediction.pdf |
-| Tables 1--3 and numeric text | phase2/report_numbers.json and report/numbers.tex |
-| All cases and sensitivities | phase2/*.csv and three NPZ trajectory/pilot archives |
-| Independent checks | phase1/verification.json, phase2/verification.json, REPRODUCTION_CHECKS.json |
-
-All plots have vector PDF and PNG previews. Supplementary figures show RHS-only costs, signed coefficients, all eight archived endpoint contrasts and six phase-1 figures. Endpoint errors are absolute; local defects start at exact states and are not divided by step width. node_max_error uses each numerical grid's nodes; common_grid_max_error includes linear-interpolation error on 1,001 common times.
-
-## Report, presentation and publication
-
-Editable source: report/main.tex. Prepared PDF: output/pdf/project_Tianhao_Zhang.pdf. RUNME assembles a portable report with recomputed values/figures under output/report/. Typeset that copy with standard LaTeX or Tectonic; TeX is optional for numerical/figure reproduction.
-
-publication.json supplies the public repository URL displayed on the report's first page. presentation/ contains the timed English whiteboard talk, Chinese preparation notes and remaining submission actions.
-
-## Archived GPU scope
-
-prior_gpu/manifest.json records lineage and hashes for held-out RK4, calibration replication and residual-tilt studies. RUNME reproduces 11 adjusted intervals, six arm means and report contrasts from archived per-case measurements. It does not regenerate images, rerun image-network metrics or re-extract latent tensors. Original generation seeds/cohorts remain in the protocols. RK4 local targets and UniPC-200 image references are distinct studies.
-
-The earlier 94.38 allocated CUDA GPU-hour total covers the whole rebuttal program. All new scalar/transfer work is CPU-only. Timing/path metadata are separate from deterministic numerical hashes. Local byte/array equality is tested with pinned dependencies; analytic tolerances are checked independently, because cross-hardware bit equality is not guaranteed.
-
-## References
-
-Bindel & Goodman (2009), Principles of Scientific Computing, Chs. 3,8.
-Shampine & Reichelt (1997), The MATLAB ODE Suite, doi:10.1137/S1064827594276424.
-Utumi, Takaki & Kawai (1996), Optimal Time Step Control, doi:10.1137/S003614299426358X.
-Cao & Petzold (2004), Adjoint error estimation/global control, doi:10.1137/S1064827503420969.
-Official SciPy documentation: https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html
+The original scalar implementation remains available at commit [`50cd4e7`](https://github.com/Yoyomakka/scientific-computing-project-2026/tree/50cd4e7c3bfa530b3786cf5601eaf71f6288eae2). Files retained at the repository root from that version are historical; its `PACKAGE_MANIFEST.json` describes that original commit. The current root `RUNME.py` and `RELEASE_MANIFEST.json` define the expanded reproduction route.
