@@ -144,11 +144,14 @@ def main():
     if args.prepare_only:
         print('COURSE_ARTIFACTS_READY', workspace)
         return
-    command = [str(args.analysis_python.resolve()), str(workspace / 'course/REPRODUCE_COURSE.py'),
+    # Resolving a venv's bin/python symlink bypasses its pyvenv.cfg. Keep the
+    # executable path inside the selected environment, including through a
+    # directory symlink, while making relative CLI paths absolute.
+    command = [str(args.analysis_python.absolute()), str(workspace / 'course/REPRODUCE_COURSE.py'),
                'from-raw', '--scalar-source', str(workspace / 'scalar'),
                '--diffusion-source', str(workspace / 'diffusion'),
-               '--scalar-python', str(args.scalar_python.resolve()),
-               '--analysis-python', str(args.analysis_python.resolve()),
+               '--scalar-python', str(args.scalar_python.absolute()),
+               '--analysis-python', str(args.analysis_python.absolute()),
                '--output', str(args.output.resolve())]
     if args.tex_engine:
         command += ['--tex-engine', str(args.tex_engine.resolve())]

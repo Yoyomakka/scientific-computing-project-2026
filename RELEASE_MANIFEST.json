@@ -164,11 +164,18 @@
   ],
   "clean_artifact_reproduction_sha256": "b590206665008259aba66d7b97104e220ed4cb9dfdab950b46091a124a449844",
   "complete_and_verified": true,
+  "entrypoint_maintenance": {
+    "correction": "Preserve virtual-environment Python executable paths instead of resolving their binary symlinks.",
+    "frozen_source_template_wrapper_sha256": "21a68eae8410ffd73bf48bfad9314aab2976b6aaa44dab6f11142c15c720deb6",
+    "maintained_entrypoint_location": "Repository root on main; frozen source capsule retains the original release-builder template.",
+    "original_release_manifest_sha256": "61742db41f7dd5dc5d14aa028ce922577dd207f4512b871b51eac0bb2f142d46",
+    "scientific_asset_records_unchanged": true
+  },
   "model_weights_acquired_separately": true,
   "original_analysis_sha256": "6ad300688f5503937878f6080ebf104b9f3349a20f5af2e34ab994e2bfa70189",
   "release_tag": "expanded-v2",
   "repository": "https://github.com/Yoyomakka/scientific-computing-project-2026",
   "schema_version": 1,
   "source_files": 455,
-  "wrapper_sha256": "21a68eae8410ffd73bf48bfad9314aab2976b6aaa44dab6f11142c15c720deb6"
+  "wrapper_sha256": "4f24ba989e96109f4259ce53a4570059da411a0c7079d53d30eb76bc59ab44fe"
 }

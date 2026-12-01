@@ -8,6 +8,8 @@ Read the [six-page report](project_Tianhao_Zhang.pdf). At 15 deployment calls, 3
 
 `RUNME.py` is the entry point for **the complete expanded report**. It verifies and imports the source capsule and raw artifacts listed in `RELEASE_MANIFEST.json`, reruns both scalar phases, independently checks raw calibration interventions and the 200/400-reference latent/RGB losses, rebuilds every primary and secondary statistic, and regenerates report figures, numerical tables and TeX. Supply Tectonic to also compile the PDF.
 
+Use the maintained `main` checkout for this entry point. Its interpreter-path correction preserves the selected virtual environments, including relative paths and paths with spaces. The 23 scientific archives under `expanded-v2` remain unchanged; the repository-root manifest binds the maintained wrapper's SHA-256.
+
 ## Rebuild from the supplied raw outputs
 
 Use Python 3.12 and separate environments because the original scalar and diffusion plotting environments have different exact NumPy/Matplotlib versions. From a fresh clone:
@@ -42,6 +44,6 @@ The native-grid arm uses the same explicit-coefficient UniPC adapter as the alte
 
 ## Source and history
 
-Every source file and actual scientific input is in the SHA-256 inventoried source capsule linked by `RELEASE_MANIFEST.json`; every generated raw archive is a release asset. The capsule separates `scalar/`, `diffusion/` and `course/` and includes the complete rendering source and verification tools. `SOURCE_MANIFEST.json` at the capsule root inventories those files. Private correspondence, proposal provenance and course-site downloads are excluded.
+Scientific source files and actual inputs are in the SHA-256 inventoried source capsule linked by `RELEASE_MANIFEST.json`; every generated raw archive is a release asset. The capsule separates `scalar/`, `diffusion/` and `course/` and includes the complete rendering source and verification tools. `SOURCE_MANIFEST.json` at the capsule root inventories those files. The maintained outer entry point is tracked separately at the repository root; `course/public_release/RUNME.py` inside the frozen capsule is the original release-builder template. Run the maintained root entry point for the virtual-environment correction. Private correspondence, proposal provenance and course-site downloads are excluded.
 
 The original scalar implementation remains available at commit [`50cd4e7`](https://github.com/Yoyomakka/scientific-computing-project-2026/tree/50cd4e7c3bfa530b3786cf5601eaf71f6288eae2). Files retained at the repository root from that version are historical; its `PACKAGE_MANIFEST.json` describes that original commit. The current root `RUNME.py` and `RELEASE_MANIFEST.json` define the expanded reproduction route.
