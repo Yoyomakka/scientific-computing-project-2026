@@ -50,6 +50,14 @@ The default cache is `downloads/`. Use `--cache DIR` to relocate it or `--models
 
 Add `--pdf` to `quick` or `raw` to compile the four published editions on macOS with Arial, Heiti SC and Songti SC. For example, `python3.12 run.py quick --pdf --output paper_check` writes PDFs under `paper_check/paper/pdf/`. If Tectonic is on PATH, `raw --pdf` also compiles the original six-page report. For these checks use a fresh output directory each time.
 
+### Tested scope
+
+On an Apple Silicon Mac, `full --smoke` generated a 512×512 SD1.5 image and a 1024×1024 SDXL image. With weights and the environment cached, the smoke test took 11 minutes 39 seconds. Both replays matched exactly and both LPIPS self-distances were zero. A separate CPU LPIPS check on 56 archived method rows differed from the original GPU measurements by at most 8.95 × 10⁻⁸.
+
+On this 16 GB machine the six measured intervals per model averaged 3.0 seconds per SD1.5 call and 61.3 seconds per SDXL call. The formula above gives roughly 220 days of denoising on this host. This extrapolation is sensitive to swapping. It is not an observed completion time.
+
+With the ZIPs cached, `raw --pdf` took 14 minutes 11 seconds. The maximum absolute difference across 57,408 recomputed loss values was about 4.44 × 10⁻¹⁶. All 35 rendered pages matched the published editions at 144 dpi. The [local checks](v3/LOCAL_CHECKS.json) cover the complete archived dataset and two short generation tests. A fresh 960-case run on this Mac and the single-GPU path have not been tested end to end.
+
 ## Paper and data
 
 [English paper](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN.pdf) · [中文论文](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_ZH.pdf) · [Bilingual PDF](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN_ZH.pdf) · [Slides](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/NYU_Time_Grids_for_ODEs_EN.pptx)

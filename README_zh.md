@@ -50,6 +50,14 @@ python3.12 run.py full
 
 在有 Arial、华文黑体和宋体的 Mac 上，给 `quick` 或 `raw` 加 `--pdf` 可编译四种论文 PDF。例如 `python3.12 run.py quick --pdf --output paper_check` 将 PDF 放入 `paper_check/paper/pdf/`。若 PATH 中有 Tectonic，`raw --pdf` 还会编译原始六页报告。重复核对时请选择新的输出目录。
 
+### 实测范围
+
+在 Apple 芯片的 Mac 上，`full --smoke` 用 CPU 实际生成了 512×512 的 SD1.5 图片和 1024×1024 的 SDXL 图片各一张。缓存好模型和环境后，短测试用时 11 分 39 秒。两个模型的重放结果均完全一致，图片与自身的 LPIPS 距离均为 0。另用 56 条已归档的方法记录重测 LPIPS，与原显卡测量值的最大差异小于 8.95 × 10⁻⁸。
+
+这台 16 GB Mac 上，每种模型各测了 6 个调用间隔，SD1.5 平均每步约 3.0 秒，SDXL 约 61.3 秒。代入上面的公式，仅去噪计算就约需 220 天。这是受内存交换影响的短测外推，全量生成没有在这台电脑上跑完。
+
+使用已缓存的压缩包，`raw --pdf` 耗时 14 分 11 秒。重算的 57,408 个误差值与原值的最大差异小于 4.45 × 10⁻¹⁶，四份 PDF 共 35 页按 144 dpi 渲染后与发布版逐页一致。[本地核验记录](v3/LOCAL_CHECKS.json)覆盖全部归档数据和两个模型的短测试。单卡路径尚未做过完整实测。
+
 ## 七页论文与实验文件
 
 [英文全文](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN.pdf) · [中文全文](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_ZH.pdf) · [中英对照](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN_ZH.pdf) · [18 页英文 PPT](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/NYU_Time_Grids_for_ODEs_EN.pptx)

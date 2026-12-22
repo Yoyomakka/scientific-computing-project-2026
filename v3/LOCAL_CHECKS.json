@@ -1,0 +1,96 @@
+{
+  "scope": "Local checks on Apple Silicon with Python 3.12. A full 960-case generation on this host and live cluster submission were not tested.",
+  "raw_rebuild": {
+    "cache": "Verified archive ZIPs already present",
+    "elapsed_seconds": 850.58,
+    "cases": 960,
+    "method_rows": 26016,
+    "numeric_loss_values": 57408,
+    "max_abs_loss_difference": 4.440892098500626e-16,
+    "original_lpips_reused": true,
+    "source_analysis_sha256": "6ad300688f5503937878f6080ebf104b9f3349a20f5af2e34ab994e2bfa70189",
+    "rebuilt_analysis_sha256": "6ad300688f5503937878f6080ebf104b9f3349a20f5af2e34ab994e2bfa70189",
+    "ode_csv_identical": 14,
+    "ode_arrays_identical": 7758,
+    "saved_reuse_endpoints": 576,
+    "pdf_pages_matched_at_144dpi": 35
+  },
+  "inference": {
+    "model_asset_manifest_sha256": "7fcd784c561c9b081263e5b22c3623e1ebc284fe6cee67257c6565130528d1da",
+    "checks": {
+      "sd15": {
+        "model": "sd15",
+        "case": "p0001_r0",
+        "device": "cpu",
+        "guided_calls": 7,
+        "steps": 5,
+        "lpips_self": 0.0,
+        "identical_replay": true,
+        "safety_flag": false,
+        "image_sha256": "304a2b57ebe83e28789e82f8c53e7341a0134411b549fba5e7a4b3d81043ac0b",
+        "weights": {
+          "alexnet_sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02",
+          "lpips_linear_sha256": "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0",
+          "torch": "2.7.0",
+          "lpips_version": "0.1.4",
+          "input": "full resolution RGB uint8 / 127.5 - 1; no resize, crop or mask"
+        },
+        "timesteps": [
+          999,
+          799,
+          599,
+          400,
+          200,
+          400,
+          200
+        ],
+        "seconds_per_guided_call_after_the_first": 3.017,
+        "image_side": 512
+      },
+      "sdxl": {
+        "model": "sdxl",
+        "case": "p0001_r0",
+        "device": "cpu",
+        "guided_calls": 7,
+        "steps": 5,
+        "lpips_self": 0.0,
+        "identical_replay": true,
+        "safety_flag": null,
+        "image_sha256": "cc26e095791dd34803e19237b0a1b716e4f5265e44fcc0582fc7dc6c40cac963",
+        "weights": {
+          "alexnet_sha256": "7be5be791159472b1fbf3c69796f7cb30dca7ad8466c2df70058c37116cdee02",
+          "lpips_linear_sha256": "df73285e35b22355a2df87cdb6b70b343713b667eddbda73e1977e0c860835c0",
+          "torch": "2.7.0",
+          "lpips_version": "0.1.4",
+          "input": "full resolution RGB uint8 / 127.5 - 1; no resize, crop or mask"
+        },
+        "timesteps": [
+          999,
+          799,
+          599,
+          400,
+          200,
+          400,
+          200
+        ],
+        "seconds_per_guided_call_after_the_first": 61.271,
+        "image_side": 1024
+      }
+    },
+    "elapsed_seconds": 699.14,
+    "cache": "Verified model files, frozen inputs and local environment already present",
+    "memory_gib": 16
+  },
+  "lpips_recheck_on_archived_pngs": {
+    "sd15": {
+      "case": "p0035_r0",
+      "paired_rows": 28,
+      "max_abs_diff_vs_archived_gpu": 8.940696716308594e-08
+    },
+    "sdxl": {
+      "case": "p0035_r0",
+      "paired_rows": 28,
+      "max_abs_diff_vs_archived_gpu": 5.960464477539063e-08
+    }
+  }
+}
