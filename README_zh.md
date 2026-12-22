@@ -1,62 +1,37 @@
-# 从局部残差到终点精度：Scientific Computing 项目
+# 扩散采样的时间网格
 
-作者：Tianhao Zhang，纽约大学。更新：2026-11-28。
+**Tianhao Zhang · 纽约大学 · 2026 年 12 月**
 
-公开仓库：https://github.com/Yoyomakka/scientific-computing-project-2026
+[英文全文](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN.pdf) · [中文全文](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_ZH.pdf) · [中英对照](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN_ZH.pdf) · [18 页英文 PPT](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/NYU_Time_Grids_for_ODEs_EN.pptx) · [English](README.md)
 
-本包以既有 AISTATS 扩散 ODE 测量作背景，自实现并检验 Euler–Heun 局部误差、pilot 估计的终点传播、完整成本及跨参数复用。代码、协议、数据、实际随机数值表、独立验证器、矢量图和报告源均已包含。
+## 七页论文与实验文件
 
-## 完整复现
+- [论文完整包](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_New_Examples.zip)内含四种 PDF、两套 LaTeX、Typst 排版源文件、图表程序、逐例数据和示例图片。
+- 可分别下载[英文全文 LaTeX](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN_Full_LaTeX.zip)、[英文段首字母版 LaTeX](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN_Initials_LaTeX.zip) 和[段首字母版 PDF](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN_Initials.pdf)。LaTeX 工程可用 XeLaTeX 编译。
+- 网格复用补充实验提供[代码及 576 条轨迹终点](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/RET_Grid_Reuse_Data.zip)、[实验报告](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/RET_Grid_Reuse_NYUSH.pdf)、[矢量图](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/RET_Grid_Reuse_Figure.pdf)和 [PNG](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/RET_Grid_Reuse_Figure.png)。
+- [Mac 标量实验离线包](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/RET_ODE_Mac.zip)适用于已安装 ARM64 Python 3.12 的 Apple Silicon 电脑。解压后双击 `Run_ODE.command`。
+- [查看发布文件校验值](v3/SHA256SUMS.txt)或查阅[主实验 12 组比较](v3/primary.csv)、[复用实验 10 组比较](v3/reuse.csv)及[图像来源](v3/example_sources.csv)。
 
-从公开仓库克隆，使用 Python 3.12：
-```bash
-git clone https://github.com/Yoyomakka/scientific-computing-project-2026.git
-cd scientific-computing-project-2026
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements-lock.txt
-.venv/bin/python RUNME.py --output reproduced_results
+## 快速复现
+
+在仓库根目录运行以下命令。需 Python 3.12、pip 和 venv。
+
+```sh
+python3.12 reproduce_v3.py
 ```
 
-Windows 使用 .venv\Scripts\python。安装依赖需要网络，正式运行不需要网络、GPU、模型权重、HPC 账号或其他科研目录。建议将虚拟环境放在内部原生文件系统。
+脚本下载并核验两个压缩包，创建临时环境，重新求解两阶段标量 ODE，从已发布的 960 个案例指标重算主实验区间，并用保存的 576 条轨迹终点复核网格复用结果。脚本同时核对两张表中的 44 个数值，重绘中英文矢量图。结果见 `reproduced_v3/CHECKS.json`。
 
-测试：Python 3.12.14、NumPy 2.5.5、SciPy 1.18.1、Matplotlib 3.11.2；Apple M6、16 GiB RAM、macOS 27.0.1 ARM64。完整数值与绘图一次约 14 秒，其他电脑及首次字体缓存可预留几分钟。这不是墙钟加速比测量。
+只重跑函数实验可加 `--ode-only`。在具备 Arial、华文黑体和宋体的 Mac 上加 `--pdf` 可编译全部四种 PDF。再次运行时用 `--output 新目录名`。已下载论文包和复用包时，可用 `--artifacts 目录名` 指向两个 ZIP 所在目录。
 
-入口执行两阶段 ODE、留出参数批次、GPU 统计和独立核验，重生成报告全部图表/表格、可移植 TeX 输入，并写 REPRODUCTION_CHECKS.json。重复运行覆盖指定输出；--skip-figures 仅供调试。
+补充分析采用原测试集中的 48 条提示词，两种模型共享相同提示词。每个模型比较两种网格和四个默认步数条件。较大的复用次数仅用于估算校准成本的分摊。主实验和补充实验分别进行多重比较校正。
 
-## 完整实际随机数表
+## 原始数据复核与模型推理
 
-新增 ODE、迁移无随机数。既有 bootstrap 读取 random_tables/bootstrap_indices.npz，含三项研究各全部 100,000 行索引，形状 (100000,12)、(100000,128)、(100000,128)，共 2,680 万个整数。
+[原六页报告](project_Tianhao_Zhang.pdf)及其 [expanded-v2 原始归档](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/tag/expanded-v2)仍可使用。按照[原始数据复现步骤](README.md#rebuild-from-the-supplied-raw-outputs)建立两套独立环境并运行 `RUNME.py`，可逐张检查 26,016 张图片和对应潜变量。完成后可用以下命令将主实验的重建结果用于七页稿。
 
-程序校验文件及数组 SHA-256 后直接读取，不仅保存 seed，也不在分析时生成抽样。CSV 仅展示前 20 行，全部数据在 NPZ。manifest 记录形状、哈希和制表种子。prepare_random_tables.py 是一次性制表/审计工具，保留原 PCG64 顺序，RUNME 不调用，也拒绝静默覆盖现有表。
+```sh
+python3.12 reproduce_v3.py --raw-output reproduced_course --pdf --output paper_from_raw
+```
 
-## 设计、信息和成本边界
-
-protocol.json 为原阶段协议；protocol_goal.json 在新结果前固定方程、参数、M、预算、主展示案例及留出规则。protocol_goal_freeze.json 为本地冻结哈希，不是公开预注册。diagnostic_common_grid.json 如实标记首次运行后新增的补充公共网格测量，未改变主终点或参数。
-
-问题族：指数衰减；y'=(-1+b*t^2)y（b=3、6、9、12）；logistic（r=2、5、10），均有解析解。核心算法为本程序实现，SciPy 作参考。构造网格只接收 RHS/Jacobian/初值，无法读取精确解；解析解及真实传播只作测量/oracle。
-
-主 M=32；全部敏感性、不利结果和不可行预算保留。同时报 RHS-only 和 RHS+Jacobian，将解析标量 Jacobian 定价为一次 RHS 是声明的模型，不是普适等价。实际回调分别计数。
-
-迁移仅在 b=9 校准，冻结后测试 b=3、6、12；三个独立计费循环偏移批次使每个 K 的目标参数权重一致。重复确定性方程是重复使用，不是独立统计样本。平均改善和个体变差同时报告。
-
-终点 oracle 针对绝对主项代理，不是符号抵消情况下的有限网格最优下界。保留 Heun 强基线；Euler 分析不作为 UniPC 定理。
-
-## 输出、报告与讲稿
-
-phase1 是原 ODE/GPU 统计，phase2 是新传播/非线性/迁移。报告图 1–6 依次对应 phase2/figures 中：
-06_archived_gpu_contrasts、03_propagation_estimation、01_local_terminal_tradeoff、
-02_full_cost、04_heldout_transfer、05_endpoint_prediction，均含矢量 PDF 和 PNG。
-
-表 1–3 与正文数值来自 phase2/report_numbers.json 和 report/numbers.tex。所有目标/敏感性保留在 CSV，轨迹在三个 NPZ。补充图包含 RHS-only、符号变化、全部 GPU 差值及原阶段六组图。
-
-终点误差为绝对值；局部误差从精确起点计算且不除步长。node_max_error 在各自节点测量；common_grid_max_error 用 1001 个统一时刻的线性插值，包含插值误差。
-
-report/main.tex 为可编辑报告；PDF 在 output/pdf/project_Tianhao_Zhang.pdf。RUNME 会在输出/report 中生成带重新计算数值和图件的可移植源。另用常规 LaTeX 或 Tectonic 可重编译；数值/图件复现不要求 TeX。presentation 提供英文计时讲稿和中文准备说明。
-
-公开网址统一读 publication.json，报告第一页显示上述真实公开仓库链接。
-
-## GPU 范围
-
-prior_gpu/manifest.json 记录来源和哈希。入口从归档逐案例数据复算 11 个调整后区间、六个均值和差值图；不重新生成图像、不运行图像指标网络、不提取原张量。原生成种子和面板仍在协议，RK4 局部参考与 UniPC-200 图像参考不合并。
-
-此前 94.38 CUDA GPU 小时为整轮 rebuttal，不是本次课程新增用量。新实验全部 CPU 完成。计时/路径元数据与确定性数值哈希分开；固定本地环境检查字节/数组一致，同时独立核验解析容差，不承诺所有硬件的浮点位级一致。
+快速复现和原始数据复核均使用已有模型输出。若需重新生成图片或重新测量 LPIPS，请使用[单独的 GPU 流程](README.md#regenerate-images-calibration-and-neural-metrics)，按指定模型版本下载权重并配置 Slurm。补充实验的 CPU 推理方法见复用包中的 README。

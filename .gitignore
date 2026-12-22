@@ -11,3 +11,5 @@ reproduced_results/
 *.synctex.gz
 output/pdf/main.pdf
 *.zip
+v3_downloads/
+reproduced_v3/

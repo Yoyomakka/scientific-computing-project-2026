@@ -1,12 +1,50 @@
-# Scientific Computing Project 2026
+# Time Grids for Diffusion Sampling
 
-Tianhao Zhang — local error, terminal propagation and reproducible solver grids.
+**Tianhao Zhang · New York University · December 2026**
 
-The expanded project connects scalar ODE experiments to a frozen, paired SD1.5/SDXL study. It contains 768 SD1.5 and 192 SDXL held-out cases, six policies, four call budgets, native 400-call references, and a prespecified 96-case native-200 sensitivity subset. All 12 primary comparisons and all cost controls are retained. The reference is a finite numerical endpoint of the same solver; the experiment does not measure exact ODE error or human image preference.
+[English paper](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN.pdf) · [中文论文](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_ZH.pdf) · [Bilingual PDF](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN_ZH.pdf) · [Slides](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/NYU_Time_Grids_for_ODEs_EN.pptx) · [中文复现说明](README_zh.md)
+
+How should a solver spend a fixed number of calls? The seven-page paper studies local defects and endpoint propagation in scalar ODEs, then tests fixed time grids on 768 SD1.5 cases and 192 SDXL cases. At 15 calls, three of the twelve adjusted intervals favor propagation, four favor a comparator, and five include zero. These comparisons measure latent mean squared error against a 400-call reference from the same solver. They do not measure human preference.
+
+## Downloads
+
+| Material | Files |
+| --- | --- |
+| Seven-page paper | [Complete paper bundle](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_New_Examples.zip) with four PDFs, Typst, Python, example images, measured data and both LaTeX projects |
+| English LaTeX | [Full text](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN_Full_LaTeX.zip) · [Paragraph initials only](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN_Initials_LaTeX.zip) · [Initials PDF](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN_Initials.pdf) |
+| Grid reuse | [Code and 576 endpoints](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/RET_Grid_Reuse_Data.zip) · [Study report](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/RET_Grid_Reuse_NYUSH.pdf) · [Vector figure](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/RET_Grid_Reuse_Figure.pdf) · [PNG](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/RET_Grid_Reuse_Figure.png) |
+| Scalar experiments | [Offline Apple Silicon package](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/RET_ODE_Mac.zip) for ARM64 Python 3.12. Extract it and open `Run_ODE.command`. |
+| Verification | [SHA-256 checksums](v3/SHA256SUMS.txt) · [Twelve primary comparisons](v3/primary.csv) · [Ten reuse comparisons](v3/reuse.csv) · [Image provenance](v3/example_sources.csv) |
+| Original measurements | [expanded-v2](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/tag/expanded-v2) contains the raw outputs, input tables, scientific source and Linux wheels. |
+
+## Reproduce the seven-page study
+
+From a fresh checkout, use Python 3.12 with pip and venv available.
+
+```sh
+python3.12 reproduce_v3.py
+```
+
+The script checks the two [expanded-v3 archives](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/tag/expanded-v3) it needs against the published hashes, creates a temporary environment and reruns both ODE stages. It rebuilds the grids, recomputes the 12 primary comparisons from released measurements, checks the 576 saved reuse endpoints against archived references, and recalculates the 10 reuse comparisons. It checks 44 printed table entries and generates English and Chinese SVGs. See `reproduced_v3/CHECKS.json` for the results.
+
+| Option | Effect |
+| --- | --- |
+| `--ode-only` | Solve the ODEs and compare with the reference tables and arrays. Skip the paper and reuse downloads. |
+| `--pdf` | Also compile all four editions into `paper/pdf` in the output directory. Tested on macOS with Arial, Heiti SC and Songti SC. |
+| `--artifacts DIR` | Use a local directory containing the paper and reuse ZIPs. Missing files download automatically. |
+| `--output DIR` | Use a new directory on each run. The default is `reproduced_v3`. |
+| `--python PATH` | Supply an existing Python 3.12 environment with `requirements-scalar.lock` installed. PDF compilation also needs `v3/requirements-paper.txt`. |
+| `--raw-output DIR` | Read the main paired table from a verified six-page raw rebuild, e.g. `python3.12 reproduce_v3.py --raw-output reproduced_course --pdf --output paper_from_raw`. |
+
+The grid reuse study is a follow-up on an existing subset. The same 48 prompts are used for both models. Its 576 CPU trajectories cover two 15-call grids and four native budgets per model and prompt. Large reuse counts are cost scenarios. They do not increase the number of measured prompts. The [reuse archive](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/RET_Grid_Reuse_Data.zip) includes CPU Slurm scripts and instructions for new runs.
+
+The quick check uses archived measurements and endpoints. To check every raw PNG and latent, use the original route below. Fresh model inference and LPIPS measurements require the separate GPU workflow and externally downloaded model weights.
+
+## Original six-page course report
 
 Read the [six-page report](project_Tianhao_Zhang.pdf). At 15 deployment calls, 3/12 adjusted primary intervals favor propagation, 4/12 favor its comparator, and 5/12 span zero. The historical shape has lower MSE in all four adjusted comparisons with propagation. After charging propagation's full construction cost, its mean MSE is lower than the native control in 0/4 comparisons. The report and supplied analysis retain these unfavorable results.
 
-`RUNME.py` is the entry point for **the complete expanded report**. It verifies and imports the source capsule and raw artifacts listed in `RELEASE_MANIFEST.json`, reruns both scalar phases, independently checks raw calibration interventions and the 200/400-reference latent/RGB losses, rebuilds every primary and secondary statistic, and regenerates report figures, numerical tables and TeX. Supply Tectonic to also compile the PDF.
+`RUNME.py` is the entry point for **the original six-page report**. It verifies and imports the source capsule and raw artifacts listed in `RELEASE_MANIFEST.json`, reruns both scalar phases, independently checks raw calibration interventions and the 200/400-reference latent/RGB losses, rebuilds every primary and secondary statistic, and regenerates report figures, numerical tables and TeX. Supply Tectonic to also compile the PDF.
 
 Use the maintained `main` checkout for this entry point. Its interpreter-path correction preserves the selected virtual environments, including relative paths and paths with spaces. The 23 scientific archives under `expanded-v2` remain unchanged; the repository-root manifest binds the maintained wrapper's SHA-256.
 

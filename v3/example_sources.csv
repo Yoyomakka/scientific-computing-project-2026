@@ -1,0 +1,18 @@
+figure,image,case_id,panel,model,caption,method,calls,latent_mse,shown,sha256
+3,3-0.png,p0145_r2,B,sdxl,some pancakes are stacked up on a plate,propagation_5,5,0.751420639676113,0.7514,1dc7b7dec69c9f1f17208bb0d3b9ac35f12b0fa0b544b0b5bada8dd76c1327a0
+3,3-1.png,p0145_r2,B,sdxl,some pancakes are stacked up on a plate,propagation_15,15,0.14558640071648668,0.1456,e70d1ae7c878791d2d504bd67b1660585ebad29356df6b9cec89385345f1a1b1
+3,3-2.png,p0145_r2,B,sdxl,some pancakes are stacked up on a plate,reference_400,400,0.0,Reference,984af3cdd87715697097841955e37fa4932975602edaba5f1d9fe940b9b403e4
+5,5-0.png,p0072_r1,A,sd15,Crowd of people walking across the street under umbrellas,propagation_5,5,0.32428199769285976,0.3243,11c58e65d97ed1ac2349b07e7af1d97e033fc054703c398479461fa5c93ce9ae
+5,5-1.png,p0072_r1,A,sd15,Crowd of people walking across the street under umbrellas,propagation_8,8,0.18581791851701557,0.1858,88ce6ce6090ee25723047f8d84a33bae972f25e5850b9aaa67972966ee5f4e75
+5,5-2.png,p0072_r1,A,sd15,Crowd of people walking across the street under umbrellas,propagation_10,10,0.054815378330805374,0.0548,02215f9eb96fb007b2d842390389ea94baea3568ac93c964cc1a421740229376
+5,5-3.png,p0072_r1,A,sd15,Crowd of people walking across the street under umbrellas,propagation_15,15,0.016346488320516887,0.0163,2b35ce161b24d7e4e3d3f41f44882050042bad62e7d6d560af1ae969a7c2c4b7
+5,5-4.png,p0072_r1,A,sd15,Crowd of people walking across the street under umbrellas,reference_400,400,0.0,Reference,c6c67d50fd0cfc4d6c11a7d6081bc3c8c83573074f459d3a365a08f4f4fce218
+5,caption only,p0072_r1,A,sd15,Crowd of people walking across the street under umbrellas,local_15,15,0.0572618370293925,0.0573,5f6047b1ff5d800bb5f7285f3abdef3461444c414c3a7863ae3f83ae105ccfbe
+5,caption only,p0072_r1,A,sd15,Crowd of people walking across the street under umbrellas,shape_15,15,0.026658290217320007,0.0267,04f38900741e1ae0f696ddda6d3e1dd3077119be14bd9470452ecf839d529101
+6,6-0.png,p0057_r2,A,sdxl,"Large made up bed in modern bedroom, with small desk.",local_15,15,0.20686324226820896,0.2069,0d3eaba10ea2f183ffcc668549c22a39cc4bae11b9db1557f977319f5214e7f8
+6,6-1.png,p0057_r2,A,sdxl,"Large made up bed in modern bedroom, with small desk.",propagation_15,15,0.2037930252704366,0.2038,20d7932121f1121cbea68dedba5558c6b387e90be527a7353b5ae08d1298a56b
+6,6-2.png,p0057_r2,A,sdxl,"Large made up bed in modern bedroom, with small desk.",shape_15,15,0.06650167755465328,0.0665,a3eaf467554e929196b7b0fea9fc1d153bd737099b824867b0fda530da6186f5
+6,6-3.png,p0057_r2,A,sdxl,"Large made up bed in modern bedroom, with small desk.",reference_400,400,0.0,Reference,1e4693d8bde3503d21d2caa84a836289623d055007d470599863388e2e5f48de
+9,9-0.png,p0183_r0,B,sd15,A giraffe stands under a tree in a grassy place.,propagation_15,15,0.11167411730305331,0.1117,42a7bb6c7461cded958e90ed7b04a16bf89fb741d82f6b472bc35ebd6b2404d8
+9,9-1.png,p0183_r0,B,sd15,A giraffe stands under a tree in a grassy place.,fullcost_propagation,95,0.0011253074296226069,0.0011,5fc1bbc62c44021cfd14858126ba98f992611fc3ea143633046e88fad475118a
+9,9-2.png,p0183_r0,B,sd15,A giraffe stands under a tree in a grassy place.,reference_400,400,0.0,Reference,6276bc4f085cc699500fb5f3b167f56fc1ea181853549f1f03a59845d5fd3b02
