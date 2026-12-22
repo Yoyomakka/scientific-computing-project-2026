@@ -13,3 +13,5 @@ output/pdf/main.pdf
 *.zip
 v3_downloads/
 reproduced_v3/
+/downloads/
+/runs/

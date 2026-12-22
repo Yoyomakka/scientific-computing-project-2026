@@ -2,11 +2,59 @@
 
 **Tianhao Zhang · New York University · December 2026**
 
-[English paper](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN.pdf) · [中文论文](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_ZH.pdf) · [Bilingual PDF](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN_ZH.pdf) · [Slides](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/NYU_Time_Grids_for_ODEs_EN.pptx) · [中文复现说明](README_zh.md)
+**[Download the experiment ZIP](https://github.com/Yoyomakka/scientific-computing-project-2026/archive/refs/heads/main.zip)** · [中文复现指南](README_zh.md)
+
+## Run the full study on your computer
+
+Extract the ZIP, open a terminal in `scientific-computing-project-2026-main` and run this command with **Python 3.12** (including pip and venv).
+
+```sh
+python3.12 run.py full
+```
+
+This is the only manual download. On first use the launcher creates isolated environments and fetches the published code, input arrays and about **19.6 GB of model files** from GitHub, Hugging Face and PyTorch. It checks their SHA-256 hashes. You need internet access to these hosts and PyPI. Allow about **80 GB of free disk space** for this mode and preferably **32 GB or more of system RAM** for SDXL. These are planning estimates.
+
+The main experiment uses one local NVIDIA GPU if PyTorch detects CUDA. Otherwise it uses the **local CPU**, including on Apple Silicon. No account or scheduler is needed. Use `--device cpu` to force CPU or `--device cuda` to require CUDA. If a GPU runs out of memory, start a new CPU run with a different `--output`. The reuse experiment always uses CPU. Plan for over 930,000 guided model calls in the main study. A CPU run may take weeks or longer.
+
+| Goal | Command from the extracted folder |
+| --- | --- |
+| Preview the run without downloading anything | `python3.12 run.py full --plan` |
+| Try both real models first, using the same weight cache | `python3.12 run.py full --smoke` |
+| Continue an interrupted full run on the same device | `python3.12 run.py full --resume` |
+| Rerun only the scalar ODE experiments | `python3.12 run.py ode` |
+| Rebuild paper statistics from released measurements | `python3.12 run.py quick` |
+| Independently check all archived PNGs and latents, then rebuild paper statistics | `python3.12 run.py raw` |
+
+The smoke test downloads the full weights, uses one technical input per model, takes five solver steps, replays the last two, decodes a PNG and checks LPIPS self-distance. See `runs/smoke/diffusion/smoke/{sd15,sdxl}/check.json`. It does not enter the study sample. Run `full` separately to begin the study.
+
+**Estimate runtime from your smoke test.** In each model’s smoke folder, open the latest `calls-*.csv`. Subtract the first `unix_time` from the last and divide by six. Call the two mean step times in seconds `s15` and `sXL`. A rough time in days for the denoiser alone is `(658747 × s15 + 273723 × sXL) / 86400`. This counts the technical checks, calibration and held-out runs before sharing identical trajectories. It excludes decoding, LPIPS, restarts and the additional 9,984 CPU calls for reuse. Short tests are especially noisy when memory is tight.
+
+During a full run, look under `runs/full/diffusion/evidence/local/calls.jsonl` for started and completed attempts. The latest attempt’s `calls.csv` under `runs/full/diffusion/results/` records completed model calls. The file is buffered and may remain empty until the first long call finishes. An individual SDXL call can take over a minute on a memory-constrained Mac.
+
+### What a full run computes
+
+1. Solve both scalar ODE phases and check the reference tables and arrays.
+2. Load the published prompts, Gaussian tensors and bootstrap indices. Run technical checks and 128 calibration cases, then fit and lock the grids.
+3. Generate SD1.5 and SDXL outputs for 768 and 192 held-out cases, including the 400-call references. Measure latent error, RGB error and LPIPS, verify the 26,016 method rows and rebuild the main plots.
+4. Reuse the grids on the same 48 prompts for both models. Compute 576 fresh CPU endpoints across six conditions per model and prompt. The larger reuse counts are cost scenarios. They do not add measured prompts.
+
+Look for `runs/full/FULL_RESULTS.json` with `"passed": true` after both experiments finish. See `runs/full/diffusion/results/paired.csv`, `runs/full/diffusion/figures/` and `runs/full/grid_reuse/contrasts.csv`. This check confirms completeness and internal consistency. It does not certify numerical identity to the published run. CPU inference uses float32 arithmetic on rounded U-Net weights with float16 step boundaries. Different hardware, precision and kernels may change trajectories, grids and statistics. The local route omits the original cross-GPU replay audit. It keeps the published paper separate from newly measured results.
+
+The default cache is `downloads/`. Use `--cache DIR` to relocate it or `--models-dir DIR` for the launcher’s model cache. Interrupted model downloads can resume. Reuse the same paths, code and device with `--resume`. Completed trajectories are verified before reuse and an unfinished trajectory starts over. Use `--output DIR` for a new run. Keep one writer per cache and output directory.
+
+## Verify published numbers and rebuild PDFs
+
+`quick` is also the default when no mode is supplied. It downloads two verified archives (about 269 MB), reruns both ODE stages, checks the saved reuse endpoints, recomputes 12 primary and 10 reuse comparisons, checks 44 printed values and redraws the English and Chinese SVGs. Read `runs/quick/CHECKS.json`. The ODE-only check is in `runs/ode/ode/REFERENCE_COMPARISON.json`.
+
+`raw` automatically prepares two numerical environments and downloads about 20 GB of archives. Allow about 80 GB of working space. It checks the original calibration records, all 960 cases, 26,016 PNGs and corresponding latents, the saved replay groups and model inventories. It recomputes latent and RGB losses, aggregates saved LPIPS measurements and passes the rebuilt table to the seven-page analysis. See `runs/raw/raw/REPRODUCTION_VERIFIED.json` and `runs/raw/paper_check/CHECKS.json`. Both archive modes skip new neural inference.
+
+Add `--pdf` to `quick` or `raw` to compile the four published editions on macOS with Arial, Heiti SC and Songti SC. For example, `python3.12 run.py quick --pdf --output paper_check` writes PDFs under `paper_check/paper/pdf/`. If Tectonic is on PATH, `raw --pdf` also compiles the original six-page report. For these checks use a fresh output directory each time.
+
+## Paper and data
+
+[English paper](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN.pdf) · [中文论文](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_ZH.pdf) · [Bilingual PDF](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/Time_Grids_EN_ZH.pdf) · [Slides](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/NYU_Time_Grids_for_ODEs_EN.pptx)
 
 How should a solver spend a fixed number of calls? The seven-page paper studies local defects and endpoint propagation in scalar ODEs, then tests fixed time grids on 768 SD1.5 cases and 192 SDXL cases. At 15 calls, three of the twelve adjusted intervals favor propagation, four favor a comparator, and five include zero. These comparisons measure latent mean squared error against a 400-call reference from the same solver. They do not measure human preference.
-
-## Downloads
 
 | Material | Files |
 | --- | --- |
@@ -17,71 +65,18 @@ How should a solver spend a fixed number of calls? The seven-page paper studies 
 | Verification | [SHA-256 checksums](v3/SHA256SUMS.txt) · [Twelve primary comparisons](v3/primary.csv) · [Ten reuse comparisons](v3/reuse.csv) · [Image provenance](v3/example_sources.csv) |
 | Original measurements | [expanded-v2](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/tag/expanded-v2) contains the raw outputs, input tables, scientific source and Linux wheels. |
 
-## Reproduce the seven-page study
+## Original report and source
 
-From a fresh checkout, use Python 3.12 with pip and venv available.
+The [six-page report](project_Tianhao_Zhang.pdf) and its locked archives remain available. `RUNME.py` verifies the original raw study against [RELEASE_MANIFEST.json](RELEASE_MANIFEST.json). `reproduce_v3.py` verifies the seven-page revision. The launcher calls these tools and keeps local adaptations in [v3/local](v3/local) and the output directory. The published inputs, original source hashes and archived results stay unchanged.
 
-```sh
-python3.12 reproduce_v3.py
-```
+The original scalar implementation is available at [50cd4e7](https://github.com/Yoyomakka/scientific-computing-project-2026/tree/50cd4e7c3bfa530b3786cf5601eaf71f6288eae2). Its `PACKAGE_MANIFEST.json` describes that historical commit.
 
-The script checks the two [expanded-v3 archives](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/tag/expanded-v3) it needs against the published hashes, creates a temporary environment and reruns both ODE stages. It rebuilds the grids, recomputes the 12 primary comparisons from released measurements, checks the 576 saved reuse endpoints against archived references, and recalculates the 10 reuse comparisons. It checks 44 printed table entries and generates English and Chinese SVGs. See `reproduced_v3/CHECKS.json` for the results.
+## Optional cluster submission
 
-| Option | Effect |
-| --- | --- |
-| `--ode-only` | Solve the ODEs and compare with the reference tables and arrays. Skip the paper and reuse downloads. |
-| `--pdf` | Also compile all four editions into `paper/pdf` in the output directory. Tested on macOS with Arial, Heiti SC and Songti SC. |
-| `--artifacts DIR` | Use a local directory containing the paper and reuse ZIPs. Missing files download automatically. |
-| `--output DIR` | Use a new directory on each run. The default is `reproduced_v3`. |
-| `--python PATH` | Supply an existing Python 3.12 environment with `requirements-scalar.lock` installed. PDF compilation also needs `v3/requirements-paper.txt`. |
-| `--raw-output DIR` | Read the main paired table from a verified six-page raw rebuild, e.g. `python3.12 reproduce_v3.py --raw-output reproduced_course --pdf --output paper_from_raw`. |
-
-The grid reuse study is a follow-up on an existing subset. The same 48 prompts are used for both models. Its 576 CPU trajectories cover two 15-call grids and four native budgets per model and prompt. Large reuse counts are cost scenarios. They do not increase the number of measured prompts. The [reuse archive](https://github.com/Yoyomakka/scientific-computing-project-2026/releases/download/expanded-v3/RET_Grid_Reuse_Data.zip) includes CPU Slurm scripts and instructions for new runs.
-
-The quick check uses archived measurements and endpoints. To check every raw PNG and latent, use the original route below. Fresh model inference and LPIPS measurements require the separate GPU workflow and externally downloaded model weights.
-
-## Original six-page course report
-
-Read the [six-page report](project_Tianhao_Zhang.pdf). At 15 deployment calls, 3/12 adjusted primary intervals favor propagation, 4/12 favor its comparator, and 5/12 span zero. The historical shape has lower MSE in all four adjusted comparisons with propagation. After charging propagation's full construction cost, its mean MSE is lower than the native control in 0/4 comparisons. The report and supplied analysis retain these unfavorable results.
-
-`RUNME.py` is the entry point for **the original six-page report**. It verifies and imports the source capsule and raw artifacts listed in `RELEASE_MANIFEST.json`, reruns both scalar phases, independently checks raw calibration interventions and the 200/400-reference latent/RGB losses, rebuilds every primary and secondary statistic, and regenerates report figures, numerical tables and TeX. Supply Tectonic to also compile the PDF.
-
-Use the maintained `main` checkout for this entry point. Its interpreter-path correction preserves the selected virtual environments, including relative paths and paths with spaces. The 23 scientific archives under `expanded-v2` remain unchanged; the repository-root manifest binds the maintained wrapper's SHA-256.
-
-## Rebuild from the supplied raw outputs
-
-Use Python 3.12 and separate environments because the original scalar and diffusion plotting environments have different exact NumPy/Matplotlib versions. From a fresh clone:
+Only use this mode to request the original two-GPU Slurm workflow and the subsequent CPU reuse jobs. On a Linux x86-64 submission host with a shared filesystem, replace all site-specific values. The example assumes two RTX 3080 Ti GPUs, CUDA 11.8, a GRES label of `3080ti`, and a shared Python 3.11.17 executable in addition to the Python 3.12 launcher.
 
 ```sh
-python3.12 -m venv scalar_env
-scalar_env/bin/python -m pip install -r requirements-scalar.lock
-python3.12 -m venv report_env
-report_env/bin/python -m pip install -r requirements-report.lock
-python3.12 RUNME.py \
-  --scalar-python scalar_env/bin/python \
-  --analysis-python report_env/bin/python \
-  --tex-engine /ABS/PATH/TO/tectonic \
-  --output reproduced_course
+python3.12 run.py cluster --submit --account YOUR_ACCOUNT --gpu-partition YOUR_GPU_PARTITION --cpu-partition YOUR_CPU_PARTITION --gpu-python /shared/bin/python3.11 --gres 3080ti
 ```
 
-The output path must be new. Downloaded ZIPs are retained in `downloaded_artifacts/`; imported sources and data are in `course_workspace/`. Existing ZIPs are reused only after checking their size and SHA-256. To reuse a separately downloaded, complete artifact directory, add `--artifacts /ABS/ARTIFACTS`. `--prepare-only` fetches and verifies the material without running numerical analysis. Raw outputs are large: consult the exact byte counts in the release manifest and allow space for the archives, imported data and clean reproduction copy.
-
-The fast route reaggregates the supplied full-resolution LPIPS measurements. It independently recomputes all latent/RGB losses and statistics; it does **not** rerun the LPIPS network or generate new diffusion images. `REPRODUCTION_VERIFIED.json` records the actual verification scope, every non-identical floating statistic, and the comparisons to the original complete analysis. Scalar deterministic CSVs/arrays are checked against their supplied references. Neural statistics must agree within `rtol=1e-12, atol=1e-13`, with all qualitative conclusions unchanged.
-
-The same entry point also checks every recorded worker model inventory and independently compares all 60 supplied fresh-replay raw groups and 56 method-metric records with the original artifacts. The capsule retains the 147-file clean-source copy, reconstructed byte for byte against the actual HPC preparation inventory, and the two actual replay metric outputs. These checks read existing results and perform no new GPU inference. Installation wheels are independently hashed when included with `--include-wheels`.
-
-## Regenerate images, calibration and neural metrics
-
-The GPU route starts from the published model revisions and actual input tables. After `RUNME.py --prepare-only --include-wheels`, follow `course_workspace/diffusion/README.md` and `README_zh.md`. `GET_MODEL_ASSETS.py` downloads the exact public model and metric files and verifies their SHA-256. An independent empty-cache acquisition of all 34 required files is recorded in the capsule. Model weights are fetched from their official sources rather than being redistributed in this release.
-
-Use `PREPARE_REPLICA_PORTABLE.py` and `course_workspace/diffusion/README_PORTABLE.md` to make a new same-science Slurm copy with your account and absolute site paths. The portable entry point handles AppleDouble metadata on removable filesystems and preserves the original locked preparer. Then run `RUN_FULL_REPRODUCTION.py` there. The observed stack is Python 3.11.17, PyTorch 2.7.0+cu118, Diffusers 0.38.0 and RTX 3080 Ti GPUs, with four CPU threads per process; `requirements-gpu-observed.lock` contains all 70 exact dependencies. The released wheel assets support offline compute nodes. The GPU chain includes technical checks, calibration and grid locking, all 960 cases, all metrics, fresh-environment fixed-case replays, independent verification and packaging. Resource accounting includes failed attempts; the technical estimate and actual allocation must be distinguished. See the complete accounting evidence for measured time.
-
-Actual float32 Gaussian tensors and actual bootstrap index arrays are included. Reproduction reads those arrays; seeds alone are not used as a substitute for input tables. Each inference trajectory checks that Torch CPU/CUDA RNG states remain unchanged. This is not a claim that Python/NumPy RNG state was empirically checked.
-
-The native-grid arm uses the same explicit-coefficient UniPC adapter as the alternative grids. A one-ULP stock/adapted sigma conversion difference on the observed AVX512 host is documented; identical-coefficient transition checks and full-case GPU replays establish the tested boundary. Do not interpret the record as universal bit identity across arbitrary GPU or library versions.
-
-## Source and history
-
-Scientific source files and actual inputs are in the SHA-256 inventoried source capsule linked by `RELEASE_MANIFEST.json`; every generated raw archive is a release asset. The capsule separates `scalar/`, `diffusion/` and `course/` and includes the complete rendering source and verification tools. `SOURCE_MANIFEST.json` at the capsule root inventories those files. The maintained outer entry point is tracked separately at the repository root; `course/public_release/RUNME.py` inside the frozen capsule is the original release-builder template. Run the maintained root entry point for the virtual-environment correction. Private correspondence, proposal provenance and course-site downloads are excluded.
-
-The original scalar implementation remains available at commit [`50cd4e7`](https://github.com/Yoyomakka/scientific-computing-project-2026/tree/50cd4e7c3bfa530b3786cf5601eaf71f6288eae2). Files retained at the repository root from that version are historical; its `PACKAGE_MANIFEST.json` describes that original commit. The current root `RUNME.py` and `RELEASE_MANIFEST.json` define the expanded reproduction route.
+This installs the archived Linux wheels and submits jobs that consume the specified allocation. The original workflow includes fresh-environment replays and independent verification. Reuse jobs depend on successful completion of the main workflow. Inspect `runs/cluster/diffusion/evidence/submissions.json` and `runs/cluster/grid_reuse/submissions.json` for job IDs. Submission does not imply completion. No jobs are submitted without `cluster --submit`.
