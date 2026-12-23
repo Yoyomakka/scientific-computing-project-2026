@@ -10,7 +10,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-import RUNME as release
+import archive_v2 as release
 
 from . import weights
 from .generate import ROOT, call, copy_reuse, read, unpack, write

@@ -1,3 +1,19 @@
-numpy==2.5.5
-scipy==1.18.1
+# Python 3.12. Default RUNME.py, including the complete scalar lock.
+contourpy==1.4.0
+cycler==0.12.1
+fonttools==4.68.0
+kiwisolver==1.5.1
 matplotlib==3.11.2
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+scipy==1.18.1
+tzdata==2026.6
+typst==0.15.2
+
+# Optional modes use isolated environments. Do not merge conflicting pins.
+# raw: requirements-report.lock (analysis in a second environment)
+# --pdf: v3/requirements-paper.txt (adds PyMuPDF)
+# full: v3/requirements-local.txt (inference)

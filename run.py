@@ -1,4 +1,4 @@
-"""One entry point for local experiments and optional cluster submission."""
+"""Rebuild the seven-page report figures and tables (default) or run fresh experiments."""
 
 import argparse
 import os
@@ -43,13 +43,13 @@ def archived(args):
         return
     out.mkdir(parents=True)
     with tempfile.TemporaryDirectory(prefix="time-grids-") as tmp:
-        scalar = environment(Path(tmp) / "scalar", "requirements-scalar.lock", args.pdf)
+        scalar = environment(Path(tmp) / "scalar", "requirements.txt", args.pdf)
         report = environment(Path(tmp) / "analysis", "requirements-report.lock")
         raw = out / "raw"
         tex = shutil.which("tectonic") if args.pdf else None
         run(
             PYTHON,
-            ROOT / "RUNME.py",
+            ROOT / "archive_v2.py",
             "--scalar-python",
             scalar,
             "--analysis-python",
@@ -78,14 +78,14 @@ def main():
     parser = argparse.ArgumentParser(
         description=__doc__,
         allow_abbrev=False,
-        epilog="Examples: python3.12 run.py full --smoke, python3.12 run.py full, python3.12 run.py quick --pdf",
+        epilog="Examples: python3.12 RUNME.py full --smoke, python3.12 RUNME.py full, python3.12 RUNME.py quick --pdf",
     )
     parser.add_argument(
         "mode",
         nargs="?",
         default="quick",
         choices=["quick", "ode", "raw", "full", "cluster"],
-        help="quick (default) verifies published tables, ode solves scalar problems, raw checks archived images, full runs new local inference, cluster submits jobs only with --submit",
+        help="quick (default) rebuilds ten figures and both tables, ode solves scalar problems, raw checks archived images, full runs new local inference, cluster submits jobs only with --submit",
     )
     parser.add_argument(
         "--output", type=Path, help="Output directory, default runs/MODE"
@@ -163,7 +163,7 @@ def main():
             print(
                 {
                     "ode": "Two scalar ODE phases. No experiment downloads.",
-                    "quick": "ODE, case statistics, saved reuse endpoints and figures. About 269 MB.",
+                    "quick": "Seven-page study: ODE, published case statistics, saved reuse endpoints, 10 figures and 2 tables. About 269 MB.",
                     "raw": "Recheck archived images and latents plus quick. About 20 GB of ZIPs.",
                 }[args.mode]
             )

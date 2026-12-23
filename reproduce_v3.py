@@ -2,7 +2,7 @@
 
 Run without arguments for ODE, grid reuse, and statistical checks. Add --pdf
 on a Mac with the original fonts to compile all four editions. No inference
-jobs are launched. See RUNME.py for the separate raw-image verification.
+jobs are launched. Use RUNME.py raw for the separate raw-image verification.
 """
 from pathlib import Path, PurePosixPath
 import argparse
@@ -81,7 +81,7 @@ def main():
     parser.add_argument("--ode-only", action="store_true", help="Skip paper and image-study downloads")
     parser.add_argument("--pdf", action="store_true", help="Also typeset all four PDF editions")
     parser.add_argument("--python", type=Path, help="Prepared Python 3.12 environment instead of temporary venv")
-    parser.add_argument("--raw-output", type=Path, help="Use checked paired.csv from the complete RUNME.py route")
+    parser.add_argument("--raw-output", type=Path, help="Use checked paired.csv from RUNME.py raw")
     args = parser.parse_args()
     if sys.version_info[:2] != (3, 12) or not __debug__:
         parser.error("Use Python 3.12 with assertions enabled.")
@@ -103,7 +103,7 @@ def main():
         else:
             venv.EnvBuilder(with_pip=True).create(tmp)
             python = Path(tmp) / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-            req = ["-r", ROOT / "requirements-scalar.lock"]
+            req = ["-r", ROOT / ("requirements-scalar.lock" if args.ode_only else "requirements.txt")]
             if args.pdf:
                 req += ["-r", ROOT / "v3/requirements-paper.txt"]
             subprocess.run([python, "-m", "pip", "--disable-pip-version-check", "install", "-q", *req],
@@ -154,7 +154,18 @@ def main():
             subprocess.run([python, "figures.py"], cwd=src, env=env, check=True)
         if len(list((src / "figures").glob("*.svg"))) != 12:
             raise ValueError("Expected twelve rebuilt English and Chinese SVG files.")
-        results = dict(passed=True, tables=report, compiled_pdfs=args.pdf, new_inference=False,
+        # Use the same checked records for the grader-facing outputs in quick and raw.
+        run(ROOT / "v3/export_figures.py")
+        for name in ("primary.csv", "reuse.csv"):
+            report["figures/" + name] = check_csv(src / "figures" / name, ROOT / "v3" / name)
+        figures = sorted(p.name for p in (root / "figures").glob("*.pdf"))
+        tables = sorted(p.name for p in (root / "tables").glob("*.csv"))
+        if len(figures) != 10 or len(tables) != 2:
+            raise ValueError("Incomplete seven-page report outputs")
+        with (root / "typeset-tables.csv").open(newline="") as stream:
+            cells = list(csv.DictReader(stream))
+        results = dict(passed=True, report_figures=figures, report_tables=tables,
+                       matched_table_values=len(cells), tables=report, compiled_pdfs=args.pdf, new_inference=False,
                        paired_source="verified raw run" if args.raw_output else "released case measurements",
                        verified_ode=json.loads((ode / "REFERENCE_COMPARISON.json").read_text()),
                        endpoint_count=json.loads((grid / "verified.json").read_text())["trajectories"])

@@ -9,7 +9,7 @@ import tempfile
 import venv
 from pathlib import Path
 
-import RUNME as release
+import archive_v2 as release
 
 from . import weights
 
@@ -39,7 +39,7 @@ def call(*argv, cwd=None, env=None):
 def unpack(args):
     args.cache.mkdir(exist_ok=True, parents=True)
     manifest = read(ROOT / "RELEASE_MANIFEST.json")
-    assert manifest["wrapper_sha256"] == release.sha(ROOT / "RUNME.py")
+    assert manifest["wrapper_sha256"] == release.sha(release.__file__)
     (item,) = [r for r in manifest["assets"] if r["role"] == "source"]
     archive = release.fetch(item, args.cache)
     dest = args.output / "original"

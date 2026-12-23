@@ -2,6 +2,7 @@
 
 import hashlib
 import io
+import json
 import subprocess
 import sys
 import tempfile
@@ -9,10 +10,11 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import archive_v2
 from v3 import weights
 from v3.generate import choose_device, runtime_env
 
-ENTRY = Path(__file__).resolve().parents[1] / "run.py"
+ENTRY = Path(__file__).resolve().parents[1] / "RUNME.py"
 
 
 class Launcher(unittest.TestCase):
@@ -21,12 +23,32 @@ class Launcher(unittest.TestCase):
             result = subprocess.run(
                 [sys.executable, "-B", ENTRY, *argv],
                 cwd=folder,
+                check=False,
                 text=True,
                 capture_output=True,
                 timeout=20,
             )
             self.assertEqual(list(Path(folder).iterdir()), [])
             return result
+
+    def test_default_is_seven_page_replay(self):
+        default = self.run_cli("--plan")
+        explicit = self.run_cli("quick", "--plan")
+        self.assertEqual(default.returncode, 0, default.stderr)
+        self.assertEqual(default.stdout, explicit.stdout)
+        self.assertIn("10 figures and 2 tables", default.stdout)
+
+    def test_frozen_archive_code_still_matches(self):
+        manifest = json.loads((ENTRY.parent / "RELEASE_MANIFEST.json").read_text())
+        self.assertEqual(
+            archive_v2.sha(archive_v2.__file__), manifest["wrapper_sha256"]
+        )
+
+    def test_default_pins_include_scalar_lock(self):
+        pins = (ENTRY.parent / "requirements.txt").read_text().splitlines()
+        scalar = (ENTRY.parent / "requirements-scalar.lock").read_text().splitlines()
+        self.assertFalse(set(scalar) - set(pins))
+        self.assertTrue(any(line.startswith("typst==") for line in pins))
 
     def test_plans_do_no_work(self):
         for mode in ("full", "quick", "raw", "ode", "cluster"):
